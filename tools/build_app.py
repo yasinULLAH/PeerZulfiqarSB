@@ -125,11 +125,34 @@ def build_app_data():
         "toc_languages": catalog.get("toc_languages") or ["ur", "en", "ar", "ru"],
     }
 
+    syn_path = os.path.join(MAK, "search_synonyms.json")
+    synonyms = read_json(syn_path) if os.path.isfile(syn_path) else []
+
+    ext_path = os.path.join(MAK, "extra_toc_index.json")
+    ext_entries = read_json(ext_path).get("entries", []) if os.path.isfile(ext_path) else []
+    extra_toc_tuples = [
+        [
+            e["book_slug"],
+            e["toc_id"],
+            int(e.get("level") or 2),
+            e.get("type") or "khutbah_index",
+            e.get("printed_page"),
+            e.get("pdf_page"),
+            e.get("title_urdu") or "",
+            "",
+            "",
+            "",
+        ]
+        for e in ext_entries
+    ]
+
     return {
         "meta": meta,
         "books": books,
         "covers": covers,
         "toc": toc_tuples,
+        "extra_toc": extra_toc_tuples,
+        "synonyms": synonyms,
         "samples": samples,
     }, catalog
 
@@ -226,6 +249,118 @@ def build_index_html(app_data, catalog):
       ];"""
 
     html = html.replace(old_topics, new_topics)
+
+    old_toc_index = """      const tocEntries = APP_DATA.toc.map(row => {
+        const [slug, id, level, type, printed, pdf, ur, en, ar, ru] = row;
+        const entry = {
+          slug, id, level, type, printed, pdf, ur, en, ar, ru,
+          nUr: normText(ur),
+          nEn: normText(en),
+          nAr: normText(ar),
+          nRu: normText(ru),
+          nAll: normText(ur + ' ' + en + ' ' + ar + ' ' + ru)
+        };
+        if (tocByBook[slug]) tocByBook[slug].push(entry);
+        return entry;
+      });"""
+
+    new_toc_index = """      const tocEntries = APP_DATA.toc.map(row => {
+        const [slug, id, level, type, printed, pdf, ur, en, ar, ru] = row;
+        const entry = {
+          slug, id, level, type, printed, pdf, ur, en, ar, ru,
+          nUr: normText(ur),
+          nEn: normText(en),
+          nAr: normText(ar),
+          nRu: normText(ru),
+          nAll: normText(ur + ' ' + en + ' ' + ar + ' ' + ru)
+        };
+        if (tocByBook[slug]) tocByBook[slug].push(entry);
+        return entry;
+      });
+      const searchEntries = tocEntries.slice();
+      (APP_DATA.extra_toc || []).forEach(row => {
+        const [slug, id, level, type, printed, pdf, ur, en, ar, ru] = row;
+        searchEntries.push({
+          slug, id, level, type, printed, pdf, ur, en, ar, ru, extra: true,
+          nUr: normText(ur),
+          nEn: '',
+          nAr: '',
+          nRu: '',
+          nAll: normText(ur)
+        });
+      });
+      const synonymMap = new Map();
+      (APP_DATA.synonyms || []).forEach(group => {
+        const normGroup = group.map(w => normText(w)).filter(Boolean);
+        normGroup.forEach(tok => {
+          if (!synonymMap.has(tok)) synonymMap.set(tok, new Set());
+          const set = synonymMap.get(tok);
+          normGroup.forEach(alt => { if (alt !== tok) set.add(alt); });
+        });
+      });
+      function expandTokens(tokens) {
+        return tokens.map(tok => {
+          const alts = synonymMap.get(tok);
+          return alts ? [tok, ...alts] : [tok];
+        });
+      }"""
+
+    if old_toc_index in html:
+        html = html.replace(old_toc_index, new_toc_index, 1)
+
+    old_search_loop = """        const scored = [];
+        for (const t of tocEntries) {
+          if (state.searchBook !== 'all' && t.slug !== state.searchBook) continue;
+          if (!tokens.length) { scored.push({ t, score: 1 }); continue; }
+          const field = state.searchLang === 'ur' ? t.nUr
+            : state.searchLang === 'en' ? t.nEn
+            : state.searchLang === 'ar' ? t.nAr
+            : state.searchLang === 'ru' ? t.nRu
+            : t.nAll;
+          if (tokens.every(tok => field.includes(tok))) {
+            let score = 10;
+            if (field.includes(qNorm)) score += 20;
+            if (field.startsWith(qNorm)) score += 15;
+            if (t.level === 1) score += 3;
+            scored.push({ t, score });
+          }
+        }
+        if (tokens.length) scored.sort((a, b) => b.score - a.score);
+        const matches = scored.map(x => x.t);"""
+
+    new_search_loop = """        const expandedGroups = expandTokens(tokens);
+        const scored = [];
+        for (const t of searchEntries) {
+          if (state.searchBook !== 'all' && t.slug !== state.searchBook) continue;
+          if (!tokens.length) { if (!t.extra) scored.push({ t, score: 1 }); continue; }
+          const field = state.searchLang === 'ur' ? t.nUr
+            : state.searchLang === 'en' ? t.nEn
+            : state.searchLang === 'ar' ? t.nAr
+            : state.searchLang === 'ru' ? t.nRu
+            : t.nAll;
+          if (!field) continue;
+          if (tokens.every(tok => field.includes(tok))) {
+            let score = t.extra ? 24 : 30;
+            if (field.includes(qNorm)) score += 40;
+            if (field.startsWith(qNorm)) score += 30;
+            if (t.level === 1) score += 4;
+            scored.push({ t, score });
+          } else if (expandedGroups.some(g => g.length > 1) && expandedGroups.every(g => g.some(alt => field.includes(alt)))) {
+            let score = t.extra ? 6 : 10;
+            if (t.level === 1) score += 2;
+            scored.push({ t, score });
+          }
+        }
+        if (tokens.length) scored.sort((a, b) => b.score - a.score);
+        const matches = scored.map(x => x.t);"""
+
+    if old_search_loop in html:
+        html = html.replace(old_search_loop, new_search_loop, 1)
+
+    old_ft_match = "if (tokens.every(tok => n.includes(tok))) {"
+    new_ft_match = "if (expandedGroups.every(g => g.some(alt => n.includes(alt)))) {"
+    if old_ft_match in html:
+        html = html.replace(old_ft_match, new_ft_match, 1)
 
     m = re.search(r"    const APP_DATA = (\{.*\});\n", html)
     if not m:
