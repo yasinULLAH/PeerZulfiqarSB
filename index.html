@@ -738,6 +738,36 @@
 
       <!-- Reader Bottom Scrubber + Direct Page Jump -->
       <div class="reader-chrome reader-chrome-bottom surface border-t px-3 sm:px-6 py-2 safe-bottom shrink-0 z-20">
+        <div id="readerQuickToolbar" class="max-w-3xl mx-auto flex items-center justify-center gap-1 sm:gap-1.5 pb-1.5 mb-1.5 border-b overflow-x-auto no-scrollbar" style="border-color:var(--border-subtle)">
+          <button id="btnQuickFirst" type="button" title="First Page" aria-label="First Page" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5"/></svg>
+          </button>
+          <button id="btnQuickZoomOut" type="button" title="Zoom Out" aria-label="Zoom Out" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM13.5 10.5h-6"/></svg>
+          </button>
+          <button id="btnQuickZoomReset" type="button" title="Reset Zoom & Rotation (100%)" aria-label="Reset Zoom" class="h-8 min-w-[46px] px-2 rounded-lg elevated ink-primary text-xs font-bold hover:opacity-80 flex items-center justify-center shrink-0">100%</button>
+          <button id="btnQuickZoomIn" type="button" title="Zoom In" aria-label="Zoom In" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+          </button>
+          <button id="btnQuickFitWidth" type="button" title="Fit Width" aria-label="Fit Width" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 15L4.5 12m0 0l3-3m-3 3h15m0 0l-3-3m3 3l-3 3M3 4.5v15M21 4.5v15"/></svg>
+          </button>
+          <button id="btnQuickFitScreen" type="button" title="Fit Screen" aria-label="Fit Screen" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+          </button>
+          <button id="btnQuickRotate" type="button" title="Rotate 90°" aria-label="Rotate" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </button>
+          <button id="btnQuickInvert" type="button" title="Night Scan Invert" aria-label="Night Scan Invert" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </button>
+          <button id="btnQuickImmersive" type="button" title="Fullscreen / Immersive" aria-label="Fullscreen" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
+          </button>
+          <button id="btnQuickLast" type="button" title="Last Page" aria-label="Last Page" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5"/></svg>
+          </button>
+        </div>
         <div id="readerBottomInner" class="max-w-3xl mx-auto flex items-center gap-2 sm:gap-3">
           <button id="btnPrevPage" type="button" class="h-10 px-2.5 sm:px-3.5 rounded-xl border surface text-xs font-semibold ink-primary flex items-center gap-1 shrink-0 disabled:opacity-40 disabled:pointer-events-none">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
@@ -2510,6 +2540,7 @@
         scrub.max = b.page_count;
         scrub.value = pnum;
         document.getElementById('zoomLabel').textContent = state.readerZoom + '%';
+        if (typeof syncQuickZoomLabel === 'function') syncQuickZoomLabel();
 
         const stage = document.getElementById('readerStage');
         stage.style.background = state.readerPaper === 'sepia' ? '#f4ead5' : state.readerPaper === 'dark' ? '#0b1120' : 'var(--bg-app)';
@@ -2540,6 +2571,7 @@
             };
             if (imgEl.complete && imgEl.naturalWidth > 0) revealImg();
             else imgEl.onload = revealImg;
+            if (typeof applyReaderTransform === 'function') applyReaderTransform();
             imgEl.onerror = () => {
               if (seq === readerRenderSeq) renderScanFallback(stage, true);
             };
@@ -3742,10 +3774,104 @@
       document.getElementById('zoomLabel').addEventListener('click', () => {
         playSfx('click');
         state.readerZoom = 100;
+        state.readerRotation = 0;
+        state.readerFitMode = 'width';
         storage.set('readerZoom', 100);
-        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyScanZoomDom();
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
         else renderReader();
         showToast('100%');
+      });
+      function syncQuickZoomLabel() {
+        const ql = document.getElementById('btnQuickZoomReset');
+        if (ql) ql.textContent = state.readerFitMode === 'screen' ? 'FIT' : (state.readerZoom + '%');
+        const qi = document.getElementById('btnQuickInvert');
+        if (qi) qi.classList.toggle('accent-soft', !!state.readerNightInvert);
+      }
+      function applyReaderTransform() {
+        const img = document.getElementById('readerPageImg');
+        const wrap = document.getElementById('readerScanWrap');
+        const zl = document.getElementById('zoomLabel');
+        if (zl) zl.textContent = state.readerZoom + '%';
+        syncQuickZoomLabel();
+        if (!img) return;
+        const rot = state.readerRotation || 0;
+        if (state.readerFitMode === 'screen') {
+          const st = document.getElementById('readerStage');
+          const availH = st ? Math.max(240, st.clientHeight - 28) : (window.innerHeight - 180);
+          img.style.width = 'auto';
+          img.style.maxWidth = '100%';
+          img.style.maxHeight = availH + 'px';
+          if (wrap) wrap.classList.remove('is-zoomed');
+        } else {
+          const widthPct = Math.max(60, Math.min(220, state.readerZoom));
+          const isZoomed = widthPct > 100;
+          img.style.width = widthPct + '%';
+          img.style.maxWidth = isZoomed ? 'none' : '100%';
+          img.style.maxHeight = 'none';
+          if (wrap) wrap.classList.toggle('is-zoomed', isZoomed);
+        }
+        img.style.transform = rot ? `rotate(${rot}deg)` : '';
+        img.style.transformOrigin = 'center center';
+      }
+      const qBind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      qBind('btnQuickFirst', () => {
+        const b = booksBySlug[state.readerSlug];
+        if (!b || state.readerPage === 1) return;
+        playSfx('page'); state.readerPage = 1; renderReader();
+      });
+      qBind('btnQuickLast', () => {
+        const b = booksBySlug[state.readerSlug];
+        if (!b || state.readerPage === b.page_count) return;
+        playSfx('page'); state.readerPage = b.page_count; renderReader();
+      });
+      qBind('btnQuickZoomIn', () => {
+        playSfx('click'); state.readerFitMode = 'width';
+        state.readerZoom = Math.min(220, state.readerZoom + 15);
+        storage.set('readerZoom', state.readerZoom);
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
+        else renderReader();
+        syncQuickZoomLabel();
+      });
+      qBind('btnQuickZoomOut', () => {
+        playSfx('click'); state.readerFitMode = 'width';
+        state.readerZoom = Math.max(60, state.readerZoom - 15);
+        storage.set('readerZoom', state.readerZoom);
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
+        else renderReader();
+        syncQuickZoomLabel();
+      });
+      qBind('btnQuickZoomReset', () => {
+        playSfx('click'); state.readerFitMode = 'width'; state.readerZoom = 100; state.readerRotation = 0;
+        storage.set('readerZoom', 100);
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
+        else renderReader();
+        showToast('100%');
+      });
+      qBind('btnQuickFitWidth', () => {
+        playSfx('click'); state.readerFitMode = 'width'; state.readerZoom = 100;
+        storage.set('readerZoom', 100);
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
+        else renderReader();
+        showToast(isUrUi() ? 'مکمل چوڑائی' : 'Fit Width');
+      });
+      qBind('btnQuickFitScreen', () => {
+        playSfx('click'); state.readerFitMode = 'screen';
+        if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyReaderTransform();
+        else renderReader();
+        showToast(isUrUi() ? 'مکمل اسکرین فٹ' : 'Fit Screen');
+      });
+      qBind('btnQuickRotate', () => {
+        playSfx('click'); state.readerRotation = ((state.readerRotation || 0) + 90) % 360;
+        applyReaderTransform();
+        showToast(state.readerRotation + '°');
+      });
+      qBind('btnQuickInvert', () => {
+        playSfx('click'); state.readerNightInvert = !state.readerNightInvert;
+        storage.set('readerNightInvert', state.readerNightInvert);
+        renderReader(); syncQuickZoomLabel();
+      });
+      qBind('btnQuickImmersive', () => {
+        playSfx('click'); toggleImmersive();
       });
       document.getElementById('btnToggleNightInvert').addEventListener('click', () => { playSfx('click'); state.readerNightInvert = !state.readerNightInvert; storage.set('readerNightInvert', state.readerNightInvert); renderReader(); });
       document.getElementById('selectUrduFontReader').addEventListener('change', e => {
