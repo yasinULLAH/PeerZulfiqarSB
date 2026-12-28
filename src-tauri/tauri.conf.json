@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Khutbaat-e-Faqeer",
+  "version": "1.0.0",
+  "identifier": "com.yasinullah.khutbaatfaqeer",
+  "build": {
+    "frontendDist": "../www"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Maktaba Khutbaat-e-Faqeer — Digital Islamic Library",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 780,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}
