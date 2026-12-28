@@ -146,7 +146,7 @@ jobs:
           cp DATASET-README.md kaggle_pkg/DATASET-README.md
           cat > kaggle_pkg/dataset-metadata.json <<EOF
           {
-            "title": "Maktaba Khutbaat-e-Faqeer (Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi RA)",
+            "title": "Maktaba Khutbaat-e-Faqeer (90 Books)",
             "id": "${KAGGLE_USERNAME}/${KAGGLE_DATASET_SLUG}",
             "licenses": [{"name": "other"}]
           }
