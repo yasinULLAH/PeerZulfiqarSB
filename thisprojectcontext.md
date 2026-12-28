@@ -14,11 +14,11 @@
 - **Storage Namespace:** `khutbaat_faqeer_` (`localStorage`) and `khutbaat_faqeer_offline_v1` (`IndexedDB`).
 
 ## 2. Current Verified Corpus Totals
-- **Volumes:** 59 / 43
-- **Pages:** 15,267 (15,263 non-blank text pages)
-- **Characters:** 19,446,063
-- **4-Language TOC Entries:** 14,384
-- **Total WebP Size:** 1111.30 MB
+- **Volumes:** 71 / 43
+- **Pages:** 16,943 (16,937 non-blank text pages)
+- **Characters:** 21,723,865
+- **4-Language TOC Entries:** 15,475
+- **Total WebP Size:** 1245.52 MB
 
 ## 3. Build Scripts
 - `tools/merge_accounts.py`: Extracts the 4 account full-with-webps ZIPs + Vol 19 5-page patch, normalizes titles/author/TOC schema v2.0, writes `maktaba/catalog.json`, `maktaba/toc_index.json`, and all `book.json` / `full_text.txt`.

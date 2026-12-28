@@ -10,7 +10,7 @@
 **Production-Ready, Mobile-First, 4-Language Islamic Digital Library & Research Platform**  
 **موبائل فرسٹ، چار زبانوں میں مکمل اسلامی ڈیجیٹل لائبریری اور تحقیقی پلیٹ فارم**
 
-`59 Verified Volumes` · `15,267 WebP Pages` · `15,263 Unicode Text Pages (19.45M+ Chars)` · `14,384 4-Language TOC Headings` · `1111.30 MB WebP Scans`
+`71 Verified Volumes` · `16,943 WebP Pages` · `16,937 Unicode Text Pages (21.72M+ Chars)` · `15,475 4-Language TOC Headings` · `1245.52 MB WebP Scans`
 
 🌐 **Live Web App (GitHub Pages):** [https://yasinullah.github.io/PeerZulfiqarSB/](https://yasinullah.github.io/PeerZulfiqarSB/)  
 💻 **GitHub Repository:** [https://github.com/yasinULLAH/PeerZulfiqarSB](https://github.com/yasinULLAH/PeerZulfiqarSB)
@@ -24,7 +24,7 @@ Latest release: [all versions](https://github.com/yasinULLAH/PeerZulfiqarSB/rele
 
 | Download | Platform | What it is |
 |---|---|---|
-| [**Offline APK (latest release)**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest) | Android | **Offline APK** - the full app and all 59 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept). |
+| [**Offline APK (latest release)**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest) | Android | **Offline APK** - the full app and all 71 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept). |
 | [**Khutbaat-e-Faqeer-live.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK** - install once and forget. Needs internet only for the first launch, then updates itself from the web. **Recommended for daily use.** |
 | [**Khutbaat-e-Faqeer-portable.exe**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10 / 11 | **Portable EXE** - a single file, no installer, works offline, runs from a USB stick. |
 | [**Open in browser (PWA)**](https://yasinullah.github.io/PeerZulfiqarSB/) | Any device | Open the live web app, then use *Install app* / *Add to Home screen*. Works offline after the first visit. |
@@ -32,7 +32,7 @@ Latest release: [all versions](https://github.com/yasinULLAH/PeerZulfiqarSB/rele
 
 **Which one should I pick?**
 
-- **Live APK** is the best daily driver. After the first launch with internet, its service worker caches the app so it keeps working offline, and every new version arrives automatically on the next launch. Open *Data & Settings* and tap *Download Everything for Offline Use* to keep all 15,267 page scans on the phone as well (about 1.1 GB).
+- **Live APK** is the best daily driver. After the first launch with internet, its service worker caches the app so it keeps working offline, and every new version arrives automatically on the next launch. Open *Data & Settings* and tap *Download Everything for Offline Use* to keep all 16,943 page scans on the phone as well (about 1.25 GB).
 - **Offline APK** is a frozen copy for archives and for phones that will never see the internet. To update it, install the newer offline APK over the old one.
 - Both APKs are signed with the same permanent release key, so each one installs over its own older versions without uninstalling and without losing data. The Live APK is a **separate Android app** (package `.live`): its data is not shared with the Offline APK, so use *Backup / Restore* in the app to move your notes and bookmarks between them.
 - If an update is not visible yet, GitHub Pages may need about 10 minutes - fully close and reopen the app once.
@@ -46,7 +46,7 @@ Latest release: [all versions](https://github.com/yasinULLAH/PeerZulfiqarSB/rele
 ## 1. Overview / تعارف
 
 ### English
-**Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** is a self-contained, single-file HTML5 digital library and research application mirroring the exact architecture and UX of [muftiSB](https://github.com/yasinULLAH/muftiSB). It provides instant access to **59 volumes** of *Khutbaat-e-Faqeer* by **Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** (1953 – 14 December 2025), pairing **15,267 high-speed WebP scanned pages** with **15,263 pages of clean vision-transcribed Unicode text (19,446,063 characters)** and **14,384 Table of Contents entries** translated into **4 languages**: Urdu, English, Arabic, and pure-ASCII Roman Urdu.
+**Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** is a self-contained, single-file HTML5 digital library and research application mirroring the exact architecture and UX of [muftiSB](https://github.com/yasinULLAH/muftiSB). It provides instant access to **71 volumes** of *Khutbaat-e-Faqeer* by **Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** (1953 – 14 December 2025), pairing **16,943 high-speed WebP scanned pages** with **16,937 pages of clean vision-transcribed Unicode text (21,723,865 characters)** and **15,475 Table of Contents entries** translated into **4 languages**: Urdu, English, Arabic, and pure-ASCII Roman Urdu.
 
 The application runs **100% client-side** with zero backend server required:
 1. **Local Folder Mount** (works offline from `file://` or any browser via folder picker),
@@ -54,11 +54,11 @@ The application runs **100% client-side** with zero backend server required:
 3. **Custom Remote Base URL** (GitHub Pages, CDN, Cloudflare R2, or static hosting).
 
 ### اردو تعارف
-**مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** ایک مکمل، جدید، اور موبائل فرسٹ ڈیجیٹل لائبریری ویب ایپلیکیشن ہے جو موبائل پر نیٹو ایپ اور کمپیوٹر پر پیشہ ورانہ ریسرچ پورٹل کی طرح کام کرتی ہے۔ اس میں **حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** کے شہرہ آفاق مجموعہ **خطباتِ فقیر** کی **59 مستند جلدیں**، **15,267 تیز رفتار ویب پی (WebP) اسکین صفحات**، **15,263 یونیکوڈ متن کے صفحات (19.45M+ حروف)**، اور **14,384 چار لسانی عناوین کی فہرست** (اردو، انگریزی، عربی، اور رومن اردو) شامل ہے۔
+**مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** ایک مکمل، جدید، اور موبائل فرسٹ ڈیجیٹل لائبریری ویب ایپلیکیشن ہے جو موبائل پر نیٹو ایپ اور کمپیوٹر پر پیشہ ورانہ ریسرچ پورٹل کی طرح کام کرتی ہے۔ اس میں **حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** کے شہرہ آفاق مجموعہ **خطباتِ فقیر** کی **71 مستند جلدیں**، **16,943 تیز رفتار ویب پی (WebP) اسکین صفحات**، **16,937 یونیکوڈ متن کے صفحات (21.72M+ حروف)**، اور **15,475 چار لسانی عناوین کی فہرست** (اردو، انگریزی، عربی، اور رومن اردو) شامل ہے۔
 
 ---
 
-## 2. Included Volumes (59 Volumes) / شامل جلدیں
+## 2. Included Volumes (71 Volumes) / شامل جلدیں
 
 | Vol | Slug | Urdu Title | English Title | Pages | Text Pages | Clean Chars | TOC | WebP Size |
 |---:|---|---|---|---:|---:|---:|---:|---:|
@@ -111,17 +111,29 @@ The application runs **100% client-side** with zero backend server required:
 | 47 | `ahle-dil-vol-03` | اہلِ دل کے تڑپا دینے والے واقعات (جلد 3) | Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3) | 295 | 295 | 405,174 | 240 | 24.36 MB |
 | 48 | `ahle-dil-vol-04` | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) | Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4) | 311 | 310 | 423,327 | 35 | 25.65 MB |
 | 49 | `amal-se-zindagi-banti-hai` | عمل سے زندگی بنتی ہے | Amal se Zindagi Banti Hai (Life Is Built by Deeds) | 301 | 301 | 408,617 | 213 | 0.06 MB |
-| 50 | `gharaylu-jhagron-se-nijat` | گھریلو جھگڑوں سے نجات | Deliverance from Domestic Disputes | 209 | 209 | 265,982 | 235 | 0.04 MB |
-| 51 | `ishq-e-ilahi` | عشقِ الٰہی | Ishq-e-Ilahi (Divine Love) | 125 | 125 | 130,812 | 24 | 8.48 MB |
-| 52 | `ishq-e-rasool` | عشقِ رسول ﷺ | Ishq-e-Rasool ﷺ (Love of the Messenger ﷺ) | 177 | 177 | 204,375 | 11 | 12.64 MB |
-| 53 | `khawateen-ke-liye-tarbiyati-bayanaat` | خواتین کے لیے تربیتی بیانات | Khawateen ke Liye Tarbiyati Bayanaat | 369 | 369 | 511,616 | 342 | 31.48 MB |
-| 54 | `maut-ki-tayyari` | موت کی تیاری | Maut ki Tayyari | 81 | 81 | 197,711 | 203 | 4.79 MB |
-| 55 | `misali-izdewaji-zindagi` | مثالی ازدواجی زندگی کے سنہری اصول | Golden Principles of an Ideal Married Life | 321 | 321 | 417,089 | 250 | 0.04 MB |
-| 56 | `muhlik-rohani-amraz` | مہلک روحانی امراض | Muhlik Rohani Amraz | 265 | 265 | 339,534 | 308 | 20.57 MB |
-| 57 | `namaz-ke-asraar-o-ramooz` | نماز کے اسرار و رموز | Namaz ke Asraar-o-Ramooz | 295 | 295 | 353,186 | 13 | 25.14 MB |
-| 58 | `sharm-o-haya` | شرم و حیا | Sharm-o-Haya (Modesty & Hayaa) | 65 | 65 | 73,557 | 76 | 4.47 MB |
-| 59 | `tasawwuf-o-sulook` | تصوف و سلوک | Tasawwuf-o-Sulook | 242 | 242 | 355,529 | 128 | 20.34 MB |
-| **TOTAL** | **59 Volumes** | — | — | **15,267** | **15,263** | **19,446,063** | **14,384** | **1111.30 MB** |
+| 50 | `aulad-ki-tarbiyat-ke-sunehray-usool` | اولاد کی تربیت کے سنہرے اصول | Aulad ki Tarbiyat ke Sunehray Usool (Golden Principles of Raising Children) | 222 | 222 | 301,227 | 196 | 19.84 MB |
+| 51 | `ba-adab-ba-naseeb` | با ادب با نصیب | Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate) | 321 | 321 | 381,596 | 131 | 25.56 MB |
+| 52 | `bad-nazri` | بدنظری | Bad-Nazri (Guarding Against Evil Glances) | 41 | 41 | 61,202 | 53 | 3.73 MB |
+| 53 | `duaain-qubool-na-honay-ki-wujoohat` | دعائیں قبول نہ ہونے کی وجوہات | Duaain Qubool Na Honay ki Wujoohat (Reasons Why Supplications Are Not Accepted) | 89 | 89 | 106,893 | 79 | 7.79 MB |
+| 54 | `gharaylu-jhagron-se-nijat` | گھریلو جھگڑوں سے نجات | Deliverance from Domestic Disputes | 209 | 209 | 265,982 | 235 | 0.04 MB |
+| 55 | `gunahon-se-tauba` | گناہوں سے توبہ | Gunahon se Tauba (Repentance from Sins) | 81 | 81 | 112,365 | 64 | 7.10 MB |
+| 56 | `haya-aur-pakdamni` | حیا اور پاکدامنی | Haya aur Pakdamni | 360 | 360 | 473,842 | 68 | 26.65 MB |
+| 57 | `ilm-e-nafe` | علم نافع | Ilm-e-Nafe (Beneficial Knowledge) | 41 | 41 | 95,333 | 44 | 3.45 MB |
+| 58 | `iman-ki-ahmiyat` | ایمان کی اہمیت | Iman ki Ahmiyat | 91 | 91 | 106,004 | 56 | 7.90 MB |
+| 59 | `ishq-e-ilahi` | عشقِ الٰہی | Ishq-e-Ilahi (Divine Love) | 125 | 125 | 130,812 | 24 | 8.48 MB |
+| 60 | `ishq-e-rasool` | عشقِ رسول ﷺ | Ishq-e-Rasool ﷺ (Love of the Messenger ﷺ) | 177 | 177 | 204,375 | 11 | 12.64 MB |
+| 61 | `khawateen-ke-liye-tarbiyati-bayanaat` | خواتین کے لیے تربیتی بیانات | Khawateen ke Liye Tarbiyati Bayanaat | 369 | 369 | 511,616 | 342 | 31.48 MB |
+| 62 | `maut-ki-tayyari` | موت کی تیاری | Maut ki Tayyari | 81 | 81 | 197,711 | 203 | 4.79 MB |
+| 63 | `misali-aurat` | مثالی عورت | Misali Aurat (The Ideal Woman) | 194 | 192 | 221,038 | 139 | 14.11 MB |
+| 64 | `misali-izdewaji-zindagi` | مثالی ازدواجی زندگی کے سنہری اصول | Golden Principles of an Ideal Married Life | 321 | 321 | 417,089 | 250 | 0.04 MB |
+| 65 | `muhabbat-e-ilahi` | محبتِ الٰہی | Muhabbat-e-Ilahi (Love of Allah) | 129 | 129 | 177,560 | 134 | 6.20 MB |
+| 66 | `muhlik-rohani-amraz` | مہلک روحانی امراض | Muhlik Rohani Amraz | 265 | 265 | 339,534 | 308 | 20.57 MB |
+| 67 | `namaz-ke-asraar-o-ramooz` | نماز کے اسرار و رموز | Namaz ke Asraar-o-Ramooz | 295 | 295 | 353,186 | 13 | 25.14 MB |
+| 68 | `qalb-e-saleem` | قلبِ سلیم | Qalb-e-Saleem | 60 | 60 | 174,237 | 91 | 7.01 MB |
+| 69 | `sharm-o-haya` | شرم و حیا | Sharm-o-Haya (Modesty & Hayaa) | 65 | 65 | 73,557 | 76 | 4.47 MB |
+| 70 | `tasawwuf-o-sulook` | تصوف و سلوک | Tasawwuf-o-Sulook | 242 | 242 | 355,529 | 128 | 20.34 MB |
+| 71 | `yeh-rishta-hamesha-salamat-rahega` | یہ رشتہ ہمیشہ سلامت رہے گا | Yeh Rishta Hamesha Salamat Rahega (This Bond Will Always Remain Intact) | 47 | 47 | 66,505 | 36 | 4.89 MB |
+| **TOTAL** | **71 Volumes** | — | — | **16,943** | **16,937** | **21,723,865** | **15,475** | **1245.52 MB** |
 
 ---
 

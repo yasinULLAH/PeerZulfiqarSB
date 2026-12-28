@@ -1,6 +1,6 @@
 # Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh) — v2.0 Dataset
 
-Production-ready digital library dataset and single-file HTML5 web application containing **59 verified volumes**, **15,267 optimized WebP pages**, **15,263 vision-transcribed Unicode text pages (19,446,063 characters)**, and **14,384 4-language Table of Contents headings** (Urdu, English, Arabic, Roman Urdu).
+Production-ready digital library dataset and single-file HTML5 web application containing **71 verified volumes**, **16,943 optimized WebP pages**, **16,937 vision-transcribed Unicode text pages (21,723,865 characters)**, and **15,475 4-language Table of Contents headings** (Urdu, English, Arabic, Roman Urdu).
 
 ## Live Hosting & Repository
 - **Live Web App (GitHub Pages):** [https://yasinullah.github.io/PeerZulfiqarSB/](https://yasinullah.github.io/PeerZulfiqarSB/)
@@ -13,8 +13,8 @@ Production-ready digital library dataset and single-file HTML5 web application c
 PeerZulfiqarSB/
 ├── index.html            # Self-contained single-file HTML5 digital library app
 └── maktaba/
-    ├── catalog.json      # Master index of all 59 volumes
-    ├── toc_index.json    # Global search index of all 14,384 4-language headings
+    ├── catalog.json      # Master index of all 71 volumes
+    ├── toc_index.json    # Global search index of all 15,475 4-language headings
     ├── README.md         # Schema & integration guide
     └── books/
         └── khutbaat-e-faqeer-vol-XX/
@@ -33,4 +33,4 @@ Every TOC entry in `toc_index.json` and `books/<slug>/book.json` includes:
 - `title_roman_urdu` — Pure ASCII Roman Urdu for fast phonetic search
 
 ## Total WebP Footprint
-- **1111.30 MB** across 59 volumes (15,267 WebP scans).
+- **1245.52 MB** across 71 volumes (16,943 WebP scans).
