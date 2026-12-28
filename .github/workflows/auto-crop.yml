@@ -1,0 +1,99 @@
+name: Auto-Crop WebP Margins
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autocrop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  autocrop:
+    name: Auto-crop margins & update archives
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow & NumPy
+        run: pip install --quiet pillow numpy
+
+      - name: Run smart margin auto-crop across all 20,546 WebP pages
+        run: python tools/autocrop_webp.py
+
+      - name: Update index.html APP_DATA archive metadata
+        run: |
+          python - <<'PY'
+          import json, re
+          cat = json.load(open("maktaba/catalog.json", encoding="utf-8"))
+          by_slug = {b["slug"]: b for b in cat["books"]}
+          html = open("index.html", encoding="utf-8").read()
+          m = re.search(r"    const APP_DATA = (\{.*\});\n", html)
+          if not m:
+              raise SystemExit("APP_DATA not found")
+          data = json.loads(m.group(1))
+          for k in ("total_webp_mb", "total_archive_mb", "generated_at"):
+              if k in cat:
+                  data["meta"][k] = cat[k]
+          for b in data["books"]:
+              c = by_slug.get(b["slug"])
+              if c:
+                  for k in ("total_webp_mb", "archive_bytes", "archive_sha256"):
+                      if k in c:
+                          b[k] = c[k]
+          payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+          html = html[:m.start()] + "    const APP_DATA = " + payload + ";\n" + html[m.end():]
+          open("index.html", "w", encoding="utf-8", newline="\n").write(html)
+          print("Updated APP_DATA metadata in index.html")
+          PY
+
+      - name: Commit & push cropped images in safe chunks
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mapfile -t CHANGED_BOOKS < <(git status --porcelain maktaba/books | awk '{print $2}' | cut -d'/' -f3 | sort -u)
+          TOTAL=${#CHANGED_BOOKS[@]}
+          echo "Modified books to commit: $TOTAL"
+          if [ "$TOTAL" -eq 0 ]; then
+            echo "No pages required cropping."
+            exit 0
+          fi
+
+          CHUNK=15
+          IDX=0
+          PART=1
+          while [ "$IDX" -lt "$TOTAL" ]; do
+            SLICE=("${CHANGED_BOOKS[@]:$IDX:$CHUNK}")
+            PATHS=()
+            for s in "${SLICE[@]}"; do
+              PATHS+=("maktaba/books/$s")
+              if [ -f "maktaba/downloads/$s.zip" ]; then
+                PATHS+=("maktaba/downloads/$s.zip")
+              fi
+            done
+            git add -- "${PATHS[@]}"
+            git commit -m "chore(crop): auto-crop margins batch $PART [skip ci]" || true
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+            IDX=$((IDX + CHUNK))
+            PART=$((PART + 1))
+          done
+
+          git add index.html maktaba/catalog.json manifest.json version.json offline.html sw.js android/app/build.gradle src-tauri/tauri.conf.json .github/workflows/release.yml 2>/dev/null || true
+          git commit -m "chore(crop): finalize catalog, archives & app metadata [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
