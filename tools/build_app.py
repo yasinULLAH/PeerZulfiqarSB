@@ -431,7 +431,8 @@ def update_pwa_and_configs(catalog):
     if os.path.isfile(offline_path):
         off = open(offline_path, encoding="utf-8").read()
         off = off.replace("Maktaba Hazrat Mufti Syed Mukhtaruddin Shah Sahib (Rahmatullahi Alayh)", TITLE_EN)
-        off = off.replace("Maktaba", "Maktaba Khutbaat-e-Faqeer")
+        if "Maktaba Khutbaat-e-Faqeer" not in off:
+            off = off.replace("Maktaba", "Maktaba Khutbaat-e-Faqeer")
         with open(offline_path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(off)
 

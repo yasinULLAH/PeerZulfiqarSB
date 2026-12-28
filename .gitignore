@@ -15,3 +15,5 @@ whatsapp_message.txt
 /*.zip
 /newORmissingBooks/
 newORmissingBooks
+*pyc
+*playbook*
