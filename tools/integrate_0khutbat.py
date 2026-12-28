@@ -127,11 +127,69 @@ def extract_extra_khutbaat_titles():
         })
 
     out_path = os.path.join(MAK, "extra_toc_index.json")
+    mj_path = r"C:\phpserver\www\Maktaba Jibreel Andriod Version With Books and info\islahi_dataset\islahi_books.jsonl"
+    mj_added = 0
+    if os.path.isfile(mj_path):
+        with open(mj_path, encoding="utf-8", errors="ignore") as fh:
+            for line in fh:
+                if "ذوالفقار" not in line and "ذو الفقار" not in line:
+                    continue
+                try:
+                    o = json.loads(line)
+                except Exception:
+                    continue
+                title_book = (o.get("title") or "").strip()
+                author = (o.get("author") or "").strip()
+                if not any(k in (title_book + " " + author) for k in ("ذوالفقار", "ذو الفقار", "خطبات فقیر")):
+                    continue
+                slug = None
+                m_vol = re.search(r"خطبات فقیر جلد\s*(\d+)", title_book)
+                if m_vol:
+                    slug = f"khutbaat-e-faqeer-vol-{int(m_vol.group(1)):02d}"
+                elif "اہل دل" in title_book and "1" in title_book:
+                    slug = "ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01"
+                elif "برکات رمضان" in title_book:
+                    slug = "barakaat-e-ramzan"
+                elif "تابہ منزل" in title_book:
+                    slug = "ta-ba-manzil-sirf-deewanay-gaye"
+                elif "بدنظری" in title_book:
+                    slug = "bad-nazri"
+                if not slug or slug not in by_slug:
+                    continue
+                binfo = by_slug[slug]
+                page_count = int(binfo.get("page_count") or 1)
+                for h in o.get("toc") or []:
+                    ht = re.sub(r"\s+", " ", (h.get("heading") or "").strip())
+                    if len(ht) < 3 or ht in ("فہرست", "﷽"):
+                        continue
+                    nt = norm(ht)
+                    if not nt or (slug, nt) in existing_keys or (slug, nt) in seen_extra:
+                        continue
+                    seen_extra.add((slug, nt))
+                    raw_pg = str(h.get("page") or "1")
+                    m_pg = re.search(r"\d+", raw_pg)
+                    pdf_page = int(m_pg.group(0)) if m_pg else 1
+                    pdf_page = max(1, min(page_count, pdf_page))
+                    extra.append({
+                        "book_slug": slug,
+                        "toc_id": f"{slug}-mj-{len(extra)+1:04d}",
+                        "level": 2,
+                        "type": "mj_index",
+                        "printed_page": None,
+                        "pdf_page": pdf_page,
+                        "title_urdu": ht,
+                        "title_english": "",
+                        "title_arabic": "",
+                        "title_roman_urdu": "",
+                        "source": "MaktabaJibreel",
+                    })
+                    mj_added += 1
+
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(
             {
                 "schema_version": "2.0",
-                "source": "0Khutbat/data.AM (Khutbaat-e-Faqeer volumes only)",
+                "source": "0Khutbat/data.AM + MaktabaJibreel/islahi_books.jsonl (Peer Zulfiqar books only)",
                 "total_entries": len(extra),
                 "entries": extra,
             },
@@ -140,7 +198,7 @@ def extract_extra_khutbaat_titles():
             indent=2,
         )
         fh.write("\n")
-    print(f"Wrote {out_path}: {len(extra)} new alternate Urdu headings (0 existing TOC touched)")
+    print(f"Wrote {out_path}: {len(extra)} new alternate Urdu headings ({mj_added} from Maktaba Jibreel, 0 existing TOC touched)")
     return extra
 
 
