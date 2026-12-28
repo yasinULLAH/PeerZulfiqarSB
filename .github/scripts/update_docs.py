@@ -34,7 +34,7 @@ def english():
 
 | Download | Platform | What it is |
 |---|---|---|
-| [**%s**](%s) | Android | **Offline APK** - the full app and all 71 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept). |
+| [**%s**](%s) | Android | **Offline APK** - the full app and all 90 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept). |
 | [**%s-live.apk**](%s) | Android | **Live APK** - install once and forget. Needs internet only for the first launch, then updates itself from the web. **Recommended for daily use.** |
 | [**%s-portable.exe**](%s) | Windows 10 / 11 | **Portable EXE** - a single file, no installer, works offline, runs from a USB stick. |
 | [**Open in browser (PWA)**](%s) | Any device | Open the live web app, then use *Install app* / *Add to Home screen*. Works offline after the first visit. |
@@ -42,7 +42,7 @@ def english():
 
 **Which one should I pick?**
 
-- **Live APK** is the best daily driver. After the first launch with internet, its service worker caches the app so it keeps working offline, and every new version arrives automatically on the next launch. Open *Data & Settings* and tap *Download Everything for Offline Use* to keep all 16,943 page scans on the phone as well (about 1.25 GB).
+- **Live APK** is the best daily driver. After the first launch with internet, its service worker caches the app so it keeps working offline, and every new version arrives automatically on the next launch. Open *Data & Settings* and tap *Download Everything for Offline Use* to keep all 20,546 page scans on the phone as well (about 1.49 GB).
 - **Offline APK** is a frozen copy for archives and for phones that will never see the internet. To update it, install the newer offline APK over the old one.
 - Both APKs are signed with the same permanent release key, so each one installs over its own older versions without uninstalling and without losing data. The Live APK is a **separate Android app** (package `.live`): its data is not shared with the Offline APK, so use *Backup / Restore* in the app to move your notes and bookmarks between them.
 - If an update is not visible yet, GitHub Pages may need about 10 minutes - fully close and reopen the app once.
@@ -59,12 +59,12 @@ def urdu():
 
 | ڈاؤن لوڈ | پلیٹ فارم | تفصیل |
 |---|---|---|
-| [**%s**](%s) | اینڈرائیڈ | **آف لائن APK** - پوری ایپ اور تمام 71 کتابیں و جلدیں فائل کے اندر ہیں۔ انٹرنیٹ کے بغیر ہمیشہ چلتی ہے۔ نیا ورژن اسی کے اوپر انسٹال کریں، آپ کا ڈیٹا محفوظ رہتا ہے۔ |
+| [**%s**](%s) | اینڈرائیڈ | **آف لائن APK** - پوری ایپ اور تمام 90 کتابیں و جلدیں فائل کے اندر ہیں۔ انٹرنیٹ کے بغیر ہمیشہ چلتی ہے۔ نیا ورژن اسی کے اوپر انسٹال کریں، آپ کا ڈیٹا محفوظ رہتا ہے۔ |
 | [**%s-live.apk**](%s) | اینڈرائیڈ | **لائیو APK** - ایک بار انسٹال کریں اور بھول جائیں۔ صرف پہلی بار انٹرنیٹ چاہیے، پھر خود اپ ڈیٹ ہوتی رہتی ہے۔ **روزانہ استعمال کے لیے بہترین۔** |
 | [**%s-portable.exe**](%s) | ونڈوز 10 / 11 | **پورٹیبل EXE** - صرف ایک فائل، انسٹال کی ضرورت نہیں، انٹرنیٹ کے بغیر چلتی ہے، USB سے بھی چلتی ہے۔ |
 | [**براؤزر میں کھولیں (PWA)**](%s) | ہر ڈیوائس | ویب ایپ کھول کر *Install app* یا *Add to Home screen* دبائیں۔ پہلی وزٹ کے بعد انٹرنیٹ کے بغیر بھی چلتی ہے۔ |
 
-- لائیو APK میں *سیٹنگز* کھول کر *Download Everything for Offline Use* دبائیں تو تمام 16,943 صفحات بھی موبائل میں محفوظ ہو جاتے ہیں (تقریباً 1.25 GB)۔
+- لائیو APK میں *سیٹنگز* کھول کر *Download Everything for Offline Use* دبائیں تو تمام 20,546 صفحات بھی موبائل میں محفوظ ہو جاتے ہیں (تقریباً 1.49 GB)۔
 - لائیو APK ایک الگ اینڈرائیڈ ایپ ہے، اس کا ڈیٹا آف لائن APK سے الگ ہوتا ہے۔ نوٹس اور بک مارکس منتقل کرنے کے لیے ایپ کا *Backup / Restore* استعمال کریں۔
 - اگر انسٹال کے دوران "Installing..." پر رک جائے تو انسٹال کے وقت کچھ دیر کے لیے Play Protect بند کر دیں۔
 %s""" % (START, STAMP, OFFLINE_LABEL, OFFLINE, APP, LIVE, APP, EXE, PAGES, END)

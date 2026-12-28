@@ -32,17 +32,17 @@
 
 | Metric | Value |
 |---|---|
-| **Volumes Included** | **71 Books & Volumes** (`khutbaat-e-faqeer-vol-01..44` + **27 standalone books**) |
+| **Volumes Included** | **90 Books & Volumes** (`khutbaat-e-faqeer-vol-01..44` + **46 standalone books**) |
 | **Missing Volumes** | **None for Khutbaat-e-Faqeer (44/44 complete)** |
-| **Total Pages** | **16,943** WebP scans |
-| **Non-Blank Text Pages** | **16,937 / 16,943** *(only 6 blank spacer pages: Vol 15 p.125, Vol 16 p.11, Vol 18 p.99, `ahle-dil-vol-04` p.49, `misali-aurat` pp.192–193)* |
-| **Clean Unicode Characters** | **21,723,865** (`0` `\ufffd` replacement chars) |
-| **4-Language TOC Entries** | **15,475** (Urdu, English, Arabic, Roman Urdu) |
-| **WebP Scans Size (Compressed)** | **1,245.52 MB** *(compressed with `compress_webp.py` / `compress_new_webps.py`, `0` failures)* |
-| **Offline `.zip` Archives Size** | **1,347.63 MB** *(71 files in `maktaba/downloads/`)* |
+| **Total Pages** | **20,546** WebP scans |
+| **Non-Blank Text Pages** | **20,528 / 20,546** *(only 18 empty/blank pages across 90 books)* |
+| **Clean Unicode Characters** | **26,081,893** (`0` `\ufffd` replacement chars) |
+| **4-Language TOC Entries** | **17,184** (Urdu, English, Arabic, Roman Urdu) |
+| **WebP Scans Size (Compressed)** | **1,491.42 MB** *(compressed with `compress_webp.py` / `compress_new_webps.py`, `0` failures)* |
+| **Offline `.zip` Archives Size** | **1,598.03 MB** *(90 files in `maktaba/downloads/`)* |
 | **Default Offline Volume** | `khutbaat-e-faqeer-vol-01` (**20.29 MB**, auto-downloads on first launch) |
 | **Volume 19 Patch** | Verified applied (`289/289` pages, `371,388` chars; PDF pages `201, 205, 206, 207, 208` match 100%) |
-| **Compiled `index.html`** | Rebuilt dynamically by `tools/build_app.py` (71 books, 71 covers, 15,475 TOC tuples, 355 sample pages) |
+| **Compiled `index.html`** | Rebuilt dynamically by `tools/build_app.py` (90 books, 90 covers, 17,184 TOC tuples, 450 sample pages) |
 
 ---
 

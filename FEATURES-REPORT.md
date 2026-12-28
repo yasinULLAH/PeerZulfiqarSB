@@ -1,11 +1,11 @@
 # Features & Verification Report — Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 
 ## Corpus Totals (Verified)
-- **Volumes:** 71 (Khutbaat-e-Faqeer)
-- **Total Pages:** 16,943 WebP scans (1245.52 MB)
-- **Clean Unicode Text Pages:** 16,937 / 16,943 (remaining pages are blank spacer pages)
-- **Total Clean Unicode Characters:** 21,723,865
-- **4-Language TOC Entries:** 15,475 (Urdu, English, Arabic, Roman Urdu)
+- **Volumes:** 90 (Khutbaat-e-Faqeer)
+- **Total Pages:** 20,546 WebP scans (1491.42 MB)
+- **Clean Unicode Text Pages:** 20,528 / 20,546 (remaining pages are blank spacer pages)
+- **Total Clean Unicode Characters:** 26,081,893
+- **4-Language TOC Entries:** 17,184 (Urdu, English, Arabic, Roman Urdu)
 - **Text Source:** 100% multimodal vision transcription (`vision_unicode`), `0` replacement characters (`\ufffd`), `0` missing WebP files.
 
 ## Included Modules (Identical to `muftiSB`)
