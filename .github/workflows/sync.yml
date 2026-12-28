@@ -1,0 +1,152 @@
+name: Sync to Google Drive & Kaggle
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.github/social-preview.png'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GDRIVE_REMOTE: gdrive:PeerZulfiqarSB
+  KAGGLE_DATASET_SLUG: peer-zulfiqar-khutbaat-e-faqeer
+
+jobs:
+  gdrive-sync:
+    name: Sync to Google Drive (rclone)
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    env:
+      RCLONE_CONF_BASE64: ${{ secrets.RCLONE_CONF_BASE64 }}
+    steps:
+      - name: Check rclone secret
+        id: check
+        run: |
+          if [ -z "$RCLONE_CONF_BASE64" ]; then
+            echo "::notice::RCLONE_CONF_BASE64 secret is not set; skipping Google Drive sync."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Install rclone
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          sudo -v
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          rclone version
+
+      - name: Configure rclone securely
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          mkdir -p "$HOME/.config/rclone"
+          printf '%s' "$RCLONE_CONF_BASE64" | base64 -d > "$HOME/.config/rclone/rclone.conf"
+          chmod 600 "$HOME/.config/rclone/rclone.conf"
+
+      - name: Incremental sync to Google Drive (new/changed files only, with progress & ETA)
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          rclone sync ./ "${GDRIVE_REMOTE}" \
+            --fast-list \
+            --transfers 16 \
+            --checkers 32 \
+            --drive-chunk-size 64M \
+            --drive-pacer-min-sleep 10ms \
+            --drive-pacer-burst 200 \
+            --max-backlog 20000 \
+            --checksum \
+            --stats 10s \
+            --stats-one-line \
+            --progress \
+            --exclude ".git/**" \
+            --exclude ".github/**" \
+            --exclude "android/.gradle/**" \
+            --exclude "android/build/**" \
+            --exclude "android/app/build/**" \
+            --exclude "android/app/src/bundled/**" \
+            --exclude "src-tauri/target/**" \
+            --exclude "src-tauri/gen/**" \
+            --exclude "www/**" \
+            --exclude "dist/**" \
+            --exclude "newORmissingBooks/**" \
+            --exclude "/*.zip" \
+            --exclude "*.keystore" \
+            --exclude "*.jks" \
+            --exclude "whatsapp_message.txt"
+
+      - name: Verify Google Drive size summary
+        if: steps.check.outputs.enabled == 'true'
+        run: rclone size "${GDRIVE_REMOTE}" --fast-list
+
+      - name: Clean up rclone config
+        if: always() && steps.check.outputs.enabled == 'true'
+        run: rm -f "$HOME/.config/rclone/rclone.conf"
+
+  kaggle-sync:
+    name: Sync Dataset to Kaggle
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - name: Check Kaggle secrets
+        id: check
+        run: |
+          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then
+            echo "::notice::KAGGLE_USERNAME / KAGGLE_KEY secrets are not set yet; skipping Kaggle sync. Add them in Repo Settings -> Secrets -> Actions to enable."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Install Kaggle CLI
+        if: steps.check.outputs.enabled == 'true'
+        run: pip install --quiet --upgrade kaggle
+
+      - name: Prepare clean Kaggle dataset folder (data & required docs only)
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          rm -rf kaggle_pkg
+          mkdir -p kaggle_pkg
+          cp -r maktaba/catalog.json maktaba/toc_index.json maktaba/README.md maktaba/books kaggle_pkg/
+          cp DATASET-README.md kaggle_pkg/DATASET-README.md
+          cat > kaggle_pkg/dataset-metadata.json <<EOF
+          {
+            "title": "Maktaba Khutbaat-e-Faqeer (Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi RA)",
+            "id": "${KAGGLE_USERNAME}/${KAGGLE_DATASET_SLUG}",
+            "licenses": [{"name": "other"}]
+          }
+          EOF
+          echo "Kaggle package size: $(du -sh kaggle_pkg | cut -f1)"
+
+      - name: Create or update Kaggle dataset version
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          set -e
+          DATASET_ID="${KAGGLE_USERNAME}/${KAGGLE_DATASET_SLUG}"
+          if kaggle datasets status "$DATASET_ID" >/dev/null 2>&1; then
+            kaggle datasets version -p kaggle_pkg -m "Sync ${GITHUB_SHA:0:7}: updated Khutbaat-e-Faqeer dataset" --dir-mode zip
+          else
+            kaggle datasets create -p kaggle_pkg --dir-mode zip
+          fi

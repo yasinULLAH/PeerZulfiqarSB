@@ -158,7 +158,7 @@ def build_social_preview(logo_1024):
     draw.text((tx, 256), "DIGITAL ISLAMIC LIBRARY", font=f_sub, fill=gold)
     draw.text((tx, 308), "Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (RA)", font=f_author, fill=soft_white)
 
-    pills = [f"{n_books} Volumes", f"{n_pages} Pages", "100% Offline"]
+    pills = [f"{n_books} Books", f"{n_pages} Pages", "100% Offline"]
     px_cur = tx
     py_cur = 368
     for text in pills:

@@ -29,8 +29,8 @@ def main():
     chars_m = f"{n_chars / 1_000_000:.2f}M"
 
     table_rows = "\n".join(
-        f"| {b['vol_num']} | `{b['slug']}` | {b['title_urdu']} | {b['title_english']} | {b['page_count']} | {b['text_pages_count']} | {b['text_char_count']:,} | {b['toc_count']} | {b['total_webp_mb']:.2f} MB |"
-        for b in books
+        f"| {idx} | `{b['slug']}` | {b['title_urdu']} | {b['title_english']} | {b['page_count']} | {b['text_pages_count']} | {b['text_char_count']:,} | {b['toc_count']} | {b['total_webp_mb']:.2f} MB |"
+        for idx, b in enumerate(books, 1)
     )
     missing_note_en = (
         f"\n> **Note on Missing Volumes:** Volumes `{missing}` are not yet present in the merged archive. Once supplied, re-run `tools/merge_accounts.py`, `tools/build_app.py`, and `tools/generate_docs.py` to merge them seamlessly into the app and docs.\n"

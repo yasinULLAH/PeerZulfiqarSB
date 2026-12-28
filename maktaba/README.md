@@ -1,8 +1,6 @@
 # Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh) — v2.0 Dataset
 
-Production-ready digital library dataset and single-file HTML5 web application containing **38 verified volumes**, **10,067 optimized WebP pages**, **10,064 vision-transcribed Unicode text pages (12,415,949 characters)**, and **10,437 4-language Table of Contents headings** (Urdu, English, Arabic, Roman Urdu).
-
-> **Note on Missing Volumes:** Volumes `[22, 23, 24, 25, 26]` are not yet present in the merged archive. Once supplied, re-run `tools/merge_accounts.py`, `tools/build_app.py`, and `tools/generate_docs.py` to merge them seamlessly into the app and docs.
+Production-ready digital library dataset and single-file HTML5 web application containing **59 verified volumes**, **15,267 optimized WebP pages**, **15,263 vision-transcribed Unicode text pages (19,446,063 characters)**, and **14,384 4-language Table of Contents headings** (Urdu, English, Arabic, Roman Urdu).
 
 ## Live Hosting & Repository
 - **Live Web App (GitHub Pages):** [https://yasinullah.github.io/PeerZulfiqarSB/](https://yasinullah.github.io/PeerZulfiqarSB/)
@@ -15,8 +13,8 @@ Production-ready digital library dataset and single-file HTML5 web application c
 PeerZulfiqarSB/
 ├── index.html            # Self-contained single-file HTML5 digital library app
 └── maktaba/
-    ├── catalog.json      # Master index of all 38 volumes
-    ├── toc_index.json    # Global search index of all 10,437 4-language headings
+    ├── catalog.json      # Master index of all 59 volumes
+    ├── toc_index.json    # Global search index of all 14,384 4-language headings
     ├── README.md         # Schema & integration guide
     └── books/
         └── khutbaat-e-faqeer-vol-XX/
@@ -35,4 +33,4 @@ Every TOC entry in `toc_index.json` and `books/<slug>/book.json` includes:
 - `title_roman_urdu` — Pure ASCII Roman Urdu for fast phonetic search
 
 ## Total WebP Footprint
-- **761.96 MB** across 38 volumes (10,067 WebP scans).
+- **1111.30 MB** across 59 volumes (15,267 WebP scans).
