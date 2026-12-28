@@ -1,4 +1,4 @@
-﻿package com.yasinullah.khutbaatfaqeer;
+package com.yasinullah.khutbaatfaqeer;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;

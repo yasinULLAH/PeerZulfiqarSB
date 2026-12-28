@@ -70,8 +70,9 @@ jobs:
             --max-backlog 20000 \
             --checksum \
             --stats 10s \
-            --stats-one-line \
-            --progress \
+            --stats-one-line-date \
+            --stats-log-level NOTICE \
+            --log-level NOTICE \
             --exclude ".git/**" \
             --exclude ".github/**" \
             --exclude "android/.gradle/**" \
