@@ -104,15 +104,20 @@ jobs:
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_CREDENTIALS_BASE64: ${{ secrets.KAGGLE_CREDENTIALS_BASE64 }}
     steps:
       - name: Check Kaggle secrets
         id: check
         run: |
-          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then
-            echo "::notice::KAGGLE_USERNAME / KAGGLE_KEY secrets are not set yet; skipping Kaggle sync. Add them in Repo Settings -> Secrets -> Actions to enable."
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ -n "$KAGGLE_CREDENTIALS_BASE64" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "auth=oauth" >> "$GITHUB_OUTPUT"
+          elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "auth=legacy" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Kaggle secrets are not set yet; skipping Kaggle sync."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Checkout repository
@@ -124,6 +129,13 @@ jobs:
       - name: Install Kaggle CLI
         if: steps.check.outputs.enabled == 'true'
         run: pip install --quiet --upgrade kaggle
+
+      - name: Configure Kaggle credentials securely
+        if: steps.check.outputs.enabled == 'true' && steps.check.outputs.auth == 'oauth'
+        run: |
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "$KAGGLE_CREDENTIALS_BASE64" | base64 -d > "$HOME/.kaggle/credentials.json"
+          chmod 600 "$HOME/.kaggle/credentials.json"
 
       - name: Prepare clean Kaggle dataset folder (data & required docs only)
         if: steps.check.outputs.enabled == 'true'
@@ -147,7 +159,11 @@ jobs:
           set -e
           DATASET_ID="${KAGGLE_USERNAME}/${KAGGLE_DATASET_SLUG}"
           if kaggle datasets status "$DATASET_ID" >/dev/null 2>&1; then
-            kaggle datasets version -p kaggle_pkg -m "Sync ${GITHUB_SHA:0:7}: updated Khutbaat-e-Faqeer dataset" --dir-mode zip
+            kaggle datasets version -p kaggle_pkg -m "Sync ${GITHUB_SHA:0:7}: complete 90-book Khutbaat-e-Faqeer dataset" --dir-mode zip
           else
             kaggle datasets create -p kaggle_pkg --dir-mode zip
           fi
+
+      - name: Clean up Kaggle credentials
+        if: always() && steps.check.outputs.auth == 'oauth'
+        run: rm -f "$HOME/.kaggle/credentials.json"
