@@ -104,12 +104,16 @@ jobs:
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_CREDENTIALS_BASE64: ${{ secrets.KAGGLE_CREDENTIALS_BASE64 }}
     steps:
       - name: Check Kaggle secrets
         id: check
         run: |
-          if [ -n "$KAGGLE_CREDENTIALS_BASE64" ]; then
+          if [ -n "$KAGGLE_API_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "auth=token" >> "$GITHUB_OUTPUT"
+          elif [ -n "$KAGGLE_CREDENTIALS_BASE64" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "auth=oauth" >> "$GITHUB_OUTPUT"
           elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
@@ -128,14 +132,27 @@ jobs:
 
       - name: Install Kaggle CLI
         if: steps.check.outputs.enabled == 'true'
-        run: pip install --quiet --upgrade kaggle
+        run: pip install --quiet "kaggle==2.2.5"
 
       - name: Configure Kaggle credentials securely
         if: steps.check.outputs.enabled == 'true' && steps.check.outputs.auth == 'oauth'
         run: |
           mkdir -p "$HOME/.kaggle"
-          printf '%s' "$KAGGLE_CREDENTIALS_BASE64" | base64 -d > "$HOME/.kaggle/credentials.json"
+          printf '%s' "$KAGGLE_CREDENTIALS_BASE64" | tr -d '[:space:]' | base64 -d > "$HOME/.kaggle/credentials.json"
           chmod 600 "$HOME/.kaggle/credentials.json"
+          python3 - <<'PY'
+          import json, os
+          p = os.path.expanduser("~/.kaggle/credentials.json")
+          d = json.load(open(p, encoding="utf-8"))
+          tok = (d.get("access_token") or "").strip()
+          if tok:
+              print(f"::add-mask::{tok}")
+              with open(os.path.expanduser("~/.kaggle/access_token"), "w", encoding="utf-8") as fh:
+                  fh.write(tok)
+              os.chmod(os.path.expanduser("~/.kaggle/access_token"), 0o600)
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+                  fh.write(f"KAGGLE_API_TOKEN={tok}\n")
+          PY
 
       - name: Prepare clean Kaggle dataset folder (data & required docs only)
         if: steps.check.outputs.enabled == 'true'
