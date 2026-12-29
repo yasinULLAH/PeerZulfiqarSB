@@ -1,11 +1,6 @@
 name: Sync to Google Drive & Kaggle
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - '.github/social-preview.png'
   workflow_dispatch:
 
 concurrency:
