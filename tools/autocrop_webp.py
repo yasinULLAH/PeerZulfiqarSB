@@ -1,8 +1,9 @@
+import argparse
 import datetime
 import hashlib
 import json
 import os
-import sys
+import shutil
 import time
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -15,47 +16,192 @@ MAK = os.path.join(ROOT, "maktaba")
 BOOKS_DIR = os.path.join(MAK, "books")
 DOWNLOADS_DIR = os.path.join(MAK, "downloads")
 
-INK_THRESH = 235
-MIN_SAVED_RATIO = 0.03
-MAX_SAVED_RATIO = 0.65
-PAD_RATIO = 0.018
-PAD_MIN = 18
-WEBP_QUALITY = 72
+INK_THRESH = 178
+MIN_SAVED_RATIO = 0.02
+MAX_SAVED_RATIO = 0.68
+PAD_RATIO = 0.005
+PAD_MIN = 5
+WEBP_QUALITY = 68
+WATERMARK_CHROMA = 16
+NEIGHBOR_MIN = 6
 
 
-def find_safe_bbox(gray_arr):
-    h, w = gray_arr.shape
+def despeckle_mask(dark):
+    p = np.pad(dark.astype(np.uint8), 2, mode="constant")
+    h, w = dark.shape
+    acc = np.zeros((h, w), dtype=np.uint8)
+    for dy in range(5):
+        for dx in range(5):
+            acc += p[dy:dy + h, dx:dx + w]
+    return dark & (acc >= NEIGHBOR_MIN)
+
+
+def find_content_span(counts, min_px, min_run=2, win=4):
+    active = counts >= min_px
+    idx = np.where(active)[0]
+    if len(idx) == 0:
+        return None
+    n = len(counts)
+    start = None
+    for i in idx:
+        hi = min(n, i + win)
+        if active[i:hi].sum() >= min_run:
+            start = int(i)
+            break
+    if start is None:
+        return None
+    end = None
+    for i in idx[::-1]:
+        lo = max(0, i - win + 1)
+        if active[lo:i + 1].sum() >= min_run:
+            end = int(i) + 1
+            break
+    if end is None or end <= start:
+        return None
+    return start, end
+
+
+def strip_edge_bars(row_counts, w, h, top, bottom, min_row_px, clean_arr=None, wm_blue_arr=None):
+    edge_zone = int(h * 0.14)
+    gap_min = max(12, int(h * 0.018))
+    while bottom - top > int(h * 0.4):
+        zone_start = max(top, h - edge_zone)
+        if bottom <= zone_start:
+            break
+        sub = row_counts[zone_start:bottom]
+        ink_rows = np.where(sub >= min_row_px)[0]
+        if len(ink_rows) == 0:
+            break
+        last_rel = int(ink_rows[-1])
+        first_rel = last_rel
+        while first_rel > 0 and sub[first_rel - 1] >= min_row_px:
+            first_rel -= 1
+        band_h = last_rel - first_rel + 1
+        band_abs_start = zone_start + first_rel
+        band_abs_end = zone_start + last_rel + 1
+        band_mean = float(sub[first_rel:last_rel + 1].mean())
+        is_thin_bar = band_h <= 22 and band_mean >= w * 0.12
+        if not is_thin_bar and clean_arr is not None and band_h <= 30:
+            cols_hit = np.where(clean_arr[band_abs_start:band_abs_end, :].sum(axis=0) > 0)[0]
+            if len(cols_hit) >= 2:
+                span_ratio = float(cols_hit[-1] - cols_hit[0] + 1) / float(w)
+                if span_ratio >= 0.72 and band_mean >= w * 0.05:
+                    is_thin_bar = True
+        is_small_speck_band = band_h <= 12 and band_mean < max(min_row_px * 2.5, w * 0.025)
+        has_watermark_color = False
+        if wm_blue_arr is not None and band_h <= 38:
+            wm_px = int(wm_blue_arr[band_abs_start:band_abs_end, :].sum())
+            has_watermark_color = wm_px >= 60
+        if not (is_thin_bar or is_small_speck_band or has_watermark_color):
+            break
+        prev_ink = np.where(row_counts[top:band_abs_start] >= min_row_px)[0]
+        if len(prev_ink) == 0:
+            break
+        prev_end = top + int(prev_ink[-1]) + 1
+        req_gap = 2 if has_watermark_color else gap_min
+        if band_abs_start - prev_end < req_gap:
+            break
+        bottom = prev_end
+    return top, bottom
+
+
+def strip_side_shadows(col_counts, w, h, left, right, min_col_px):
+    edge_zone = int(w * 0.12)
+    gap_min = max(14, int(w * 0.018))
+    while right - left > int(w * 0.55):
+        zone_end = min(right, left + edge_zone)
+        if left >= zone_end:
+            break
+        sub = col_counts[left:zone_end]
+        ink_cols = np.where(sub >= min_col_px)[0]
+        if len(ink_cols) == 0:
+            break
+        first_rel = int(ink_cols[0])
+        last_rel = first_rel
+        while last_rel + 1 < len(sub) and sub[last_rel + 1] >= min_col_px:
+            last_rel += 1
+        band_w = last_rel - first_rel + 1
+        band_abs_end = left + last_rel + 1
+        if band_w > 18:
+            break
+        next_ink = np.where(col_counts[band_abs_end:right] >= min_col_px)[0]
+        if len(next_ink) == 0:
+            break
+        next_start = band_abs_end + int(next_ink[0])
+        if next_start - band_abs_end < gap_min:
+            break
+        left = next_start
+    while right - left > int(w * 0.55):
+        zone_start = max(left, right - edge_zone)
+        if right <= zone_start:
+            break
+        sub = col_counts[zone_start:right]
+        ink_cols = np.where(sub >= min_col_px)[0]
+        if len(ink_cols) == 0:
+            break
+        last_rel = int(ink_cols[-1])
+        first_rel = last_rel
+        while first_rel > 0 and sub[first_rel - 1] >= min_col_px:
+            first_rel -= 1
+        band_w = last_rel - first_rel + 1
+        band_abs_start = zone_start + first_rel
+        if band_w > 18:
+            break
+        prev_ink = np.where(col_counts[left:band_abs_start] >= min_col_px)[0]
+        if len(prev_ink) == 0:
+            break
+        prev_end = left + int(prev_ink[-1]) + 1
+        if band_abs_start - prev_end < gap_min:
+            break
+        right = prev_end
+    return left, right
+
+
+def find_safe_bbox(rgb_arr):
+    h, w, _ = rgb_arr.shape
     if h < 120 or w < 120:
         return None
-    dark = gray_arr < INK_THRESH
-    total_dark = int(dark.sum())
-    if total_dark < 60:
+
+    r = rgb_arr[:, :, 0].astype(np.int32)
+    g = rgb_arr[:, :, 1].astype(np.int32)
+    b = rgb_arr[:, :, 2].astype(np.int32)
+    gray = (r * 77 + g * 150 + b * 29) >> 8
+    chroma = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+
+    dark = gray < INK_THRESH
+    wm_blue = (chroma > 24) & ((b - r) > 14)
+    bot_cut = int(h * 0.86)
+    dark[bot_cut:, :] &= ~wm_blue[bot_cut:, :]
+
+    if int(dark.sum()) < 80:
         return None
 
-    row_counts = dark.sum(axis=1)
-    col_counts = dark.sum(axis=0)
-    min_row_px = max(3, int(w * 0.002))
-    min_col_px = max(3, int(h * 0.002))
+    clean = despeckle_mask(dark)
+    if int(clean.sum()) < 80:
+        clean = dark
 
-    rows = np.where(row_counts >= min_row_px)[0]
-    cols = np.where(col_counts >= min_col_px)[0]
-    if len(rows) < 10 or len(cols) < 10:
+    row_counts = clean.sum(axis=1)
+    col_counts = clean.sum(axis=0)
+
+    min_row_px = max(6, int(w * 0.006))
+    min_col_px = max(12, int(h * 0.012))
+
+    rspan = find_content_span(row_counts, min_row_px)
+    cspan = find_content_span(col_counts, min_col_px)
+    if rspan is None or cspan is None:
         return None
 
-    top = int(rows[0])
-    bottom = int(rows[-1]) + 1
-    left = int(cols[0])
-    right = int(cols[-1]) + 1
+    top, bottom = rspan
+    left, right = cspan
 
-    edge_band = max(4, int(min(h, w) * 0.01))
-    if top < edge_band and row_counts[top:min(h, top + 6)].mean() < min_row_px * 2:
-        inner_rows = np.where(row_counts[edge_band:] >= min_row_px)[0]
-        if len(inner_rows):
-            top = int(inner_rows[0]) + edge_band
-    if bottom > h - edge_band and row_counts[max(0, bottom - 6):bottom].mean() < min_row_px * 2:
-        inner_rows = np.where(row_counts[:h - edge_band] >= min_row_px)[0]
-        if len(inner_rows):
-            bottom = int(inner_rows[-1]) + 1
+    top, bottom = strip_edge_bars(row_counts, w, h, top, bottom, min_row_px, clean, wm_blue)
+
+    sub_col_counts = clean[top:bottom, :].sum(axis=0)
+    cspan2 = find_content_span(sub_col_counts, min_col_px)
+    if cspan2 is not None:
+        left, right = cspan2
+
+    left, right = strip_side_shadows(sub_col_counts, w, h, left, right, min_col_px)
 
     pad = max(PAD_MIN, round(max(h, w) * PAD_RATIO))
     top = max(0, top - pad)
@@ -75,19 +221,38 @@ def find_safe_bbox(gray_arr):
 
 
 def process_one(args):
-    slug, img_path = args
+    slug, img_path, preview_dir = args
     try:
         before = os.path.getsize(img_path)
         with Image.open(img_path) as im:
             im.load()
-            if im.mode not in ("RGB", "RGBA"):
-                im = im.convert("RGB")
-            orig_w, orig_h = im.size
-            gray = np.array(im.convert("L"))
-            bbox = find_safe_bbox(gray)
+            rgb = im.convert("RGB")
+            orig_w, orig_h = rgb.size
+            arr = np.array(rgb)
+            bbox = find_safe_bbox(arr)
+            if preview_dir:
+                fn = os.path.basename(img_path)
+                b_out = os.path.join(preview_dir, f"{slug}__{fn}__BEFORE.webp")
+                a_out = os.path.join(preview_dir, f"{slug}__{fn}__AFTER.webp")
+                shutil.copy2(img_path, b_out)
+                if bbox is None:
+                    shutil.copy2(img_path, a_out)
+                    return (slug, img_path, before, before, orig_w, orig_h, orig_w, orig_h, False, None)
+                cropped = rgb.crop(bbox)
+                new_w, new_h = cropped.size
+                cropped.save(
+                    a_out,
+                    "WEBP",
+                    quality=WEBP_QUALITY,
+                    method=6,
+                    smart_subsampling=True,
+                    use_sharp_yuv=True,
+                )
+                after = os.path.getsize(a_out)
+                return (slug, img_path, before, after, orig_w, orig_h, new_w, new_h, True, None)
             if bbox is None:
-                return (slug, img_path, before, before, orig_w, orig_h, False, None)
-            cropped = im.crop(bbox)
+                return (slug, img_path, before, before, orig_w, orig_h, orig_w, orig_h, False, None)
+            cropped = rgb.crop(bbox)
             new_w, new_h = cropped.size
             tmp = img_path + ".tmp"
             cropped.save(
@@ -100,9 +265,9 @@ def process_one(args):
             )
             after = os.path.getsize(tmp)
             os.replace(tmp, img_path)
-            return (slug, img_path, before, after, new_w, new_h, True, None)
+            return (slug, img_path, before, after, orig_w, orig_h, new_w, new_h, True, None)
     except Exception as exc:
-        return (slug, img_path, 0, 0, 0, 0, False, str(exc))
+        return (slug, img_path, 0, 0, 0, 0, 0, 0, False, str(exc))
 
 
 def rebuild_book_zip(slug):
@@ -137,16 +302,35 @@ def rebuild_book_zip(slug):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--books", default="")
+    parser.add_argument("--preview-dir", default="")
+    parser.add_argument("--sample-per-book", type=int, default=0)
+    args = parser.parse_args()
+
     started = time.time()
+    all_slugs = sorted(d for d in os.listdir(BOOKS_DIR) if os.path.isdir(os.path.join(BOOKS_DIR, d)))
+    if args.books:
+        wanted = {s.strip() for s in args.books.split(",") if s.strip()}
+        slugs = [s for s in all_slugs if s in wanted]
+    else:
+        slugs = all_slugs
+
+    if args.preview_dir:
+        os.makedirs(args.preview_dir, exist_ok=True)
+
     tasks = []
-    slugs = sorted(d for d in os.listdir(BOOKS_DIR) if os.path.isdir(os.path.join(BOOKS_DIR, d)))
     for slug in slugs:
         pdir = os.path.join(BOOKS_DIR, slug, "pages")
         if not os.path.isdir(pdir):
             continue
-        for fn in sorted(os.listdir(pdir)):
-            if fn.lower().endswith(".webp"):
-                tasks.append((slug, os.path.join(pdir, fn)))
+        files = sorted(fn for fn in os.listdir(pdir) if fn.lower().endswith(".webp"))
+        if args.sample_per_book > 0 and len(files) > args.sample_per_book:
+            n = args.sample_per_book
+            idxs = [int((i + 1) * len(files) / (n + 1)) for i in range(n)]
+            files = [files[i] for i in idxs]
+        for fn in files:
+            tasks.append((slug, os.path.join(pdir, fn), args.preview_dir))
 
     print(f"Scanning {len(tasks)} WebP pages across {len(slugs)} books...", flush=True)
     workers = min(8, max(2, os.cpu_count() or 2))
@@ -157,11 +341,12 @@ def main():
     cropped_count = 0
     fail_count = 0
     done = 0
+    preview_rows = []
 
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futs = [pool.submit(process_one, t) for t in tasks]
         for fut in as_completed(futs):
-            slug, img_path, before, after, w, h, changed, err = fut.result()
+            slug, img_path, before, after, ow, oh, nw, nh, changed, err = fut.result()
             done += 1
             if err:
                 fail_count += 1
@@ -172,8 +357,10 @@ def main():
                 if changed:
                     cropped_count += 1
                     cropped_by_slug[slug] = cropped_by_slug.get(slug, 0) + 1
-                    size_updates[(slug, os.path.basename(img_path))] = (w, h, after)
-            if done % 500 == 0 or done == len(tasks):
+                    size_updates[(slug, os.path.basename(img_path))] = (nw, nh, after)
+                if args.preview_dir:
+                    preview_rows.append((slug, os.path.basename(img_path), ow, oh, nw, nh, before, after, changed))
+            if not args.preview_dir and (done % 500 == 0 or done == len(tasks)):
                 elapsed = time.time() - started
                 pct = done / max(1, len(tasks)) * 100
                 print(
@@ -181,6 +368,24 @@ def main():
                     f"{total_before/1048576:.1f} -> {total_after/1048576:.1f} MB ({elapsed:.0f}s)",
                     flush=True,
                 )
+
+    if args.preview_dir:
+        preview_rows.sort()
+        print(f"{'BOOK / PAGE':56s} {'BEFORE':11s} {'AFTER':11s} {'TRIM (W,H)':14s} {'KB DIFF':>8s}")
+        print("-" * 106)
+        for slug, fn, ow, oh, nw, nh, b, a, chg in preview_rows:
+            label = f"{slug} / {fn}"
+            if chg:
+                print(f"{label:56s} {ow:4d}x{oh:<6d} {nw:4d}x{nh:<6d} {nw-ow:+4d},{nh-oh:+5d} px {(a-b)/1024:+7.1f}K")
+            else:
+                print(f"{label:56s} {ow:4d}x{oh:<6d} {nw:4d}x{nh:<6d} {'unchanged':14s} {(a-b)/1024:+7.1f}K")
+        print("-" * 106)
+        print(
+            f"PREVIEW DONE in {time.time() - started:.1f}s | total={len(tasks)} cropped={cropped_count} "
+            f"fail={fail_count} | {total_before/1048576:.2f} -> {total_after/1048576:.2f} MB",
+            flush=True,
+        )
+        return
 
     catalog_path = os.path.join(MAK, "catalog.json")
     catalog = json.load(open(catalog_path, encoding="utf-8"))
