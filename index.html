@@ -2203,6 +2203,7 @@
         gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', null, '');
         try {
           let gzBlob = await offlineGet('__matan_bundle_v1');
+          let bundleDownloaded = false;
           if (!gzBlob) {
             const base = maktabaBaseUrl();
             if (!base) { matanLoading = false; gprog.chipHide(); return false; }
@@ -2214,6 +2215,7 @@
               gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', pct, progressMeta(received, gzTotal, bundleStartTs));
             });
             try { await offlinePut('__matan_bundle_v1', gzBlob); } catch (e) {}
+            bundleDownloaded = true;
           }
           gprog.chipShow(bundleUr ? 'مکمل متن تیار ہو رہا ہے' : 'Preparing full-text index', null, '');
           let jsonText = '';
@@ -2228,9 +2230,14 @@
           await hydrateMatanPayload(payload);
           matanLoading = false;
           warmMatanNorms();
-          gprog.chipDone(bundleUr ? 'مکمل متن تیار' : 'Full text ready');
-          if (state.view === 'search') renderSearch();
-          showToast(isUrUi() ? `تمام ${matanBookCount} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `All ${matanBookCount} books' full text ready for search`);
+          if (bundleDownloaded) {
+            gprog.chipDone(bundleUr ? 'مکمل متن تیار' : 'Full text ready');
+            if (state.view === 'search') renderSearch();
+            showToast(isUrUi() ? `تمام ${matanBookCount} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `All ${matanBookCount} books' full text ready for search`);
+          } else {
+            gprog.chipHide();
+            if (state.view === 'search') renderSearch();
+          }
           return true;
         } catch (e) {
           matanLoading = false;
