@@ -755,17 +755,24 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await matchPage(cache, request);
+      if (cached) {
+        event.waitUntil((async () => {
+          try {
+            const fresh = await fetch(request);
+            if (fresh && fresh.ok) await cache.put(request, fresh.clone());
+          } catch (error) {}
+        })());
+        return cached;
+      }
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          cache.put(request, response.clone());
-        }
+        if (response && response.ok) await cache.put(request, response.clone());
         return response;
       } catch (error) {
-        const cache = await caches.open(CACHE_NAME);
-        const cached = await matchPage(cache, request);
-        if (cached) return cached;
+        const cachedFallback = await matchPage(cache, request);
+        if (cachedFallback) return cachedFallback;
         const scopeIndex = new URL('index.html', self.registration.scope).toString();
         return (await cache.match(scopeIndex, { ignoreSearch: true }))
           || (await offlineFallback());
