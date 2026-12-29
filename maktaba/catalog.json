@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T11:55:06Z",
+  "generated_at": "2026-12-29T06:36:21Z",
   "collection_title_urdu": "مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ",
   "collection_title_english": "Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)",
   "collection_title_arabic": "مكتبة خطبات فقير — حضرة مولانا بير ذو الفقار أحمد النقشبندي رحمه الله تعالى",
@@ -18,7 +18,7 @@
     "ar",
     "ru"
   ],
-  "total_webp_mb": 1504.85,
+  "total_webp_mb": 1439.01,
   "missing_volumes": [],
   "archives": [
     {
@@ -26,8 +26,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 1)",
       "title_english": "Khutbaat-e-Faqeer (Volume 1)",
       "file": "downloads/khutbaat-e-faqeer-vol-01.zip",
-      "bytes": 21635605,
-      "sha256": "00064005ad7d4239019642b3130b80fe865c29c6aba2ebffbff0f3567ce41c89",
+      "bytes": 20479257,
+      "sha256": "907db59811f26d647df5271a8c52fbc8e61ccb6efc6af003762c1ccf2359973d",
       "pages": 265
     },
     {
@@ -35,8 +35,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 2)",
       "title_english": "Khutbaat-e-Faqeer (Volume 2)",
       "file": "downloads/khutbaat-e-faqeer-vol-02.zip",
-      "bytes": 19978007,
-      "sha256": "4d7c71adcff74194de7c685fc4bca953bca046af3f03c564098722c274b391e5",
+      "bytes": 19052781,
+      "sha256": "e2709d2dedc004522ea6fd24390dad176eb01b42461b5ae183a2f81a9109bf88",
       "pages": 225
     },
     {
@@ -44,8 +44,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 3)",
       "title_english": "Khutbaat-e-Faqeer (Volume 3)",
       "file": "downloads/khutbaat-e-faqeer-vol-03.zip",
-      "bytes": 18316349,
-      "sha256": "9957eaee9089cc1a134d93595732c825a3209d6d970b1e0a43bea1b7b6ab9bed",
+      "bytes": 17926928,
+      "sha256": "89aa8e0de1c76887b5d0c7c957e7958472be0f9ab128d8c22f09b66357f109e0",
       "pages": 241
     },
     {
@@ -53,8 +53,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 4)",
       "title_english": "Khutbaat-e-Faqeer (Volume 4)",
       "file": "downloads/khutbaat-e-faqeer-vol-04.zip",
-      "bytes": 17120108,
-      "sha256": "9a9d45e9a5d19c3989f586da412084c86eb07e6b7d8d3be42cace22b6370db57",
+      "bytes": 16692983,
+      "sha256": "0b2ec60bae082f850ff23ec1543f3eb9c57f6c7d69ac81580be581c7d5768bfe",
       "pages": 241
     },
     {
@@ -62,8 +62,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 5)",
       "title_english": "Khutbaat-e-Faqeer (Volume 5)",
       "file": "downloads/khutbaat-e-faqeer-vol-05.zip",
-      "bytes": 25841655,
-      "sha256": "416eb888359d6bcc4292a9285299995ddc0c37618dbd1b0e11d5b969cae4e9da",
+      "bytes": 25212762,
+      "sha256": "d9824ca26e20612124d7780ec5f090de875fe4a2bc6deb23b96d439dcfac307b",
       "pages": 305
     },
     {
@@ -71,8 +71,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 6)",
       "title_english": "Khutbaat-e-Faqeer (Volume 6)",
       "file": "downloads/khutbaat-e-faqeer-vol-06.zip",
-      "bytes": 19646600,
-      "sha256": "a2b6571972cf8013714f5aed98e3a8136963930c9131a72a270ff15b86185e11",
+      "bytes": 19248454,
+      "sha256": "3e6cc1d4ccec1282641a0b0299e3708ef1d7dab7c0983f08a970c768d3c4f778",
       "pages": 257
     },
     {
@@ -80,8 +80,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 7)",
       "title_english": "Khutbaat-e-Faqeer (Volume 7)",
       "file": "downloads/khutbaat-e-faqeer-vol-07.zip",
-      "bytes": 29167982,
-      "sha256": "55cd831669adc7cd89a61edce716f08992bb120d454cc0c956df50644781bf2f",
+      "bytes": 27900905,
+      "sha256": "2f988faab2478f9265a6a8c05f71f3a37767074bc1240ecda9c224b38dbf79f7",
       "pages": 273
     },
     {
@@ -89,8 +89,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 8)",
       "title_english": "Khutbaat-e-Faqeer (Volume 8)",
       "file": "downloads/khutbaat-e-faqeer-vol-08.zip",
-      "bytes": 20190288,
-      "sha256": "aafb42ce55ff4c8540715102ca0c0c2dcb621c4d1f39a02e7d2f6b6452217e99",
+      "bytes": 19715750,
+      "sha256": "a4934e81d5b544d5eb7dbb74aad03d396ee8b1d77ce437059bfab5cca8688b2d",
       "pages": 255
     },
     {
@@ -98,8 +98,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 9)",
       "title_english": "Khutbaat-e-Faqeer (Volume 9)",
       "file": "downloads/khutbaat-e-faqeer-vol-09.zip",
-      "bytes": 21922881,
-      "sha256": "b40e5110edfa208e6ff2234008569ed76a7a74f13e8519870b9fc3af1b7d548a",
+      "bytes": 21369328,
+      "sha256": "eafded063bb3554a324b88c532a5de789d80e4b55e66582513a3976d85b6cf8d",
       "pages": 279
     },
     {
@@ -107,8 +107,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 10)",
       "title_english": "Khutbaat-e-Faqeer (Volume 10)",
       "file": "downloads/khutbaat-e-faqeer-vol-10.zip",
-      "bytes": 21711041,
-      "sha256": "35a5c772c6a339606aaf58f5a346fb71198f1a269ebfdae3ac58b847dfdf8e70",
+      "bytes": 21175544,
+      "sha256": "0da4c7e96b020510a91542d3a4aaae8425669dee13ae33107fe38211bf2db420",
       "pages": 281
     },
     {
@@ -116,8 +116,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 11)",
       "title_english": "Khutbaat-e-Faqeer (Volume 11)",
       "file": "downloads/khutbaat-e-faqeer-vol-11.zip",
-      "bytes": 23178104,
-      "sha256": "b746ff519f426c8e4f5fa542c548f5265408da412b05af3385078de27e00b810",
+      "bytes": 22612153,
+      "sha256": "304edfc6846ae010ccce3a7fc9a7a156ba951c91b639344d03e621b90468fdcd",
       "pages": 273
     },
     {
@@ -125,8 +125,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 12)",
       "title_english": "Khutbaat-e-Faqeer (Volume 12)",
       "file": "downloads/khutbaat-e-faqeer-vol-12.zip",
-      "bytes": 19886171,
-      "sha256": "6f5e7c24ceda6f1ea4d0735f91b20dec0d3bce92202a194c92bf0ecc0960f94a",
+      "bytes": 19015055,
+      "sha256": "f26369c1f88fa6bbd2fd2a48617e01682e81e6393e10c93f26530b26902090f6",
       "pages": 273
     },
     {
@@ -134,8 +134,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 13)",
       "title_english": "Khutbaat-e-Faqeer (Volume 13)",
       "file": "downloads/khutbaat-e-faqeer-vol-13.zip",
-      "bytes": 19771866,
-      "sha256": "9eabbb30c9f0f9dd8922bcc899e6d20af31638f346a4582d626e6713976a160d",
+      "bytes": 18845519,
+      "sha256": "a4361ef7ce849e9e41ea391c3506ad30343fca6c93c4074ef1d60d851bcef95b",
       "pages": 281
     },
     {
@@ -143,8 +143,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 14)",
       "title_english": "Khutbaat-e-Faqeer (Volume 14)",
       "file": "downloads/khutbaat-e-faqeer-vol-14.zip",
-      "bytes": 17844174,
-      "sha256": "1fd636b33266453d981e14f0b416bf428efea43a217ab62502961a9fee4dc09a",
+      "bytes": 17053298,
+      "sha256": "72984747cfbccdf573339af831070e49ab55a4e790ecd537478a17bdbfab997a",
       "pages": 289
     },
     {
@@ -152,8 +152,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 15)",
       "title_english": "Khutbaat-e-Faqeer (Volume 15)",
       "file": "downloads/khutbaat-e-faqeer-vol-15.zip",
-      "bytes": 17960227,
-      "sha256": "8886efc7d9d762e30b17a17298a15c97f3f4018e505ec51c04a4f28759a35170",
+      "bytes": 17183751,
+      "sha256": "cb4923a4373f7e1abb0765535109085a7f7ec32602a0304bb8a7e11e46ae852c",
       "pages": 281
     },
     {
@@ -161,8 +161,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 16)",
       "title_english": "Khutbaat-e-Faqeer (Volume 16)",
       "file": "downloads/khutbaat-e-faqeer-vol-16.zip",
-      "bytes": 18460007,
-      "sha256": "d957ddc3274811aa07c6063ab90e7aa675218939495a048430fe4fb2e016f5df",
+      "bytes": 17675430,
+      "sha256": "ce1c99b3a86a07558d520d5b942e8766ac31825095cc909020e841343159de6f",
       "pages": 273
     },
     {
@@ -170,8 +170,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 17)",
       "title_english": "Khutbaat-e-Faqeer (Volume 17)",
       "file": "downloads/khutbaat-e-faqeer-vol-17.zip",
-      "bytes": 18513299,
-      "sha256": "1d1334e170cd70079c94bf35dd09de9c70e28abee51d047fa2d531d9dd79b7c9",
+      "bytes": 17670137,
+      "sha256": "9ca4c0bb1ded7a5607eadd09d38924f6dce24df77ac9d8f59b160cd2e7244505",
       "pages": 281
     },
     {
@@ -179,8 +179,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 18)",
       "title_english": "Khutbaat-e-Faqeer (Volume 18)",
       "file": "downloads/khutbaat-e-faqeer-vol-18.zip",
-      "bytes": 16757506,
-      "sha256": "8066bdf7bbe6180fccfb7a8446bda9eb476ca981e6fa12a6c504084d6cc5d20d",
+      "bytes": 16112142,
+      "sha256": "0567e682ed7c0fe70ffd4c13139ebb83f164818fcdabefc50f1e6ecee6bab160",
       "pages": 265
     },
     {
@@ -188,8 +188,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 19)",
       "title_english": "Khutbaat-e-Faqeer (Volume 19)",
       "file": "downloads/khutbaat-e-faqeer-vol-19.zip",
-      "bytes": 19299022,
-      "sha256": "6233575c4cfbab6e2cea92870cb882236d7bab248e34abf92e4aea9552f16571",
+      "bytes": 18402131,
+      "sha256": "123709460f1b30ed8b485b22091d3fcc1bc7e622b930037ad8f1ae3601475659",
       "pages": 289
     },
     {
@@ -197,8 +197,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 20)",
       "title_english": "Khutbaat-e-Faqeer (Volume 20)",
       "file": "downloads/khutbaat-e-faqeer-vol-20.zip",
-      "bytes": 17572689,
-      "sha256": "fb815ea9a5e2de713ee07f70a0ee0876615230eec8a8ab4210a2ac3e527890f9",
+      "bytes": 16897582,
+      "sha256": "d33a54dfa599471e1629bc27b2e821fe2a07cdda0bd0ce2440d0b0028e837d35",
       "pages": 273
     },
     {
@@ -206,8 +206,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 21)",
       "title_english": "Khutbaat-e-Faqeer (Volume 21)",
       "file": "downloads/khutbaat-e-faqeer-vol-21.zip",
-      "bytes": 16806263,
-      "sha256": "3d7c9498bf6e994c5c9836da358b693f0f1bf16896892430ba623eafcc8245a9",
+      "bytes": 15877048,
+      "sha256": "13f7b60d5264030796e2653c81ee03d56352af4cf8920798b1f0c20c8d32cce3",
       "pages": 257
     },
     {
@@ -215,8 +215,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 22)",
       "title_english": "Khutbaat-e-Faqeer (Volume 22)",
       "file": "downloads/khutbaat-e-faqeer-vol-22.zip",
-      "bytes": 21548553,
-      "sha256": "1f8876f9c38eac8aa1c3655f1a758a3c82fa5dc881b39725b9bb63c15e902c72",
+      "bytes": 21093023,
+      "sha256": "7d8f7ea9efb1d61d2bde6e0265097a0ffe4b1aa3e22273e070299639a925d11b",
       "pages": 273
     },
     {
@@ -224,8 +224,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 23)",
       "title_english": "Khutbaat-e-Faqeer (Volume 23)",
       "file": "downloads/khutbaat-e-faqeer-vol-23.zip",
-      "bytes": 25876491,
-      "sha256": "85a1c8369283c0144d2c3b3fc92a3e21c94001591db2f789eeb4011c284c12e1",
+      "bytes": 24694674,
+      "sha256": "30fc73496f1152eb0f9be0662ddf48164a9792e2b5ca1b4fdea20db59a34f13e",
       "pages": 257
     },
     {
@@ -233,8 +233,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 24)",
       "title_english": "Khutbaat-e-Faqeer (Volume 24)",
       "file": "downloads/khutbaat-e-faqeer-vol-24.zip",
-      "bytes": 15004366,
-      "sha256": "5cee504ff9c95be348c80cfbd5db45a8241bc847aee0104880f3bbebb1f34158",
+      "bytes": 14241481,
+      "sha256": "cae5185d0671a200faa99720d879f8e56bc568c8ead0446655759879b2904c35",
       "pages": 265
     },
     {
@@ -242,8 +242,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 25)",
       "title_english": "Khutbaat-e-Faqeer (Volume 25)",
       "file": "downloads/khutbaat-e-faqeer-vol-25.zip",
-      "bytes": 16801458,
-      "sha256": "0392c49a929d2a0c91a53ccb8cb0448bfd861c1c7601eaf57bbe1d272e785eee",
+      "bytes": 15989073,
+      "sha256": "0e00898585c7c7b7c736842b7e7c9b1f023490ba80c6e1eeaaf04a6751ea700d",
       "pages": 249
     },
     {
@@ -251,8 +251,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 26)",
       "title_english": "Khutbaat-e-Faqeer (Volume 26)",
       "file": "downloads/khutbaat-e-faqeer-vol-26.zip",
-      "bytes": 23615719,
-      "sha256": "e95004c93ee8da6010e7b9b5f2f9319284e308146b1248b8ea7d3eac0dfb51b8",
+      "bytes": 22708736,
+      "sha256": "2cdd52c1f02e0e393785cc38eaa0fd5c50a2d64e28eac1997578958a505cb558",
       "pages": 273
     },
     {
@@ -260,8 +260,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 27)",
       "title_english": "Khutbaat-e-Faqeer (Volume 27)",
       "file": "downloads/khutbaat-e-faqeer-vol-27.zip",
-      "bytes": 27286670,
-      "sha256": "b3e75e0e01fc9c386c675e9716854bd3ba7a068bda8ad17bc14b84bfe836459f",
+      "bytes": 25873027,
+      "sha256": "9dc22f55cada1bbc65916e289466e3ecc724ff5313cbdba3a8ba5ee42f05b644",
       "pages": 256
     },
     {
@@ -269,8 +269,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 28)",
       "title_english": "Khutbaat-e-Faqeer (Volume 28)",
       "file": "downloads/khutbaat-e-faqeer-vol-28.zip",
-      "bytes": 25352345,
-      "sha256": "d2e0603e6a92f15e5e74af9330dab94ff5e7093eed9cf726198a02bf2ea6ee70",
+      "bytes": 24044869,
+      "sha256": "54f7d394051e1b0d4301c86bcc9ed8d742fb304835609446b3067ad3b03c5a21",
       "pages": 253
     },
     {
@@ -278,8 +278,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 29)",
       "title_english": "Khutbaat-e-Faqeer (Volume 29)",
       "file": "downloads/khutbaat-e-faqeer-vol-29.zip",
-      "bytes": 25042706,
-      "sha256": "915370c628d52b4ab2456b0aef01dd5cce10507ad45164963af84fe37248c6ed",
+      "bytes": 23889910,
+      "sha256": "4a537e1603b0503f23dcd9ce98ca64c7dd9328b8a3abb52b859209b6bf5b9ddf",
       "pages": 277
     },
     {
@@ -287,8 +287,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 30)",
       "title_english": "Khutbaat-e-Faqeer (Volume 30)",
       "file": "downloads/khutbaat-e-faqeer-vol-30.zip",
-      "bytes": 23447019,
-      "sha256": "77df5940d76c7f8d2c021935074cb0fc4fdbdc52031283cc690c0640f7b0f9b7",
+      "bytes": 22352581,
+      "sha256": "8d6aba4d651989442099b52f958071bb30ba76726f2f3f210b73a6907219ea57",
       "pages": 261
     },
     {
@@ -296,8 +296,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 31)",
       "title_english": "Khutbaat-e-Faqeer (Volume 31)",
       "file": "downloads/khutbaat-e-faqeer-vol-31.zip",
-      "bytes": 24899769,
-      "sha256": "85844983deac41c61eebf8eb3d228008a97683ce3f9d2d0c5febbc1925b1dd1f",
+      "bytes": 23746059,
+      "sha256": "7bb2115a575caf23e05ecf791e82d97a36290ef21025684412ff3c29b5e9e95a",
       "pages": 248
     },
     {
@@ -305,8 +305,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 32)",
       "title_english": "Khutbaat-e-Faqeer (Volume 32)",
       "file": "downloads/khutbaat-e-faqeer-vol-32.zip",
-      "bytes": 20980608,
-      "sha256": "e233e2027b9bd29cca387edcef3c6ae8de7ae6d0851b181252923914698725ba",
+      "bytes": 19832869,
+      "sha256": "d3dd4d1c8359ea8a734a95a9ff1d3ae69340e50599c33784b9da770be5ee8c68",
       "pages": 225
     },
     {
@@ -314,8 +314,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 33)",
       "title_english": "Khutbaat-e-Faqeer (Volume 33)",
       "file": "downloads/khutbaat-e-faqeer-vol-33.zip",
-      "bytes": 23769930,
-      "sha256": "377fd5b6a7f7b763ceecaa9d1a0c749cb7a73d76c885ab11addc9fc40bf28dc3",
+      "bytes": 22500965,
+      "sha256": "d354ca11f2c4433de696749ff58091260106b69200d116b7993fdc074f88c3ac",
       "pages": 244
     },
     {
@@ -323,8 +323,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 34)",
       "title_english": "Khutbaat-e-Faqeer (Volume 34)",
       "file": "downloads/khutbaat-e-faqeer-vol-34.zip",
-      "bytes": 25271516,
-      "sha256": "4128260a66a04e8e2d99a7f40dc3d6fc0b60ce638b76d493dd48f46b4d42170a",
+      "bytes": 23963822,
+      "sha256": "75aeef77005c4392870ac1b081cf605f2a4c1dea889a3865421662a010343c3f",
       "pages": 261
     },
     {
@@ -332,8 +332,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 35)",
       "title_english": "Khutbaat-e-Faqeer (Volume 35)",
       "file": "downloads/khutbaat-e-faqeer-vol-35.zip",
-      "bytes": 24664965,
-      "sha256": "89bf5cc848db9ea7c7ecfd3010096b9b318c75a1b5bb8ecc4dbd52854862377b",
+      "bytes": 23292013,
+      "sha256": "5affc5f25ff19806f9bd61c1780128b4fdf2f6976348f569004837bd2a71f269",
       "pages": 260
     },
     {
@@ -341,8 +341,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 36)",
       "title_english": "Khutbaat-e-Faqeer (Volume 36)",
       "file": "downloads/khutbaat-e-faqeer-vol-36.zip",
-      "bytes": 26258591,
-      "sha256": "5cfa0cdd99bd2872147d1fdcae490ee42b36be96677f91b0563788e2a9f2ac6c",
+      "bytes": 24771717,
+      "sha256": "586638b1d39f7a18fdc93ff8f80b719c70ff6854c4229f6f246a8fee54ceb956",
       "pages": 280
     },
     {
@@ -350,8 +350,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 37)",
       "title_english": "Khutbaat-e-Faqeer (Volume 37)",
       "file": "downloads/khutbaat-e-faqeer-vol-37.zip",
-      "bytes": 23323076,
-      "sha256": "1715ab6003e62eb96277a6b0c2a44f4f3681c02dc3864dec0b63e39af005e5d6",
+      "bytes": 21969519,
+      "sha256": "14e3cfa62ce784ef01d4a57af4a7d6e7015bbf6031912210ca5bb4b026a05589",
       "pages": 256
     },
     {
@@ -359,8 +359,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 38)",
       "title_english": "Khutbaat-e-Faqeer (Volume 38)",
       "file": "downloads/khutbaat-e-faqeer-vol-38.zip",
-      "bytes": 19408296,
-      "sha256": "7a1ad47b89c151268814328ba0d201c69aa46478329da1ce25097e6cdd0718ba",
+      "bytes": 18719422,
+      "sha256": "a01e228475219a399cf6ddea9f7099002da7f9b3f99d0bda8e506fcc16077958",
       "pages": 275
     },
     {
@@ -368,8 +368,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 39)",
       "title_english": "Khutbaat-e-Faqeer (Volume 39)",
       "file": "downloads/khutbaat-e-faqeer-vol-39.zip",
-      "bytes": 22716817,
-      "sha256": "886005afe7e1cbb1db5d2ba08516a0cc93da0ac75ac46782856036dad1eddf2a",
+      "bytes": 21276032,
+      "sha256": "9a1d0cc472f31b671372cf2f8698bf311ba2e29c20f3561d8a3c84d2124a3355",
       "pages": 273
     },
     {
@@ -377,8 +377,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 40)",
       "title_english": "Khutbaat-e-Faqeer (Volume 40)",
       "file": "downloads/khutbaat-e-faqeer-vol-40.zip",
-      "bytes": 20872734,
-      "sha256": "4f647e7c83a5ab7d112f61203458aeffca5eabf732e3c7478bcdba6ba8f05d4c",
+      "bytes": 19354583,
+      "sha256": "c63ed25175d21c2de1f088d66e508afcd487142fbc36bd0b2d2e1cc586ba65cf",
       "pages": 252
     },
     {
@@ -386,8 +386,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 41)",
       "title_english": "Khutbaat-e-Faqeer (Volume 41)",
       "file": "downloads/khutbaat-e-faqeer-vol-41.zip",
-      "bytes": 22420451,
-      "sha256": "6d1b067ad672090012295bd2ce0e6a4f6d20950b4abd453371f6de954964ca87",
+      "bytes": 20963858,
+      "sha256": "8b318ea2062d5a963ff930bb52b995772c40cc2837853f4eae5c51be3f1370ad",
       "pages": 262
     },
     {
@@ -395,8 +395,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 42)",
       "title_english": "Khutbaat-e-Faqeer (Volume 42)",
       "file": "downloads/khutbaat-e-faqeer-vol-42.zip",
-      "bytes": 24188886,
-      "sha256": "bb0b435918e0e076856bc23c0312768f5f2edb06da189f0c4d78a1362c538fd2",
+      "bytes": 22609682,
+      "sha256": "3270838ce0da2b73c629d8bdda5db713844ba3370a896c7887ec1af9b31e6c03",
       "pages": 269
     },
     {
@@ -404,8 +404,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 43)",
       "title_english": "Khutbaat-e-Faqeer (Volume 43)",
       "file": "downloads/khutbaat-e-faqeer-vol-43.zip",
-      "bytes": 19755607,
-      "sha256": "eded7772d5b9ae7f60b0636ae49c4c87be0b8762fc56ef898d555244aaa2910f",
+      "bytes": 18803302,
+      "sha256": "8c2d6259ba37b96420e2a2b1f6c272a1732f3aed1e8ed5b0c6ff6c97ba378a1f",
       "pages": 258
     },
     {
@@ -413,8 +413,8 @@
       "title_urdu": "خطباتِ فقیر (جلد 44)",
       "title_english": "Khutbaat-e-Faqeer (Volume 44)",
       "file": "downloads/khutbaat-e-faqeer-vol-44.zip",
-      "bytes": 18890179,
-      "sha256": "64152796ff1177cdb95e1f6665f38ea815eb0165a581feab63fc1da4a2dcc260",
+      "bytes": 18173547,
+      "sha256": "447670d125f19d7c3d27bd4ab0a16a8bfcacf0d09edb225c30440e2034292dc9",
       "pages": 245
     },
     {
@@ -422,8 +422,8 @@
       "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 1)",
       "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1)",
       "file": "downloads/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01.zip",
-      "bytes": 32533739,
-      "sha256": "eef1475b36f9279c6be45c89bbafcb35d0f1616addbf23704a4ae508a2b2d056",
+      "bytes": 31226111,
+      "sha256": "d358177fcafb23dc8d1c5e7673cb2a565a7f68b34e5ea14066220134c9e1b4a8",
       "pages": 295
     },
     {
@@ -431,8 +431,8 @@
       "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 2)",
       "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2)",
       "file": "downloads/ahle-dil-vol-02.zip",
-      "bytes": 30817563,
-      "sha256": "dc9ed9a06e9bd8c57db2897cf7f5abeeab312d2bff2b826ffe0c6ecc66409796",
+      "bytes": 29380360,
+      "sha256": "3245a4122133a5a9daa42c3e0e06ba2e9dea73d835814b75074a791095eab9e1",
       "pages": 287
     },
     {
@@ -440,8 +440,8 @@
       "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 3)",
       "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3)",
       "file": "downloads/ahle-dil-vol-03.zip",
-      "bytes": 26187999,
-      "sha256": "762fa10f64bb45d3e6b104e878feb8a38523d7d60cb6caa4fb21669310018e82",
+      "bytes": 24828193,
+      "sha256": "982bd8f35a0b75cfc2d8c729e4077c38da7471b1d02e9efac42f679240c08546",
       "pages": 295
     },
     {
@@ -449,8 +449,8 @@
       "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 4)",
       "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)",
       "file": "downloads/ahle-dil-vol-04.zip",
-      "bytes": 27479030,
-      "sha256": "e099f6719a37e3a31d358bedfe6a6d6f2867b2e98098da985fa430c421ef7dd4",
+      "bytes": 26219431,
+      "sha256": "a76a8ea3ef7991f90290e27ab0316b2e9fe6ea1ca2352c2c5b9ef776cbc40e0e",
       "pages": 311
     },
     {
@@ -458,8 +458,8 @@
       "title_urdu": "عمل سے زندگی بنتی ہے",
       "title_english": "Amal se Zindagi Banti Hai (Life Is Built by Deeds)",
       "file": "downloads/amal-se-zindagi-banti-hai.zip",
-      "bytes": 33178567,
-      "sha256": "4f7e56fd4730303a0f6eee2b9fab4b5bee9386c84945f999768232b043998bd2",
+      "bytes": 31626225,
+      "sha256": "c24d65d21e0d4108f96dd5b7cfcd037fbdb2d9f8f3accb67310f175077a8d78d",
       "pages": 301
     },
     {
@@ -467,8 +467,8 @@
       "title_urdu": "عشرہ مبشرہ",
       "title_english": "Ashra-e-Mubashira",
       "file": "downloads/ashra-e-mubashira.zip",
-      "bytes": 22801952,
-      "sha256": "6b79e9c5d253196dcd357460973762054238c0a8baafa90d07474a726e8be333",
+      "bytes": 21217426,
+      "sha256": "cf8197c4d5712f05733f49d1939ec2505d672724e6e28bb28f8131a0c9f94e07",
       "pages": 289
     },
     {
@@ -476,8 +476,8 @@
       "title_urdu": "اولاد کی تربیت کے سنہرے اصول",
       "title_english": "Aulad ki Tarbiyat ke Sunehray Usool (Golden Principles of Raising Children)",
       "file": "downloads/aulad-ki-tarbiyat-ke-sunehray-usool.zip",
-      "bytes": 21624656,
-      "sha256": "823dc50ce0131ab9820912d307f80bd99b6a21cb99e6ac1457c6ee6dbe1218f2",
+      "bytes": 21123967,
+      "sha256": "a80bba553726aecae6dce034b18c126aafc037af5e9a356534a624ef6586c768",
       "pages": 222
     },
     {
@@ -485,8 +485,8 @@
       "title_urdu": "با ادب با نصیب",
       "title_english": "Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)",
       "file": "downloads/ba-adab-ba-naseeb.zip",
-      "bytes": 27258016,
-      "sha256": "3191fa25053065759a8663d0b3784f4d9c0f5af7659c69e385e5708fb007b123",
+      "bytes": 26403120,
+      "sha256": "82008c264a0001d7bddcabb36c9b9faca2f326ae16b275e217ec0faba335a020",
       "pages": 321
     },
     {
@@ -494,8 +494,8 @@
       "title_urdu": "بچوں کی پرورش",
       "title_english": "Bachon ki Parwarish",
       "file": "downloads/bachon-ki-parwarish.zip",
-      "bytes": 1373087,
-      "sha256": "1ca3b0ba6ad5dac51df5a5f44006b02c49a81496db1a27464adba3301853908d",
+      "bytes": 1355152,
+      "sha256": "3f33db9c10b78807fe04f51df8328f191b6efba8c4c08a682e0a7bc9c8a7badc",
       "pages": 17
     },
     {
@@ -503,8 +503,8 @@
       "title_urdu": "بدنظری",
       "title_english": "Bad-Nazri (Guarding Against Evil Glances)",
       "file": "downloads/bad-nazri.zip",
-      "bytes": 4042831,
-      "sha256": "0152b7746efcec82df50c4e0b4bea37b2e0b6ff0db338e46cc86183c5e80f589",
+      "bytes": 3948597,
+      "sha256": "823d9ab8023a889d1579c9317bc7f77de8ebc42c6a37bf7b03263f53e8be8ed4",
       "pages": 41
     },
     {
@@ -512,8 +512,8 @@
       "title_urdu": "برکاتِ رمضان",
       "title_english": "Barakaat-e-Ramzan",
       "file": "downloads/barakaat-e-ramzan.zip",
-      "bytes": 24982247,
-      "sha256": "0cbf1c456e3dafc329d237f8054f8962acdca8d8b8d09d869dfad5583c053d9a",
+      "bytes": 23897579,
+      "sha256": "28e93bbd2243c10e88d6bc77fac14bafc747ac0eb9304b728733fc2416d6cabf",
       "pages": 259
     },
     {
@@ -521,8 +521,8 @@
       "title_urdu": "بے داغ جوانی",
       "title_english": "Bedagh Jawani (Spotless Youth)",
       "file": "downloads/bedagh-jawani.zip",
-      "bytes": 3090814,
-      "sha256": "29d2a16017b27b77dad4b0ebfc6ba8898e56002b900d714a293d463c3b3a4bf8",
+      "bytes": 2932255,
+      "sha256": "487cea6425983ccdd4fba2c8bc481e6eb08abd2f06fd0fed1b687e9577a4bc6c",
       "pages": 18
     },
     {
@@ -530,8 +530,8 @@
       "title_urdu": "دعائیں قبول نہ ہونے کی وجوہات",
       "title_english": "Duaain Qubool Na Honay ki Wujoohat (Reasons Why Supplications Are Not Accepted)",
       "file": "downloads/duaain-qubool-na-honay-ki-wujoohat.zip",
-      "bytes": 8343430,
-      "sha256": "ad0d7b62ab3d6ff0a72b5ecb579478dddc2120a1363e73dbc0e380cd1fc96591",
+      "bytes": 8007395,
+      "sha256": "2af2ab0c8f569ae31aa6f79d82ca2264c70545787119e309ffd52d09b9df70ad",
       "pages": 89
     },
     {
@@ -539,8 +539,8 @@
       "title_urdu": "گھریلو جھگڑوں سے نجات",
       "title_english": "Deliverance from Domestic Disputes",
       "file": "downloads/gharaylu-jhagron-se-nijat.zip",
-      "bytes": 19179122,
-      "sha256": "a4613a0ba6f90216af79052f7a7478e942738e09d83ede5eed96c04fe2181123",
+      "bytes": 18768680,
+      "sha256": "8757bcaf9c455bb360a92d3f4909b73492cdbb087ef0ee85d3a7abfa2d184dfd",
       "pages": 209
     },
     {
@@ -548,8 +548,8 @@
       "title_urdu": "گناہوں سے توبہ",
       "title_english": "Gunahon se Tauba (Repentance from Sins)",
       "file": "downloads/gunahon-se-tauba.zip",
-      "bytes": 7588847,
-      "sha256": "ce3bc2e2c4c044d303f2c38041b5a5772a2c8b60f1aea9116631efa37cfa586a",
+      "bytes": 7430573,
+      "sha256": "b7e972f6dab9c4ca7559f97bdff2dcef6005a4f71fe9ffb36c67420868918e50",
       "pages": 81
     },
     {
@@ -557,8 +557,8 @@
       "title_urdu": "حیا اور پاکدامنی",
       "title_english": "Haya aur Pakdamni",
       "file": "downloads/haya-aur-pakdamni.zip",
-      "bytes": 28730590,
-      "sha256": "0d3cedb330cccab9be03be695b14a0e9b532fa96e77daef3f017134abae1d16b",
+      "bytes": 27995599,
+      "sha256": "2e81d9a599d5ce58842d2dfdffce8ae2c9c2fd27543ed569cedf2db3345a9471",
       "pages": 360
     },
     {
@@ -566,8 +566,8 @@
       "title_urdu": "علم نافع",
       "title_english": "Ilm-e-Nafe (Beneficial Knowledge)",
       "file": "downloads/ilm-e-nafe.zip",
-      "bytes": 3719452,
-      "sha256": "965ddafe6aca7c0199750ee7fe8c4319239bc7e85355a39f5a16170de17952d0",
+      "bytes": 3600747,
+      "sha256": "49dfe39cb858df545ac7083509f733c0d0873be712d64fdd475a1e0f1f3814c7",
       "pages": 41
     },
     {
@@ -575,8 +575,8 @@
       "title_urdu": "ایمان کی اہمیت",
       "title_english": "Iman ki Ahmiyat",
       "file": "downloads/iman-ki-ahmiyat.zip",
-      "bytes": 8238868,
-      "sha256": "8e4ff1916661c2d247582879a21070fdd95564a82b41ea3c6794d45fe074485c",
+      "bytes": 7776119,
+      "sha256": "edee2a1112007c5b2bc6fd98f1f7f8b3af17eba77684db3597ef1d9dc3c53c48",
       "pages": 91
     },
     {
@@ -584,8 +584,8 @@
       "title_urdu": "عشقِ الٰہی",
       "title_english": "Ishq-e-Ilahi (Divine Love)",
       "file": "downloads/ishq-e-ilahi.zip",
-      "bytes": 8791399,
-      "sha256": "d5b4e7734748e5e9df27e88937c826343ff79b75f31f6c452bde745c71ed5830",
+      "bytes": 8029552,
+      "sha256": "63f42cb40239acd0711d204afe9430cdcd82783fe9a146fa052c3819c45c7077",
       "pages": 125
     },
     {
@@ -593,8 +593,8 @@
       "title_urdu": "عشقِ رسول ﷺ",
       "title_english": "Ishq-e-Rasool ﷺ (Love of the Messenger ﷺ)",
       "file": "downloads/ishq-e-rasool.zip",
-      "bytes": 13486527,
-      "sha256": "e03d5851ae60b6fafce04c9014ec80149797088b715e277bcfa3150b761f3cf4",
+      "bytes": 13228313,
+      "sha256": "fbb3bf1aeac7d7b45c26b044498767583e430343b62f7ae09d96a4807ad18150",
       "pages": 177
     },
     {
@@ -602,8 +602,8 @@
       "title_urdu": "خواتین کے لیے تربیتی بیانات",
       "title_english": "Khawateen ke Liye Tarbiyati Bayanaat",
       "file": "downloads/khawateen-ke-liye-tarbiyati-bayanaat.zip",
-      "bytes": 34360882,
-      "sha256": "9ce96783501291d1d9f5bcbc65996bb526c8bf31edbf1cf043cff6fc254cdf00",
+      "bytes": 33524315,
+      "sha256": "6bcaa4b8ecae361331065f1118c6d7b871b1da4fb2d672f99547d9f9ae2516dc",
       "pages": 369
     },
     {
@@ -611,8 +611,8 @@
       "title_urdu": "محبتِ الٰہی (انگریزی)",
       "title_english": "Love for Allah",
       "file": "downloads/love-for-allah.zip",
-      "bytes": 5960188,
-      "sha256": "bd404ec2631f070cf0c97ba5d5dfe379dbbe10053718e031dc98482911aa671e",
+      "bytes": 5526421,
+      "sha256": "e0865d279e5ba0d10e1890488e1cf35da2a0c509e1fa52752396a4eabd437a8f",
       "pages": 129
     },
     {
@@ -620,8 +620,8 @@
       "title_urdu": "مجالسِ فقیر",
       "title_english": "Majalis-e-Faqeer",
       "file": "downloads/majalis-e-faqeer.zip",
-      "bytes": 37017804,
-      "sha256": "5da0ebb406f38cd6b02d6eb8bf9b56a15bd7da143d9a1d3299f2082aee959174",
+      "bytes": 34465145,
+      "sha256": "2410a441a797f49576f7f569bbe23bb81f986a59941652938939c5ab001456d8",
       "pages": 774
     },
     {
@@ -629,8 +629,8 @@
       "title_urdu": "موت کی تیاری",
       "title_english": "Maut ki Tayyari",
       "file": "downloads/maut-ki-tayyari.zip",
-      "bytes": 5234413,
-      "sha256": "9294da960d40e80ea555eebd1f643d8215ead517a618924ecd12bf567218dd1f",
+      "bytes": 5174801,
+      "sha256": "74933868a33e6582ccce0e457c34c0ae74c5507dbf34f365993a44542dd14e1b",
       "pages": 81
     },
     {
@@ -638,8 +638,8 @@
       "title_urdu": "مثالی عورت",
       "title_english": "Misali Aurat (The Ideal Woman)",
       "file": "downloads/misali-aurat.zip",
-      "bytes": 15275222,
-      "sha256": "10655beffd2bf148e0c36d885ed2097877c71d1e15668322cf562e82620f7615",
+      "bytes": 14910079,
+      "sha256": "1d961dd2d72fd6e0f1a07d0c9b9fd451e80d88378bacaa1d59785bf4f23645ce",
       "pages": 194
     },
     {
@@ -647,8 +647,8 @@
       "title_urdu": "مثالی ازدواجی زندگی کے سنہری اصول",
       "title_english": "Golden Principles of an Ideal Married Life",
       "file": "downloads/misali-izdewaji-zindagi.zip",
-      "bytes": 32909903,
-      "sha256": "487788e95ce2d9fd02a37636a08696f958bcbeb4b13ea7fb0cd13380549706cb",
+      "bytes": 32074825,
+      "sha256": "3fd058b7ba38f274ec814bf0737aeb238b6c3fdfda32d38a579570a0226263d7",
       "pages": 321
     },
     {
@@ -656,8 +656,8 @@
       "title_urdu": "محبتِ الٰہی",
       "title_english": "Muhabbat-e-Ilahi (Love of Allah)",
       "file": "downloads/muhabbat-e-ilahi.zip",
-      "bytes": 6930679,
-      "sha256": "3654f6c66770cebd87b050255b7a94ce27bb8580679cd2dc76e1af31fcb54486",
+      "bytes": 6724781,
+      "sha256": "9d466c549951e776b963c368c25ef5d976932c60718e2e1861c8839ce9836c70",
       "pages": 129
     },
     {
@@ -665,8 +665,8 @@
       "title_urdu": "مہلک روحانی امراض",
       "title_english": "Muhlik Rohani Amraz",
       "file": "downloads/muhlik-rohani-amraz.zip",
-      "bytes": 22454495,
-      "sha256": "6c67cf43dbdf4e261b34d2bc6ffd468b02f53ea0474ade3cabf7c4f60a11d6cd",
+      "bytes": 21952264,
+      "sha256": "061efc6506a504a773ac92e60f833f0519bd39e9da2185d877b9db5be9b080cf",
       "pages": 265
     },
     {
@@ -674,8 +674,8 @@
       "title_urdu": "نماز کے اسرار و رموز",
       "title_english": "Namaz ke Asraar-o-Ramooz",
       "file": "downloads/namaz-ke-asraar-o-ramooz.zip",
-      "bytes": 26935343,
-      "sha256": "e16f38ce8017d91bf9c8d8a95425066a8516a82dc11883716fcc968e67e48d6c",
+      "bytes": 26208050,
+      "sha256": "fbbd0f8aa3637c36ce0fe0246fdf0ab0ea464ee0b9a9c90d05e4d77abd67959e",
       "pages": 295
     },
     {
@@ -683,8 +683,8 @@
       "title_urdu": "قلبِ سلیم",
       "title_english": "Qalb-e-Saleem",
       "file": "downloads/qalb-e-saleem.zip",
-      "bytes": 7519342,
-      "sha256": "370eb03e2fbe839b7d6ae060c6a955f2b6a98296657c65f4b98eab040b677b2d",
+      "bytes": 7368862,
+      "sha256": "4a2a3c14d8de800290d96ce84fe046a74d27824253dad137d57d48e7dd55cfcc",
       "pages": 60
     },
     {
@@ -692,8 +692,8 @@
       "title_urdu": "قرآن مجید کے ادبی اسرار و رموز",
       "title_english": "Literary Secrets and Mysteries of the Holy Quran",
       "file": "downloads/quran-majeed-ke-adbi-asrar-o-ramooz.zip",
-      "bytes": 16463131,
-      "sha256": "b326d540539d1b424a78b44e129d1e08833c1972a12b5a1cc992345e0353d50b",
+      "bytes": 15331552,
+      "sha256": "52f46bc22e5fda2112b43c0db17be3d860b67ffe8e82cc0495a96d59ed145870",
       "pages": 212
     },
     {
@@ -701,8 +701,8 @@
       "title_urdu": "رہے سلامت تمہاری نسبت",
       "title_english": "Rahey Salamat Tumhari Nisbat",
       "file": "downloads/rahey-salamat-tumhari-nisbat.zip",
-      "bytes": 15210916,
-      "sha256": "c44b4cea59d382f4aa17d158f888dec688e7bddc211f6f1209aa7b5392ae4edb",
+      "bytes": 14274537,
+      "sha256": "ea59f43d7fe926b153e94eee23098dcaa68f7eaad8e527eff15bff0574cfdff5",
       "pages": 256
     },
     {
@@ -710,8 +710,8 @@
       "title_urdu": "شجرہ طیبہ سلسلہ عالیہ نقشبندیہ",
       "title_english": "Shajra Tayyeba Silsilah Aaliyah Naqshbandiyah",
       "file": "downloads/shajra-tayyeba-naqshbandiyah.zip",
-      "bytes": 12167124,
-      "sha256": "f2df0162bdb8a9ad783f428c6e097ef6449cadc532477e2b5bf87d165484bed0",
+      "bytes": 11623222,
+      "sha256": "8066bb7d85def5387bfad93ab25262df0851ed3bab514f358baa6193cecc4e06",
       "pages": 218
     },
     {
@@ -719,8 +719,8 @@
       "title_urdu": "شرم و حیا",
       "title_english": "Sharm-o-Haya (Modesty & Hayaa)",
       "file": "downloads/sharm-o-haya.zip",
-      "bytes": 4873926,
-      "sha256": "eb7e574f5721aed17fbf96b200cd5a1c745bbc841aa4cf0c57336ec1c775d870",
+      "bytes": 4709212,
+      "sha256": "90516431e7d9dcae8c300d96ee2c14755587558d45c6f57b9d438de8115900da",
       "pages": 65
     },
     {
@@ -728,8 +728,8 @@
       "title_urdu": "سوئے حرم",
       "title_english": "Soo-e-Haram (Towards the Sanctuary)",
       "file": "downloads/soo-e-haram.zip",
-      "bytes": 27477784,
-      "sha256": "db369d56e87abe26c19ca6925caa6671e88c6de7f2d9547b6053f7aabee28b74",
+      "bytes": 26625043,
+      "sha256": "889867c75f13353575a8d096bc575d8d747cce0164ca3c00f279b5116658146f",
       "pages": 256
     },
     {
@@ -737,8 +737,8 @@
       "title_urdu": "سکونِ خانہ",
       "title_english": "Sukoon-e-Khana (Peace in the Home)",
       "file": "downloads/sukoon-e-khana.zip",
-      "bytes": 13515701,
-      "sha256": "c6622a8ce885fa15008136b7b59316fda4aa2d759b2d17b74b547eb97c16e7ce",
+      "bytes": 12241493,
+      "sha256": "dd156df6983a6aa6d03cd5b8e14508c4c642203bb42523afe7161f3fb07aa541",
       "pages": 224
     },
     {
@@ -746,8 +746,8 @@
       "title_urdu": "سنت نبوی صلی اللہ علیہ وسلم اور جدید سائنسی انکشافات",
       "title_english": "Sunnat-e-Nabvi ﷺ and Modern Scientific Discoveries",
       "file": "downloads/sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat.zip",
-      "bytes": 2216589,
-      "sha256": "33052114a352c7ed18c096734ca3afb062f749868274c987ebe21ceca91685ae",
+      "bytes": 2126224,
+      "sha256": "dbf5ecb2cee3b679563c117f1b41856d5a8eb641083c01132c39fec1a458b129",
       "pages": 26
     },
     {
@@ -755,8 +755,8 @@
       "title_urdu": "تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم",
       "title_english": "Only the Devoted Reached the Destination: The Path of Sainthood Step by Step",
       "file": "downloads/ta-ba-manzil-sirf-deewanay-gaye.zip",
-      "bytes": 24273931,
-      "sha256": "c54c08abc68be221670300ad699e3273349727bc3a2a2b383a8353099a951f5f",
+      "bytes": 23421664,
+      "sha256": "32fcb36609dea0340065cb7c0f30f19c241be783cc37f5f948c047219ecbad97",
       "pages": 298
     },
     {
@@ -764,8 +764,8 @@
       "title_urdu": "تصوف و سلوک",
       "title_english": "Tasawwuf-o-Sulook",
       "file": "downloads/tasawwuf-o-sulook.zip",
-      "bytes": 21971258,
-      "sha256": "68b5d3006d94b2586c9988868e54e86b9edd70b158419401ce613fbf0bdaaa26",
+      "bytes": 21492164,
+      "sha256": "c053fd37a908e557dd61a4436f3465db54ca8417874f5e3f9bd85c3409c5544b",
       "pages": 242
     },
     {
@@ -773,8 +773,8 @@
       "title_urdu": "علمائے دیوبند کا تاریخی پس منظر",
       "title_english": "Historical Background of the Ulama of Deoband",
       "file": "downloads/ulama-e-deoband-ka-tareekhi-pas-e-manzar.zip",
-      "bytes": 2164709,
-      "sha256": "86286754963f0bfc2e2d649ace5b7ef710446d171cfbbc65194211188e6dd968",
+      "bytes": 2111996,
+      "sha256": "c182006555b2690eb4a3dc19909a453e3f4b68cbf18806cdcf31b1fc50b6fefe",
       "pages": 27
     },
     {
@@ -782,8 +782,8 @@
       "title_urdu": "امورِ خانہ داری میں حسنِ انتظام",
       "title_english": "Excellence of Management in Household Affairs",
       "file": "downloads/umoor-e-khana-dari-mein-husn-e-intizam.zip",
-      "bytes": 21468328,
-      "sha256": "0c30d1e8ca3f5cd96898121db96ecb89ccf05a662cc601adfd681f382a850616",
+      "bytes": 20716826,
+      "sha256": "22151cc4df296b793bbe22d697c3ea46dce5710e305e42b72976cd0ab60b26e1",
       "pages": 268
     },
     {
@@ -791,8 +791,8 @@
       "title_urdu": "عشاقِ عمرہ",
       "title_english": "Ushaq-e-Umrah (Lovers of Umrah)",
       "file": "downloads/ushaq-e-umrah.zip",
-      "bytes": 4026773,
-      "sha256": "3be55889aca523a9b124bfe692efb08d73e4cda7c58c06dea1d0725eeb819cac",
+      "bytes": 3854330,
+      "sha256": "f29b928c538e9138b8e8f44353427e5cc752dfabe5f824a0318326d071f9bc04",
       "pages": 34
     },
     {
@@ -800,8 +800,8 @@
       "title_urdu": "یہ رشتہ ہمیشہ سلامت رہے گا",
       "title_english": "Yeh Rishta Hamesha Salamat Rahega (This Bond Will Always Remain Intact)",
       "file": "downloads/yeh-rishta-hamesha-salamat-rahega.zip",
-      "bytes": 5121072,
-      "sha256": "56e1fca584821fceef7246cbdf6fbbcf25c908d7eecfd6c5400074fb6d33eab9",
+      "bytes": 4906163,
+      "sha256": "8ecd5acf75cd04f53bf4c5cb546db1490f602552b2feaf77a39c27cb4bae62ef",
       "pages": 47
     },
     {
@@ -809,8 +809,8 @@
       "title_urdu": "زادِ حرم",
       "title_english": "Zaad-e-Haram: Provisions of the Sacred Sanctuary",
       "file": "downloads/zaad-e-haram.zip",
-      "bytes": 12454902,
-      "sha256": "e5fe9f6581e823d22b5bc2a69ad06a0489444927ee35fd8d21250df306b749fc",
+      "bytes": 11961838,
+      "sha256": "c1728620257eeecc0098a2f14026a9c84004d0779af4a2f55dec7da2e2efdab1",
       "pages": 148
     },
     {
@@ -818,8 +818,8 @@
       "title_urdu": "زلزلہ: مشاہدات و واقعات",
       "title_english": "Zalzalah: Mushahidat-o-Waqiat",
       "file": "downloads/zalzalah-mushahidat-o-waqiat.zip",
-      "bytes": 6461311,
-      "sha256": "1fe8fbbaf9e313a235e522c09afd2d7edc3aee7462f28c98b8dbda1fbaaf8eac",
+      "bytes": 6063081,
+      "sha256": "ebe8bb8c4ed96a13cf283d442bec5156487dd3ec1ae4fe6a4a826ae8c3de12fa",
       "pages": 65
     },
     {
@@ -827,8 +827,8 @@
       "title_urdu": "زبدۃ السلوک",
       "title_english": "Zubdat-us-Sulook",
       "file": "downloads/zubdat-us-sulook.zip",
-      "bytes": 9909655,
-      "sha256": "859ff9d7544c5fe6af6b6e6d0cdfb1d89bf1ed3b1a11ccf8c585669a8a6c77ab",
+      "bytes": 9621638,
+      "sha256": "427c8d2bc237b5f9f22feb557738d037518999af16ad3b32b9717ffa1d98a309",
       "pages": 85
     }
   ],
@@ -855,7 +855,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 265,
       "text_char_count": 331064,
-      "total_webp_mb": 20.27,
+      "total_webp_mb": 19.17,
       "cover_bytes": 73928,
       "cover_image": "books/khutbaat-e-faqeer-vol-01/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-01/book.json",
@@ -865,8 +865,8 @@
       "pdf_download_url": "",
       "vol_num": 1,
       "archive": "downloads/khutbaat-e-faqeer-vol-01.zip",
-      "archive_bytes": 21635605,
-      "archive_sha256": "00064005ad7d4239019642b3130b80fe865c29c6aba2ebffbff0f3567ce41c89"
+      "archive_bytes": 20479257,
+      "archive_sha256": "907db59811f26d647df5271a8c52fbc8e61ccb6efc6af003762c1ccf2359973d"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-02",
@@ -890,7 +890,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 225,
       "text_char_count": 356325,
-      "total_webp_mb": 18.67,
+      "total_webp_mb": 17.79,
       "cover_bytes": 75190,
       "cover_image": "books/khutbaat-e-faqeer-vol-02/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-02/book.json",
@@ -900,8 +900,8 @@
       "pdf_download_url": "",
       "vol_num": 2,
       "archive": "downloads/khutbaat-e-faqeer-vol-02.zip",
-      "archive_bytes": 19978007,
-      "archive_sha256": "4d7c71adcff74194de7c685fc4bca953bca046af3f03c564098722c274b391e5"
+      "archive_bytes": 19052781,
+      "archive_sha256": "e2709d2dedc004522ea6fd24390dad176eb01b42461b5ae183a2f81a9109bf88"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-03",
@@ -925,7 +925,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 241,
       "text_char_count": 315033,
-      "total_webp_mb": 17.12,
+      "total_webp_mb": 16.75,
       "cover_bytes": 68458,
       "cover_image": "books/khutbaat-e-faqeer-vol-03/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-03/book.json",
@@ -935,8 +935,8 @@
       "pdf_download_url": "",
       "vol_num": 3,
       "archive": "downloads/khutbaat-e-faqeer-vol-03.zip",
-      "archive_bytes": 18316349,
-      "archive_sha256": "9957eaee9089cc1a134d93595732c825a3209d6d970b1e0a43bea1b7b6ab9bed"
+      "archive_bytes": 17926928,
+      "archive_sha256": "89aa8e0de1c76887b5d0c7c957e7958472be0f9ab128d8c22f09b66357f109e0"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-04",
@@ -960,7 +960,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 241,
       "text_char_count": 327006,
-      "total_webp_mb": 15.97,
+      "total_webp_mb": 15.56,
       "cover_bytes": 72668,
       "cover_image": "books/khutbaat-e-faqeer-vol-04/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-04/book.json",
@@ -970,8 +970,8 @@
       "pdf_download_url": "",
       "vol_num": 4,
       "archive": "downloads/khutbaat-e-faqeer-vol-04.zip",
-      "archive_bytes": 17120108,
-      "archive_sha256": "9a9d45e9a5d19c3989f586da412084c86eb07e6b7d8d3be42cace22b6370db57"
+      "archive_bytes": 16692983,
+      "archive_sha256": "0b2ec60bae082f850ff23ec1543f3eb9c57f6c7d69ac81580be581c7d5768bfe"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-05",
@@ -995,7 +995,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 305,
       "text_char_count": 410851,
-      "total_webp_mb": 24.2,
+      "total_webp_mb": 23.6,
       "cover_bytes": 70228,
       "cover_image": "books/khutbaat-e-faqeer-vol-05/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-05/book.json",
@@ -1005,8 +1005,8 @@
       "pdf_download_url": "",
       "vol_num": 5,
       "archive": "downloads/khutbaat-e-faqeer-vol-05.zip",
-      "archive_bytes": 25841655,
-      "archive_sha256": "416eb888359d6bcc4292a9285299995ddc0c37618dbd1b0e11d5b969cae4e9da"
+      "archive_bytes": 25212762,
+      "archive_sha256": "d9824ca26e20612124d7780ec5f090de875fe4a2bc6deb23b96d439dcfac307b"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-06",
@@ -1030,7 +1030,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 257,
       "text_char_count": 323719,
-      "total_webp_mb": 18.39,
+      "total_webp_mb": 18.01,
       "cover_bytes": 69704,
       "cover_image": "books/khutbaat-e-faqeer-vol-06/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-06/book.json",
@@ -1040,8 +1040,8 @@
       "pdf_download_url": "",
       "vol_num": 6,
       "archive": "downloads/khutbaat-e-faqeer-vol-06.zip",
-      "archive_bytes": 19646600,
-      "archive_sha256": "a2b6571972cf8013714f5aed98e3a8136963930c9131a72a270ff15b86185e11"
+      "archive_bytes": 19248454,
+      "archive_sha256": "3e6cc1d4ccec1282641a0b0299e3708ef1d7dab7c0983f08a970c768d3c4f778"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-07",
@@ -1065,7 +1065,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 354850,
-      "total_webp_mb": 27.43,
+      "total_webp_mb": 26.22,
       "cover_bytes": 85112,
       "cover_image": "books/khutbaat-e-faqeer-vol-07/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-07/book.json",
@@ -1075,8 +1075,8 @@
       "pdf_download_url": "",
       "vol_num": 7,
       "archive": "downloads/khutbaat-e-faqeer-vol-07.zip",
-      "archive_bytes": 29167982,
-      "archive_sha256": "55cd831669adc7cd89a61edce716f08992bb120d454cc0c956df50644781bf2f"
+      "archive_bytes": 27900905,
+      "archive_sha256": "2f988faab2478f9265a6a8c05f71f3a37767074bc1240ecda9c224b38dbf79f7"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-08",
@@ -1100,7 +1100,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 255,
       "text_char_count": 289394,
-      "total_webp_mb": 18.93,
+      "total_webp_mb": 18.48,
       "cover_bytes": 75810,
       "cover_image": "books/khutbaat-e-faqeer-vol-08/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-08/book.json",
@@ -1110,8 +1110,8 @@
       "pdf_download_url": "",
       "vol_num": 8,
       "archive": "downloads/khutbaat-e-faqeer-vol-08.zip",
-      "archive_bytes": 20190288,
-      "archive_sha256": "aafb42ce55ff4c8540715102ca0c0c2dcb621c4d1f39a02e7d2f6b6452217e99"
+      "archive_bytes": 19715750,
+      "archive_sha256": "a4934e81d5b544d5eb7dbb74aad03d396ee8b1d77ce437059bfab5cca8688b2d"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-09",
@@ -1135,7 +1135,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 279,
       "text_char_count": 334856,
-      "total_webp_mb": 20.55,
+      "total_webp_mb": 20.02,
       "cover_bytes": 72528,
       "cover_image": "books/khutbaat-e-faqeer-vol-09/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-09/book.json",
@@ -1145,8 +1145,8 @@
       "pdf_download_url": "",
       "vol_num": 9,
       "archive": "downloads/khutbaat-e-faqeer-vol-09.zip",
-      "archive_bytes": 21922881,
-      "archive_sha256": "b40e5110edfa208e6ff2234008569ed76a7a74f13e8519870b9fc3af1b7d548a"
+      "archive_bytes": 21369328,
+      "archive_sha256": "eafded063bb3554a324b88c532a5de789d80e4b55e66582513a3976d85b6cf8d"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-10",
@@ -1170,7 +1170,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 281,
       "text_char_count": 343448,
-      "total_webp_mb": 20.34,
+      "total_webp_mb": 19.83,
       "cover_bytes": 73342,
       "cover_image": "books/khutbaat-e-faqeer-vol-10/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-10/book.json",
@@ -1180,8 +1180,8 @@
       "pdf_download_url": "",
       "vol_num": 10,
       "archive": "downloads/khutbaat-e-faqeer-vol-10.zip",
-      "archive_bytes": 21711041,
-      "archive_sha256": "35a5c772c6a339606aaf58f5a346fb71198f1a269ebfdae3ac58b847dfdf8e70"
+      "archive_bytes": 21175544,
+      "archive_sha256": "0da4c7e96b020510a91542d3a4aaae8425669dee13ae33107fe38211bf2db420"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-11",
@@ -1205,7 +1205,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 363378,
-      "total_webp_mb": 21.73,
+      "total_webp_mb": 21.19,
       "cover_bytes": 65556,
       "cover_image": "books/khutbaat-e-faqeer-vol-11/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-11/book.json",
@@ -1215,8 +1215,8 @@
       "pdf_download_url": "",
       "vol_num": 11,
       "archive": "downloads/khutbaat-e-faqeer-vol-11.zip",
-      "archive_bytes": 23178104,
-      "archive_sha256": "b746ff519f426c8e4f5fa542c548f5265408da412b05af3385078de27e00b810"
+      "archive_bytes": 22612153,
+      "archive_sha256": "304edfc6846ae010ccce3a7fc9a7a156ba951c91b639344d03e621b90468fdcd"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-12",
@@ -1240,7 +1240,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 358652,
-      "total_webp_mb": 18.6,
+      "total_webp_mb": 17.76,
       "cover_bytes": 66076,
       "cover_image": "books/khutbaat-e-faqeer-vol-12/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-12/book.json",
@@ -1250,8 +1250,8 @@
       "pdf_download_url": "",
       "vol_num": 12,
       "archive": "downloads/khutbaat-e-faqeer-vol-12.zip",
-      "archive_bytes": 19886171,
-      "archive_sha256": "6f5e7c24ceda6f1ea4d0735f91b20dec0d3bce92202a194c92bf0ecc0960f94a"
+      "archive_bytes": 19015055,
+      "archive_sha256": "f26369c1f88fa6bbd2fd2a48617e01682e81e6393e10c93f26530b26902090f6"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-13",
@@ -1275,7 +1275,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 281,
       "text_char_count": 369160,
-      "total_webp_mb": 18.48,
+      "total_webp_mb": 17.59,
       "cover_bytes": 65414,
       "cover_image": "books/khutbaat-e-faqeer-vol-13/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-13/book.json",
@@ -1285,8 +1285,8 @@
       "pdf_download_url": "",
       "vol_num": 13,
       "archive": "downloads/khutbaat-e-faqeer-vol-13.zip",
-      "archive_bytes": 19771866,
-      "archive_sha256": "9eabbb30c9f0f9dd8922bcc899e6d20af31638f346a4582d626e6713976a160d"
+      "archive_bytes": 18845519,
+      "archive_sha256": "a4361ef7ce849e9e41ea391c3506ad30343fca6c93c4074ef1d60d851bcef95b"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-14",
@@ -1310,7 +1310,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 289,
       "text_char_count": 364714,
-      "total_webp_mb": 16.63,
+      "total_webp_mb": 15.88,
       "cover_bytes": 68914,
       "cover_image": "books/khutbaat-e-faqeer-vol-14/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-14/book.json",
@@ -1320,8 +1320,8 @@
       "pdf_download_url": "",
       "vol_num": 14,
       "archive": "downloads/khutbaat-e-faqeer-vol-14.zip",
-      "archive_bytes": 17844174,
-      "archive_sha256": "1fd636b33266453d981e14f0b416bf428efea43a217ab62502961a9fee4dc09a"
+      "archive_bytes": 17053298,
+      "archive_sha256": "72984747cfbccdf573339af831070e49ab55a4e790ecd537478a17bdbfab997a"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-15",
@@ -1345,7 +1345,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 280,
       "text_char_count": 358588,
-      "total_webp_mb": 16.76,
+      "total_webp_mb": 16.02,
       "cover_bytes": 72022,
       "cover_image": "books/khutbaat-e-faqeer-vol-15/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-15/book.json",
@@ -1355,8 +1355,8 @@
       "pdf_download_url": "",
       "vol_num": 15,
       "archive": "downloads/khutbaat-e-faqeer-vol-15.zip",
-      "archive_bytes": 17960227,
-      "archive_sha256": "8886efc7d9d762e30b17a17298a15c97f3f4018e505ec51c04a4f28759a35170"
+      "archive_bytes": 17183751,
+      "archive_sha256": "cb4923a4373f7e1abb0765535109085a7f7ec32602a0304bb8a7e11e46ae852c"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-16",
@@ -1380,7 +1380,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 272,
       "text_char_count": 334153,
-      "total_webp_mb": 17.24,
+      "total_webp_mb": 16.5,
       "cover_bytes": 66294,
       "cover_image": "books/khutbaat-e-faqeer-vol-16/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-16/book.json",
@@ -1390,8 +1390,8 @@
       "pdf_download_url": "",
       "vol_num": 16,
       "archive": "downloads/khutbaat-e-faqeer-vol-16.zip",
-      "archive_bytes": 18460007,
-      "archive_sha256": "d957ddc3274811aa07c6063ab90e7aa675218939495a048430fe4fb2e016f5df"
+      "archive_bytes": 17675430,
+      "archive_sha256": "ce1c99b3a86a07558d520d5b942e8766ac31825095cc909020e841343159de6f"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-17",
@@ -1415,7 +1415,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 281,
       "text_char_count": 334907,
-      "total_webp_mb": 17.29,
+      "total_webp_mb": 16.49,
       "cover_bytes": 69634,
       "cover_image": "books/khutbaat-e-faqeer-vol-17/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-17/book.json",
@@ -1425,8 +1425,8 @@
       "pdf_download_url": "",
       "vol_num": 17,
       "archive": "downloads/khutbaat-e-faqeer-vol-17.zip",
-      "archive_bytes": 18513299,
-      "archive_sha256": "1d1334e170cd70079c94bf35dd09de9c70e28abee51d047fa2d531d9dd79b7c9"
+      "archive_bytes": 17670137,
+      "archive_sha256": "9ca4c0bb1ded7a5607eadd09d38924f6dce24df77ac9d8f59b160cd2e7244505"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-18",
@@ -1450,7 +1450,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 264,
       "text_char_count": 308856,
-      "total_webp_mb": 15.64,
+      "total_webp_mb": 15.03,
       "cover_bytes": 71156,
       "cover_image": "books/khutbaat-e-faqeer-vol-18/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-18/book.json",
@@ -1460,8 +1460,8 @@
       "pdf_download_url": "",
       "vol_num": 18,
       "archive": "downloads/khutbaat-e-faqeer-vol-18.zip",
-      "archive_bytes": 16757506,
-      "archive_sha256": "8066bdf7bbe6180fccfb7a8446bda9eb476ca981e6fa12a6c504084d6cc5d20d"
+      "archive_bytes": 16112142,
+      "archive_sha256": "0567e682ed7c0fe70ffd4c13139ebb83f164818fcdabefc50f1e6ecee6bab160"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-19",
@@ -1485,7 +1485,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 289,
       "text_char_count": 371388,
-      "total_webp_mb": 18.01,
+      "total_webp_mb": 17.15,
       "cover_bytes": 71050,
       "cover_image": "books/khutbaat-e-faqeer-vol-19/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-19/book.json",
@@ -1495,8 +1495,8 @@
       "pdf_download_url": "",
       "vol_num": 19,
       "archive": "downloads/khutbaat-e-faqeer-vol-19.zip",
-      "archive_bytes": 19299022,
-      "archive_sha256": "6233575c4cfbab6e2cea92870cb882236d7bab248e34abf92e4aea9552f16571"
+      "archive_bytes": 18402131,
+      "archive_sha256": "123709460f1b30ed8b485b22091d3fcc1bc7e622b930037ad8f1ae3601475659"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-20",
@@ -1520,7 +1520,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 332806,
-      "total_webp_mb": 16.4,
+      "total_webp_mb": 15.76,
       "cover_bytes": 71756,
       "cover_image": "books/khutbaat-e-faqeer-vol-20/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-20/book.json",
@@ -1530,8 +1530,8 @@
       "pdf_download_url": "",
       "vol_num": 20,
       "archive": "downloads/khutbaat-e-faqeer-vol-20.zip",
-      "archive_bytes": 17572689,
-      "archive_sha256": "fb815ea9a5e2de713ee07f70a0ee0876615230eec8a8ab4210a2ac3e527890f9"
+      "archive_bytes": 16897582,
+      "archive_sha256": "d33a54dfa599471e1629bc27b2e821fe2a07cdda0bd0ce2440d0b0028e837d35"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-21",
@@ -1555,7 +1555,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 257,
       "text_char_count": 321370,
-      "total_webp_mb": 15.68,
+      "total_webp_mb": 14.8,
       "cover_bytes": 66580,
       "cover_image": "books/khutbaat-e-faqeer-vol-21/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-21/book.json",
@@ -1565,8 +1565,8 @@
       "pdf_download_url": "",
       "vol_num": 21,
       "archive": "downloads/khutbaat-e-faqeer-vol-21.zip",
-      "archive_bytes": 16806263,
-      "archive_sha256": "3d7c9498bf6e994c5c9836da358b693f0f1bf16896892430ba623eafcc8245a9"
+      "archive_bytes": 15877048,
+      "archive_sha256": "13f7b60d5264030796e2653c81ee03d56352af4cf8920798b1f0c20c8d32cce3"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-22",
@@ -1590,7 +1590,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 340004,
-      "total_webp_mb": 20.19,
+      "total_webp_mb": 19.75,
       "cover_bytes": 71432,
       "cover_image": "books/khutbaat-e-faqeer-vol-22/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-22/book.json",
@@ -1600,8 +1600,8 @@
       "pdf_download_url": "",
       "vol_num": 22,
       "archive": "downloads/khutbaat-e-faqeer-vol-22.zip",
-      "archive_bytes": 21548553,
-      "archive_sha256": "1f8876f9c38eac8aa1c3655f1a758a3c82fa5dc881b39725b9bb63c15e902c72"
+      "archive_bytes": 21093023,
+      "archive_sha256": "7d8f7ea9efb1d61d2bde6e0265097a0ffe4b1aa3e22273e070299639a925d11b"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-23",
@@ -1625,7 +1625,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 257,
       "text_char_count": 315876,
-      "total_webp_mb": 24.34,
+      "total_webp_mb": 23.21,
       "cover_bytes": 91916,
       "cover_image": "books/khutbaat-e-faqeer-vol-23/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-23/book.json",
@@ -1635,8 +1635,8 @@
       "pdf_download_url": "",
       "vol_num": 23,
       "archive": "downloads/khutbaat-e-faqeer-vol-23.zip",
-      "archive_bytes": 25876491,
-      "archive_sha256": "85a1c8369283c0144d2c3b3fc92a3e21c94001591db2f789eeb4011c284c12e1"
+      "archive_bytes": 24694674,
+      "archive_sha256": "30fc73496f1152eb0f9be0662ddf48164a9792e2b5ca1b4fdea20db59a34f13e"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-24",
@@ -1660,7 +1660,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 265,
       "text_char_count": 311003,
-      "total_webp_mb": 13.97,
+      "total_webp_mb": 13.24,
       "cover_bytes": 70270,
       "cover_image": "books/khutbaat-e-faqeer-vol-24/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-24/book.json",
@@ -1670,8 +1670,8 @@
       "pdf_download_url": "",
       "vol_num": 24,
       "archive": "downloads/khutbaat-e-faqeer-vol-24.zip",
-      "archive_bytes": 15004366,
-      "archive_sha256": "5cee504ff9c95be348c80cfbd5db45a8241bc847aee0104880f3bbebb1f34158"
+      "archive_bytes": 14241481,
+      "archive_sha256": "cae5185d0671a200faa99720d879f8e56bc568c8ead0446655759879b2904c35"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-25",
@@ -1695,7 +1695,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 249,
       "text_char_count": 310840,
-      "total_webp_mb": 15.7,
+      "total_webp_mb": 14.92,
       "cover_bytes": 72310,
       "cover_image": "books/khutbaat-e-faqeer-vol-25/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-25/book.json",
@@ -1705,8 +1705,8 @@
       "pdf_download_url": "",
       "vol_num": 25,
       "archive": "downloads/khutbaat-e-faqeer-vol-25.zip",
-      "archive_bytes": 16801458,
-      "archive_sha256": "0392c49a929d2a0c91a53ccb8cb0448bfd861c1c7601eaf57bbe1d272e785eee"
+      "archive_bytes": 15989073,
+      "archive_sha256": "0e00898585c7c7b7c736842b7e7c9b1f023490ba80c6e1eeaaf04a6751ea700d"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-26",
@@ -1730,7 +1730,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 351997,
-      "total_webp_mb": 22.15,
+      "total_webp_mb": 21.28,
       "cover_bytes": 74206,
       "cover_image": "books/khutbaat-e-faqeer-vol-26/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-26/book.json",
@@ -1740,8 +1740,8 @@
       "pdf_download_url": "",
       "vol_num": 26,
       "archive": "downloads/khutbaat-e-faqeer-vol-26.zip",
-      "archive_bytes": 23615719,
-      "archive_sha256": "e95004c93ee8da6010e7b9b5f2f9319284e308146b1248b8ea7d3eac0dfb51b8"
+      "archive_bytes": 22708736,
+      "archive_sha256": "2cdd52c1f02e0e393785cc38eaa0fd5c50a2d64e28eac1997578958a505cb558"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-27",
@@ -1765,7 +1765,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 256,
       "text_char_count": 338425,
-      "total_webp_mb": 25.67,
+      "total_webp_mb": 24.33,
       "cover_bytes": 68004,
       "cover_image": "books/khutbaat-e-faqeer-vol-27/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-27/book.json",
@@ -1775,8 +1775,8 @@
       "pdf_download_url": "",
       "vol_num": 27,
       "archive": "downloads/khutbaat-e-faqeer-vol-27.zip",
-      "archive_bytes": 27286670,
-      "archive_sha256": "b3e75e0e01fc9c386c675e9716854bd3ba7a068bda8ad17bc14b84bfe836459f"
+      "archive_bytes": 25873027,
+      "archive_sha256": "9dc22f55cada1bbc65916e289466e3ecc724ff5313cbdba3a8ba5ee42f05b644"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-28",
@@ -1800,7 +1800,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 253,
       "text_char_count": 301896,
-      "total_webp_mb": 23.85,
+      "total_webp_mb": 22.6,
       "cover_bytes": 77762,
       "cover_image": "books/khutbaat-e-faqeer-vol-28/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-28/book.json",
@@ -1810,8 +1810,8 @@
       "pdf_download_url": "",
       "vol_num": 28,
       "archive": "downloads/khutbaat-e-faqeer-vol-28.zip",
-      "archive_bytes": 25352345,
-      "archive_sha256": "d2e0603e6a92f15e5e74af9330dab94ff5e7093eed9cf726198a02bf2ea6ee70"
+      "archive_bytes": 24044869,
+      "archive_sha256": "54f7d394051e1b0d4301c86bcc9ed8d742fb304835609446b3067ad3b03c5a21"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-29",
@@ -1835,7 +1835,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 277,
       "text_char_count": 335400,
-      "total_webp_mb": 23.52,
+      "total_webp_mb": 22.42,
       "cover_bytes": 75310,
       "cover_image": "books/khutbaat-e-faqeer-vol-29/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-29/book.json",
@@ -1845,8 +1845,8 @@
       "pdf_download_url": "",
       "vol_num": 29,
       "archive": "downloads/khutbaat-e-faqeer-vol-29.zip",
-      "archive_bytes": 25042706,
-      "archive_sha256": "915370c628d52b4ab2456b0aef01dd5cce10507ad45164963af84fe37248c6ed"
+      "archive_bytes": 23889910,
+      "archive_sha256": "4a537e1603b0503f23dcd9ce98ca64c7dd9328b8a3abb52b859209b6bf5b9ddf"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-30",
@@ -1870,7 +1870,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 261,
       "text_char_count": 320936,
-      "total_webp_mb": 22.01,
+      "total_webp_mb": 20.97,
       "cover_bytes": 71784,
       "cover_image": "books/khutbaat-e-faqeer-vol-30/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-30/book.json",
@@ -1880,8 +1880,8 @@
       "pdf_download_url": "",
       "vol_num": 30,
       "archive": "downloads/khutbaat-e-faqeer-vol-30.zip",
-      "archive_bytes": 23447019,
-      "archive_sha256": "77df5940d76c7f8d2c021935074cb0fc4fdbdc52031283cc690c0640f7b0f9b7"
+      "archive_bytes": 22352581,
+      "archive_sha256": "8d6aba4d651989442099b52f958071bb30ba76726f2f3f210b73a6907219ea57"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-31",
@@ -1905,7 +1905,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 248,
       "text_char_count": 312159,
-      "total_webp_mb": 23.41,
+      "total_webp_mb": 22.31,
       "cover_bytes": 65316,
       "cover_image": "books/khutbaat-e-faqeer-vol-31/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-31/book.json",
@@ -1915,8 +1915,8 @@
       "pdf_download_url": "",
       "vol_num": 31,
       "archive": "downloads/khutbaat-e-faqeer-vol-31.zip",
-      "archive_bytes": 24899769,
-      "archive_sha256": "85844983deac41c61eebf8eb3d228008a97683ce3f9d2d0c5febbc1925b1dd1f"
+      "archive_bytes": 23746059,
+      "archive_sha256": "7bb2115a575caf23e05ecf791e82d97a36290ef21025684412ff3c29b5e9e95a"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-32",
@@ -1940,7 +1940,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 225,
       "text_char_count": 272594,
-      "total_webp_mb": 19.71,
+      "total_webp_mb": 18.62,
       "cover_bytes": 74080,
       "cover_image": "books/khutbaat-e-faqeer-vol-32/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-32/book.json",
@@ -1950,8 +1950,8 @@
       "pdf_download_url": "",
       "vol_num": 32,
       "archive": "downloads/khutbaat-e-faqeer-vol-32.zip",
-      "archive_bytes": 20980608,
-      "archive_sha256": "e233e2027b9bd29cca387edcef3c6ae8de7ae6d0851b181252923914698725ba"
+      "archive_bytes": 19832869,
+      "archive_sha256": "d3dd4d1c8359ea8a734a95a9ff1d3ae69340e50599c33784b9da770be5ee8c68"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-33",
@@ -1975,7 +1975,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 244,
       "text_char_count": 291650,
-      "total_webp_mb": 22.35,
+      "total_webp_mb": 21.14,
       "cover_bytes": 71744,
       "cover_image": "books/khutbaat-e-faqeer-vol-33/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-33/book.json",
@@ -1985,8 +1985,8 @@
       "pdf_download_url": "",
       "vol_num": 33,
       "archive": "downloads/khutbaat-e-faqeer-vol-33.zip",
-      "archive_bytes": 23769930,
-      "archive_sha256": "377fd5b6a7f7b763ceecaa9d1a0c749cb7a73d76c885ab11addc9fc40bf28dc3"
+      "archive_bytes": 22500965,
+      "archive_sha256": "d354ca11f2c4433de696749ff58091260106b69200d116b7993fdc074f88c3ac"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-34",
@@ -2010,7 +2010,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 261,
       "text_char_count": 302916,
-      "total_webp_mb": 23.78,
+      "total_webp_mb": 22.53,
       "cover_bytes": 76676,
       "cover_image": "books/khutbaat-e-faqeer-vol-34/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-34/book.json",
@@ -2020,8 +2020,8 @@
       "pdf_download_url": "",
       "vol_num": 34,
       "archive": "downloads/khutbaat-e-faqeer-vol-34.zip",
-      "archive_bytes": 25271516,
-      "archive_sha256": "4128260a66a04e8e2d99a7f40dc3d6fc0b60ce638b76d493dd48f46b4d42170a"
+      "archive_bytes": 23963822,
+      "archive_sha256": "75aeef77005c4392870ac1b081cf605f2a4c1dea889a3865421662a010343c3f"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-35",
@@ -2045,7 +2045,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 260,
       "text_char_count": 298761,
-      "total_webp_mb": 23.19,
+      "total_webp_mb": 21.88,
       "cover_bytes": 62984,
       "cover_image": "books/khutbaat-e-faqeer-vol-35/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-35/book.json",
@@ -2055,8 +2055,8 @@
       "pdf_download_url": "",
       "vol_num": 35,
       "archive": "downloads/khutbaat-e-faqeer-vol-35.zip",
-      "archive_bytes": 24664965,
-      "archive_sha256": "89bf5cc848db9ea7c7ecfd3010096b9b318c75a1b5bb8ecc4dbd52854862377b"
+      "archive_bytes": 23292013,
+      "archive_sha256": "5affc5f25ff19806f9bd61c1780128b4fdf2f6976348f569004837bd2a71f269"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-36",
@@ -2080,7 +2080,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 280,
       "text_char_count": 330737,
-      "total_webp_mb": 24.69,
+      "total_webp_mb": 23.27,
       "cover_bytes": 67996,
       "cover_image": "books/khutbaat-e-faqeer-vol-36/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-36/book.json",
@@ -2090,8 +2090,8 @@
       "pdf_download_url": "",
       "vol_num": 36,
       "archive": "downloads/khutbaat-e-faqeer-vol-36.zip",
-      "archive_bytes": 26258591,
-      "archive_sha256": "5cfa0cdd99bd2872147d1fdcae490ee42b36be96677f91b0563788e2a9f2ac6c"
+      "archive_bytes": 24771717,
+      "archive_sha256": "586638b1d39f7a18fdc93ff8f80b719c70ff6854c4229f6f246a8fee54ceb956"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-37",
@@ -2115,7 +2115,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 256,
       "text_char_count": 308303,
-      "total_webp_mb": 21.91,
+      "total_webp_mb": 20.62,
       "cover_bytes": 50474,
       "cover_image": "books/khutbaat-e-faqeer-vol-37/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-37/book.json",
@@ -2125,8 +2125,8 @@
       "pdf_download_url": "",
       "vol_num": 37,
       "archive": "downloads/khutbaat-e-faqeer-vol-37.zip",
-      "archive_bytes": 23323076,
-      "archive_sha256": "1715ab6003e62eb96277a6b0c2a44f4f3681c02dc3864dec0b63e39af005e5d6"
+      "archive_bytes": 21969519,
+      "archive_sha256": "14e3cfa62ce784ef01d4a57af4a7d6e7015bbf6031912210ca5bb4b026a05589"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-38",
@@ -2150,7 +2150,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 275,
       "text_char_count": 331238,
-      "total_webp_mb": 18.15,
+      "total_webp_mb": 17.5,
       "cover_bytes": 51574,
       "cover_image": "books/khutbaat-e-faqeer-vol-38/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-38/book.json",
@@ -2160,8 +2160,8 @@
       "pdf_download_url": "",
       "vol_num": 38,
       "archive": "downloads/khutbaat-e-faqeer-vol-38.zip",
-      "archive_bytes": 19408296,
-      "archive_sha256": "7a1ad47b89c151268814328ba0d201c69aa46478329da1ce25097e6cdd0718ba"
+      "archive_bytes": 18719422,
+      "archive_sha256": "a01e228475219a399cf6ddea9f7099002da7f9b3f99d0bda8e506fcc16077958"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-39",
@@ -2185,7 +2185,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 273,
       "text_char_count": 314611,
-      "total_webp_mb": 21.31,
+      "total_webp_mb": 19.94,
       "cover_bytes": 49868,
       "cover_image": "books/khutbaat-e-faqeer-vol-39/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-39/book.json",
@@ -2195,8 +2195,8 @@
       "pdf_download_url": "",
       "vol_num": 39,
       "archive": "downloads/khutbaat-e-faqeer-vol-39.zip",
-      "archive_bytes": 22716817,
-      "archive_sha256": "886005afe7e1cbb1db5d2ba08516a0cc93da0ac75ac46782856036dad1eddf2a"
+      "archive_bytes": 21276032,
+      "archive_sha256": "9a1d0cc472f31b671372cf2f8698bf311ba2e29c20f3561d8a3c84d2124a3355"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-40",
@@ -2220,7 +2220,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 252,
       "text_char_count": 273429,
-      "total_webp_mb": 19.6,
+      "total_webp_mb": 18.15,
       "cover_bytes": 49494,
       "cover_image": "books/khutbaat-e-faqeer-vol-40/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-40/book.json",
@@ -2230,8 +2230,8 @@
       "pdf_download_url": "",
       "vol_num": 40,
       "archive": "downloads/khutbaat-e-faqeer-vol-40.zip",
-      "archive_bytes": 20872734,
-      "archive_sha256": "4f647e7c83a5ab7d112f61203458aeffca5eabf732e3c7478bcdba6ba8f05d4c"
+      "archive_bytes": 19354583,
+      "archive_sha256": "c63ed25175d21c2de1f088d66e508afcd487142fbc36bd0b2d2e1cc586ba65cf"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-41",
@@ -2255,7 +2255,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 262,
       "text_char_count": 293797,
-      "total_webp_mb": 21.06,
+      "total_webp_mb": 19.67,
       "cover_bytes": 48282,
       "cover_image": "books/khutbaat-e-faqeer-vol-41/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-41/book.json",
@@ -2265,8 +2265,8 @@
       "pdf_download_url": "",
       "vol_num": 41,
       "archive": "downloads/khutbaat-e-faqeer-vol-41.zip",
-      "archive_bytes": 22420451,
-      "archive_sha256": "6d1b067ad672090012295bd2ce0e6a4f6d20950b4abd453371f6de954964ca87"
+      "archive_bytes": 20963858,
+      "archive_sha256": "8b318ea2062d5a963ff930bb52b995772c40cc2837853f4eae5c51be3f1370ad"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-42",
@@ -2290,7 +2290,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 269,
       "text_char_count": 293184,
-      "total_webp_mb": 22.74,
+      "total_webp_mb": 21.23,
       "cover_bytes": 49632,
       "cover_image": "books/khutbaat-e-faqeer-vol-42/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-42/book.json",
@@ -2300,8 +2300,8 @@
       "pdf_download_url": "",
       "vol_num": 42,
       "archive": "downloads/khutbaat-e-faqeer-vol-42.zip",
-      "archive_bytes": 24188886,
-      "archive_sha256": "bb0b435918e0e076856bc23c0312768f5f2edb06da189f0c4d78a1362c538fd2"
+      "archive_bytes": 22609682,
+      "archive_sha256": "3270838ce0da2b73c629d8bdda5db713844ba3370a896c7887ec1af9b31e6c03"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-43",
@@ -2325,7 +2325,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 258,
       "text_char_count": 291395,
-      "total_webp_mb": 18.52,
+      "total_webp_mb": 17.61,
       "cover_bytes": 52510,
       "cover_image": "books/khutbaat-e-faqeer-vol-43/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-43/book.json",
@@ -2335,8 +2335,8 @@
       "pdf_download_url": "",
       "vol_num": 43,
       "archive": "downloads/khutbaat-e-faqeer-vol-43.zip",
-      "archive_bytes": 19755607,
-      "archive_sha256": "eded7772d5b9ae7f60b0636ae49c4c87be0b8762fc56ef898d555244aaa2910f"
+      "archive_bytes": 18803302,
+      "archive_sha256": "8c2d6259ba37b96420e2a2b1f6c272a1732f3aed1e8ed5b0c6ff6c97ba378a1f"
     },
     {
       "slug": "khutbaat-e-faqeer-vol-44",
@@ -2360,7 +2360,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 245,
       "text_char_count": 299874,
-      "total_webp_mb": 17.69,
+      "total_webp_mb": 17.01,
       "cover_bytes": 41474,
       "cover_image": "books/khutbaat-e-faqeer-vol-44/cover.webp",
       "book_json": "books/khutbaat-e-faqeer-vol-44/book.json",
@@ -2370,8 +2370,8 @@
       "pdf_download_url": "",
       "vol_num": 44,
       "archive": "downloads/khutbaat-e-faqeer-vol-44.zip",
-      "archive_bytes": 18890179,
-      "archive_sha256": "64152796ff1177cdb95e1f6665f38ea815eb0165a581feab63fc1da4a2dcc260"
+      "archive_bytes": 18173547,
+      "archive_sha256": "447670d125f19d7c3d27bd4ab0a16a8bfcacf0d09edb225c30440e2034292dc9"
     },
     {
       "slug": "ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01",
@@ -2395,7 +2395,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 295,
       "text_char_count": 518105,
-      "total_webp_mb": 30.49,
+      "total_webp_mb": 29.25,
       "cover_bytes": 37262,
       "cover_image": "books/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01/cover.webp",
       "book_json": "books/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01/book.json",
@@ -2404,8 +2404,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01.zip",
-      "archive_bytes": 32533739,
-      "archive_sha256": "eef1475b36f9279c6be45c89bbafcb35d0f1616addbf23704a4ae508a2b2d056"
+      "archive_bytes": 31226111,
+      "archive_sha256": "d358177fcafb23dc8d1c5e7673cb2a565a7f68b34e5ea14066220134c9e1b4a8"
     },
     {
       "slug": "ahle-dil-vol-02",
@@ -2429,7 +2429,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 287,
       "text_char_count": 495906,
-      "total_webp_mb": 28.92,
+      "total_webp_mb": 27.55,
       "cover_bytes": 40058,
       "cover_image": "books/ahle-dil-vol-02/cover.webp",
       "book_json": "books/ahle-dil-vol-02/book.json",
@@ -2438,8 +2438,8 @@
       "source_url": "https://archive.org/download/boszan/AHLE_DIL_KE_TARPA_DAINAI_WALE_WAQIAAT_02.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ahle-dil-vol-02.zip",
-      "archive_bytes": 30817563,
-      "archive_sha256": "dc9ed9a06e9bd8c57db2897cf7f5abeeab312d2bff2b826ffe0c6ecc66409796"
+      "archive_bytes": 29380360,
+      "archive_sha256": "3245a4122133a5a9daa42c3e0e06ba2e9dea73d835814b75074a791095eab9e1"
     },
     {
       "slug": "ahle-dil-vol-03",
@@ -2463,7 +2463,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 295,
       "text_char_count": 405174,
-      "total_webp_mb": 24.56,
+      "total_webp_mb": 23.26,
       "cover_bytes": 40188,
       "cover_image": "books/ahle-dil-vol-03/cover.webp",
       "book_json": "books/ahle-dil-vol-03/book.json",
@@ -2472,8 +2472,8 @@
       "source_url": "https://archive.org/download/boszan/AHLE_DIL_KE_TARPA_DAINAI_WALE_WAQIAAT_03.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ahle-dil-vol-03.zip",
-      "archive_bytes": 26187999,
-      "archive_sha256": "762fa10f64bb45d3e6b104e878feb8a38523d7d60cb6caa4fb21669310018e82"
+      "archive_bytes": 24828193,
+      "archive_sha256": "982bd8f35a0b75cfc2d8c729e4077c38da7471b1d02e9efac42f679240c08546"
     },
     {
       "slug": "ahle-dil-vol-04",
@@ -2497,7 +2497,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 310,
       "text_char_count": 423327,
-      "total_webp_mb": 25.79,
+      "total_webp_mb": 24.59,
       "cover_bytes": 39086,
       "cover_image": "books/ahle-dil-vol-04/cover.webp",
       "book_json": "books/ahle-dil-vol-04/book.json",
@@ -2506,8 +2506,8 @@
       "source_url": "https://archive.org/download/boszan/AHLE_DIL_KE_TARPA_DAINAI_WALE_WAQIAAT_04.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ahle-dil-vol-04.zip",
-      "archive_bytes": 27479030,
-      "archive_sha256": "e099f6719a37e3a31d358bedfe6a6d6f2867b2e98098da985fa430c421ef7dd4"
+      "archive_bytes": 26219431,
+      "archive_sha256": "a76a8ea3ef7991f90290e27ab0316b2e9fe6ea1ca2352c2c5b9ef776cbc40e0e"
     },
     {
       "slug": "amal-se-zindagi-banti-hai",
@@ -2540,8 +2540,8 @@
       "source_url": "https://archive.org/download/boszan/AmalSayZindagiBantiHaiByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/amal-se-zindagi-banti-hai.zip",
-      "archive_bytes": 33178567,
-      "archive_sha256": "4f7e56fd4730303a0f6eee2b9fab4b5bee9386c84945f999768232b043998bd2"
+      "archive_bytes": 31626225,
+      "archive_sha256": "c24d65d21e0d4108f96dd5b7cfcd037fbdb2d9f8f3accb67310f175077a8d78d"
     },
     {
       "slug": "ashra-e-mubashira",
@@ -2565,7 +2565,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 289,
       "text_char_count": 358139,
-      "total_webp_mb": 21.42,
+      "total_webp_mb": 19.9,
       "cover_bytes": 49072,
       "cover_image": "books/ashra-e-mubashira/cover.webp",
       "book_json": "books/ashra-e-mubashira/book.json",
@@ -2574,8 +2574,8 @@
       "source_url": "https://archive.org/download/TOOBAA-ashra-e-mubbashira-peer-zulfiqar-sb/ASHRA%20E%20%20MUBBASHIRA%20%20PEER%20ZULFIQAR%20SB.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ashra-e-mubashira.zip",
-      "archive_bytes": 22801952,
-      "archive_sha256": "6b79e9c5d253196dcd357460973762054238c0a8baafa90d07474a726e8be333"
+      "archive_bytes": 21217426,
+      "archive_sha256": "cf8197c4d5712f05733f49d1939ec2505d672724e6e28bb28f8131a0c9f94e07"
     },
     {
       "slug": "aulad-ki-tarbiyat-ke-sunehray-usool",
@@ -2599,7 +2599,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 222,
       "text_char_count": 301227,
-      "total_webp_mb": 20.31,
+      "total_webp_mb": 19.83,
       "cover_bytes": 96294,
       "cover_image": "books/aulad-ki-tarbiyat-ke-sunehray-usool/cover.webp",
       "book_json": "books/aulad-ki-tarbiyat-ke-sunehray-usool/book.json",
@@ -2608,8 +2608,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/aulad-ki-tarbiyat-ke-sunehray-usool.zip",
-      "archive_bytes": 21624656,
-      "archive_sha256": "823dc50ce0131ab9820912d307f80bd99b6a21cb99e6ac1457c6ee6dbe1218f2"
+      "archive_bytes": 21123967,
+      "archive_sha256": "a80bba553726aecae6dce034b18c126aafc037af5e9a356534a624ef6586c768"
     },
     {
       "slug": "ba-adab-ba-naseeb",
@@ -2633,7 +2633,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 321,
       "text_char_count": 381596,
-      "total_webp_mb": 25.59,
+      "total_webp_mb": 24.78,
       "cover_bytes": 83650,
       "cover_image": "books/ba-adab-ba-naseeb/cover.webp",
       "book_json": "books/ba-adab-ba-naseeb/book.json",
@@ -2642,8 +2642,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/BaAdabBaNaseebByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ba-adab-ba-naseeb.zip",
-      "archive_bytes": 27258016,
-      "archive_sha256": "3191fa25053065759a8663d0b3784f4d9c0f5af7659c69e385e5708fb007b123"
+      "archive_bytes": 26403120,
+      "archive_sha256": "82008c264a0001d7bddcabb36c9b9faca2f326ae16b275e217ec0faba335a020"
     },
     {
       "slug": "bachon-ki-parwarish",
@@ -2667,7 +2667,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 17,
       "text_char_count": 36894,
-      "total_webp_mb": 1.27,
+      "total_webp_mb": 1.25,
       "cover_bytes": 34932,
       "cover_image": "books/bachon-ki-parwarish/cover.webp",
       "book_json": "books/bachon-ki-parwarish/book.json",
@@ -2676,8 +2676,8 @@
       "source_url": "https://archive.org/download/BachonKiParwarishByMulanaZulfiqarNaqshbandi/bachon%20ki%20parwarish%20by%20Mulana%20Zulfiqar%20%20Naqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/bachon-ki-parwarish.zip",
-      "archive_bytes": 1373087,
-      "archive_sha256": "1ca3b0ba6ad5dac51df5a5f44006b02c49a81496db1a27464adba3301853908d"
+      "archive_bytes": 1355152,
+      "archive_sha256": "3f33db9c10b78807fe04f51df8328f191b6efba8c4c08a682e0a7bc9c8a7badc"
     },
     {
       "slug": "bad-nazri",
@@ -2701,7 +2701,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 41,
       "text_char_count": 61202,
-      "total_webp_mb": 3.79,
+      "total_webp_mb": 3.7,
       "cover_bytes": 37344,
       "cover_image": "books/bad-nazri/cover.webp",
       "book_json": "books/bad-nazri/book.json",
@@ -2710,8 +2710,8 @@
       "source_url": "https://archive.org/download/boszan/Bad%20Nazri%20By%20Maulana%20Zulfiqar%20Ahmad%20Naqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/bad-nazri.zip",
-      "archive_bytes": 4042831,
-      "archive_sha256": "0152b7746efcec82df50c4e0b4bea37b2e0b6ff0db338e46cc86183c5e80f589"
+      "archive_bytes": 3948597,
+      "archive_sha256": "823d9ab8023a889d1579c9317bc7f77de8ebc42c6a37bf7b03263f53e8be8ed4"
     },
     {
       "slug": "barakaat-e-ramzan",
@@ -2735,7 +2735,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 259,
       "text_char_count": 341061,
-      "total_webp_mb": 23.49,
+      "total_webp_mb": 22.46,
       "cover_bytes": 43650,
       "cover_image": "books/barakaat-e-ramzan/cover.webp",
       "book_json": "books/barakaat-e-ramzan/book.json",
@@ -2744,8 +2744,8 @@
       "source_url": "https://archive.org/download/barakaat-e-ramzan-by-peer-zulfiqar-naqshbandi-ra/BARAKAAT-E-RAMZAN%20by%20Peer%20Zulfiqar%20Naqshbandi%20RA.pdf",
       "pdf_download_url": "",
       "archive": "downloads/barakaat-e-ramzan.zip",
-      "archive_bytes": 24982247,
-      "archive_sha256": "0cbf1c456e3dafc329d237f8054f8962acdca8d8b8d09d869dfad5583c053d9a"
+      "archive_bytes": 23897579,
+      "archive_sha256": "28e93bbd2243c10e88d6bc77fac14bafc747ac0eb9304b728733fc2416d6cabf"
     },
     {
       "slug": "bedagh-jawani",
@@ -2769,7 +2769,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 18,
       "text_char_count": 38906,
-      "total_webp_mb": 2.9,
+      "total_webp_mb": 2.75,
       "cover_bytes": 71198,
       "cover_image": "books/bedagh-jawani/cover.webp",
       "book_json": "books/bedagh-jawani/book.json",
@@ -2778,8 +2778,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/bedagh-jawani.zip",
-      "archive_bytes": 3090814,
-      "archive_sha256": "29d2a16017b27b77dad4b0ebfc6ba8898e56002b900d714a293d463c3b3a4bf8"
+      "archive_bytes": 2932255,
+      "archive_sha256": "487cea6425983ccdd4fba2c8bc481e6eb08abd2f06fd0fed1b687e9577a4bc6c"
     },
     {
       "slug": "duaain-qubool-na-honay-ki-wujoohat",
@@ -2803,7 +2803,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 89,
       "text_char_count": 106893,
-      "total_webp_mb": 7.84,
+      "total_webp_mb": 7.52,
       "cover_bytes": 47318,
       "cover_image": "books/duaain-qubool-na-honay-ki-wujoohat/cover.webp",
       "book_json": "books/duaain-qubool-na-honay-ki-wujoohat/book.json",
@@ -2812,8 +2812,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/duaain-qubool-na-honay-ki-wujoohat.zip",
-      "archive_bytes": 8343430,
-      "archive_sha256": "ad0d7b62ab3d6ff0a72b5ecb579478dddc2120a1363e73dbc0e380cd1fc96591"
+      "archive_bytes": 8007395,
+      "archive_sha256": "2af2ab0c8f569ae31aa6f79d82ca2264c70545787119e309ffd52d09b9df70ad"
     },
     {
       "slug": "gharaylu-jhagron-se-nijat",
@@ -2846,8 +2846,8 @@
       "source_url": "https://archive.org/download/boszan/GharayluJhagronSayNijatByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/gharaylu-jhagron-se-nijat.zip",
-      "archive_bytes": 19179122,
-      "archive_sha256": "a4613a0ba6f90216af79052f7a7478e942738e09d83ede5eed96c04fe2181123"
+      "archive_bytes": 18768680,
+      "archive_sha256": "8757bcaf9c455bb360a92d3f4909b73492cdbb087ef0ee85d3a7abfa2d184dfd"
     },
     {
       "slug": "gunahon-se-tauba",
@@ -2871,7 +2871,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 81,
       "text_char_count": 112365,
-      "total_webp_mb": 7.12,
+      "total_webp_mb": 6.97,
       "cover_bytes": 36272,
       "cover_image": "books/gunahon-se-tauba/cover.webp",
       "book_json": "books/gunahon-se-tauba/book.json",
@@ -2880,8 +2880,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/gunahon-se-tauba.zip",
-      "archive_bytes": 7588847,
-      "archive_sha256": "ce3bc2e2c4c044d303f2c38041b5a5772a2c8b60f1aea9116631efa37cfa586a"
+      "archive_bytes": 7430573,
+      "archive_sha256": "b7e972f6dab9c4ca7559f97bdff2dcef6005a4f71fe9ffb36c67420868918e50"
     },
     {
       "slug": "haya-aur-pakdamni",
@@ -2905,7 +2905,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 360,
       "text_char_count": 473842,
-      "total_webp_mb": 26.91,
+      "total_webp_mb": 26.21,
       "cover_bytes": 29652,
       "cover_image": "books/haya-aur-pakdamni/cover.webp",
       "book_json": "books/haya-aur-pakdamni/book.json",
@@ -2914,8 +2914,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/HayaAurPakdamniByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/haya-aur-pakdamni.zip",
-      "archive_bytes": 28730590,
-      "archive_sha256": "0d3cedb330cccab9be03be695b14a0e9b532fa96e77daef3f017134abae1d16b"
+      "archive_bytes": 27995599,
+      "archive_sha256": "2e81d9a599d5ce58842d2dfdffce8ae2c9c2fd27543ed569cedf2db3345a9471"
     },
     {
       "slug": "ilm-e-nafe",
@@ -2939,7 +2939,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 41,
       "text_char_count": 95333,
-      "total_webp_mb": 3.45,
+      "total_webp_mb": 3.34,
       "cover_bytes": 23408,
       "cover_image": "books/ilm-e-nafe/cover.webp",
       "book_json": "books/ilm-e-nafe/book.json",
@@ -2948,8 +2948,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/Ilm-e-NafeByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ilm-e-nafe.zip",
-      "archive_bytes": 3719452,
-      "archive_sha256": "965ddafe6aca7c0199750ee7fe8c4319239bc7e85355a39f5a16170de17952d0"
+      "archive_bytes": 3600747,
+      "archive_sha256": "49dfe39cb858df545ac7083509f733c0d0873be712d64fdd475a1e0f1f3814c7"
     },
     {
       "slug": "iman-ki-ahmiyat",
@@ -2973,7 +2973,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 91,
       "text_char_count": 106004,
-      "total_webp_mb": 7.74,
+      "total_webp_mb": 7.3,
       "cover_bytes": 36290,
       "cover_image": "books/iman-ki-ahmiyat/cover.webp",
       "book_json": "books/iman-ki-ahmiyat/book.json",
@@ -2982,8 +2982,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/Iman%20Ki%20Ahmiyat%20By%20Shaykh%20Zulfiqar%20Ahmad%20Naqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/iman-ki-ahmiyat.zip",
-      "archive_bytes": 8238868,
-      "archive_sha256": "8e4ff1916661c2d247582879a21070fdd95564a82b41ea3c6794d45fe074485c"
+      "archive_bytes": 7776119,
+      "archive_sha256": "edee2a1112007c5b2bc6fd98f1f7f8b3af17eba77684db3597ef1d9dc3c53c48"
     },
     {
       "slug": "ishq-e-ilahi",
@@ -3007,7 +3007,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 125,
       "text_char_count": 130812,
-      "total_webp_mb": 8.24,
+      "total_webp_mb": 7.51,
       "cover_bytes": 35514,
       "cover_image": "books/ishq-e-ilahi/cover.webp",
       "book_json": "books/ishq-e-ilahi/book.json",
@@ -3016,8 +3016,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/ishq-e-ilahi.zip",
-      "archive_bytes": 8791399,
-      "archive_sha256": "d5b4e7734748e5e9df27e88937c826343ff79b75f31f6c452bde745c71ed5830"
+      "archive_bytes": 8029552,
+      "archive_sha256": "63f42cb40239acd0711d204afe9430cdcd82783fe9a146fa052c3819c45c7077"
     },
     {
       "slug": "ishq-e-rasool",
@@ -3041,7 +3041,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 177,
       "text_char_count": 204375,
-      "total_webp_mb": 12.65,
+      "total_webp_mb": 12.4,
       "cover_bytes": 60352,
       "cover_image": "books/ishq-e-rasool/cover.webp",
       "book_json": "books/ishq-e-rasool/book.json",
@@ -3050,8 +3050,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/ishq-e-rasool.zip",
-      "archive_bytes": 13486527,
-      "archive_sha256": "e03d5851ae60b6fafce04c9014ec80149797088b715e277bcfa3150b761f3cf4"
+      "archive_bytes": 13228313,
+      "archive_sha256": "fbb3bf1aeac7d7b45c26b044498767583e430343b62f7ae09d96a4807ad18150"
     },
     {
       "slug": "khawateen-ke-liye-tarbiyati-bayanaat",
@@ -3075,7 +3075,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 369,
       "text_char_count": 511616,
-      "total_webp_mb": 32.23,
+      "total_webp_mb": 31.43,
       "cover_bytes": 60894,
       "cover_image": "books/khawateen-ke-liye-tarbiyati-bayanaat/cover.webp",
       "book_json": "books/khawateen-ke-liye-tarbiyati-bayanaat/book.json",
@@ -3084,8 +3084,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/khawateen-ke-liye-tarbiyati-bayanaat.zip",
-      "archive_bytes": 34360882,
-      "archive_sha256": "9ce96783501291d1d9f5bcbc65996bb526c8bf31edbf1cf043cff6fc254cdf00"
+      "archive_bytes": 33524315,
+      "archive_sha256": "6bcaa4b8ecae361331065f1118c6d7b871b1da4fb2d672f99547d9f9ae2516dc"
     },
     {
       "slug": "love-for-allah",
@@ -3109,7 +3109,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 121,
       "text_char_count": 160117,
-      "total_webp_mb": 5.54,
+      "total_webp_mb": 5.13,
       "cover_bytes": 52798,
       "cover_image": "books/love-for-allah/cover.webp",
       "book_json": "books/love-for-allah/book.json",
@@ -3118,8 +3118,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/love-for-allah.zip",
-      "archive_bytes": 5960188,
-      "archive_sha256": "bd404ec2631f070cf0c97ba5d5dfe379dbbe10053718e031dc98482911aa671e"
+      "archive_bytes": 5526421,
+      "archive_sha256": "e0865d279e5ba0d10e1890488e1cf35da2a0c509e1fa52752396a4eabd437a8f"
     },
     {
       "slug": "majalis-e-faqeer",
@@ -3143,7 +3143,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 774,
       "text_char_count": 815215,
-      "total_webp_mb": 34.45,
+      "total_webp_mb": 32.01,
       "cover_bytes": 25820,
       "cover_image": "books/majalis-e-faqeer/cover.webp",
       "book_json": "books/majalis-e-faqeer/book.json",
@@ -3152,8 +3152,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/majalis-e-faqeer.zip",
-      "archive_bytes": 37017804,
-      "archive_sha256": "5da0ebb406f38cd6b02d6eb8bf9b56a15bd7da143d9a1d3299f2082aee959174"
+      "archive_bytes": 34465145,
+      "archive_sha256": "2410a441a797f49576f7f569bbe23bb81f986a59941652938939c5ab001456d8"
     },
     {
       "slug": "maut-ki-tayyari",
@@ -3177,7 +3177,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 81,
       "text_char_count": 197711,
-      "total_webp_mb": 4.79,
+      "total_webp_mb": 4.73,
       "cover_bytes": 22926,
       "cover_image": "books/maut-ki-tayyari/cover.webp",
       "book_json": "books/maut-ki-tayyari/book.json",
@@ -3186,8 +3186,8 @@
       "source_url": "https://archive.org/download/boszan/Maut-Ki-Tayyari-by-Sheikh-Zulfiqar-Ahmad-Naqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/maut-ki-tayyari.zip",
-      "archive_bytes": 5234413,
-      "archive_sha256": "9294da960d40e80ea555eebd1f643d8215ead517a618924ecd12bf567218dd1f"
+      "archive_bytes": 5174801,
+      "archive_sha256": "74933868a33e6582ccce0e457c34c0ae74c5507dbf34f365993a44542dd14e1b"
     },
     {
       "slug": "misali-aurat",
@@ -3211,7 +3211,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 192,
       "text_char_count": 221038,
-      "total_webp_mb": 14.33,
+      "total_webp_mb": 13.98,
       "cover_bytes": 33590,
       "cover_image": "books/misali-aurat/cover.webp",
       "book_json": "books/misali-aurat/book.json",
@@ -3220,8 +3220,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/misali-aurat.zip",
-      "archive_bytes": 15275222,
-      "archive_sha256": "10655beffd2bf148e0c36d885ed2097877c71d1e15668322cf562e82620f7615"
+      "archive_bytes": 14910079,
+      "archive_sha256": "1d961dd2d72fd6e0f1a07d0c9b9fd451e80d88378bacaa1d59785bf4f23645ce"
     },
     {
       "slug": "misali-izdewaji-zindagi",
@@ -3254,8 +3254,8 @@
       "source_url": "https://archive.org/download/boszan/Misali_Izdewaji_Zindagi_Kay_Sunehri_Usool.pdf",
       "pdf_download_url": "",
       "archive": "downloads/misali-izdewaji-zindagi.zip",
-      "archive_bytes": 32909903,
-      "archive_sha256": "487788e95ce2d9fd02a37636a08696f958bcbeb4b13ea7fb0cd13380549706cb"
+      "archive_bytes": 32074825,
+      "archive_sha256": "3fd058b7ba38f274ec814bf0737aeb238b6c3fdfda32d38a579570a0226263d7"
     },
     {
       "slug": "muhabbat-e-ilahi",
@@ -3279,7 +3279,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 129,
       "text_char_count": 177560,
-      "total_webp_mb": 6.42,
+      "total_webp_mb": 6.22,
       "cover_bytes": 26506,
       "cover_image": "books/muhabbat-e-ilahi/cover.webp",
       "book_json": "books/muhabbat-e-ilahi/book.json",
@@ -3288,8 +3288,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/muhabbat-e-ilahi.zip",
-      "archive_bytes": 6930679,
-      "archive_sha256": "3654f6c66770cebd87b050255b7a94ce27bb8580679cd2dc76e1af31fcb54486"
+      "archive_bytes": 6724781,
+      "archive_sha256": "9d466c549951e776b963c368c25ef5d976932c60718e2e1861c8839ce9836c70"
     },
     {
       "slug": "muhlik-rohani-amraz",
@@ -3313,7 +3313,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 265,
       "text_char_count": 339534,
-      "total_webp_mb": 21.05,
+      "total_webp_mb": 20.57,
       "cover_bytes": 72238,
       "cover_image": "books/muhlik-rohani-amraz/cover.webp",
       "book_json": "books/muhlik-rohani-amraz/book.json",
@@ -3322,8 +3322,8 @@
       "source_url": "https://archive.org/download/boszan/MUHLIK_ROHANI_AMRAZ.pdf",
       "pdf_download_url": "",
       "archive": "downloads/muhlik-rohani-amraz.zip",
-      "archive_bytes": 22454495,
-      "archive_sha256": "6c67cf43dbdf4e261b34d2bc6ffd468b02f53ea0474ade3cabf7c4f60a11d6cd"
+      "archive_bytes": 21952264,
+      "archive_sha256": "061efc6506a504a773ac92e60f833f0519bd39e9da2185d877b9db5be9b080cf"
     },
     {
       "slug": "namaz-ke-asraar-o-ramooz",
@@ -3347,7 +3347,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 295,
       "text_char_count": 353186,
-      "total_webp_mb": 25.33,
+      "total_webp_mb": 24.64,
       "cover_bytes": 60566,
       "cover_image": "books/namaz-ke-asraar-o-ramooz/cover.webp",
       "book_json": "books/namaz-ke-asraar-o-ramooz/book.json",
@@ -3356,8 +3356,8 @@
       "source_url": "https://archive.org/download/boszan/NamazKayAsraar-o-ramoozByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/namaz-ke-asraar-o-ramooz.zip",
-      "archive_bytes": 26935343,
-      "archive_sha256": "e16f38ce8017d91bf9c8d8a95425066a8516a82dc11883716fcc968e67e48d6c"
+      "archive_bytes": 26208050,
+      "archive_sha256": "fbbd0f8aa3637c36ce0fe0246fdf0ab0ea464ee0b9a9c90d05e4d77abd67959e"
     },
     {
       "slug": "qalb-e-saleem",
@@ -3381,7 +3381,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 60,
       "text_char_count": 174237,
-      "total_webp_mb": 7.01,
+      "total_webp_mb": 6.86,
       "cover_bytes": 47812,
       "cover_image": "books/qalb-e-saleem/cover.webp",
       "book_json": "books/qalb-e-saleem/book.json",
@@ -3390,8 +3390,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/Qalb-e-SaleemByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/qalb-e-saleem.zip",
-      "archive_bytes": 7519342,
-      "archive_sha256": "370eb03e2fbe839b7d6ae060c6a955f2b6a98296657c65f4b98eab040b677b2d"
+      "archive_bytes": 7368862,
+      "archive_sha256": "4a2a3c14d8de800290d96ce84fe046a74d27824253dad137d57d48e7dd55cfcc"
     },
     {
       "slug": "quran-majeed-ke-adbi-asrar-o-ramooz",
@@ -3415,7 +3415,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 210,
       "text_char_count": 229810,
-      "total_webp_mb": 15.44,
+      "total_webp_mb": 14.36,
       "cover_bytes": 41132,
       "cover_image": "books/quran-majeed-ke-adbi-asrar-o-ramooz/cover.webp",
       "book_json": "books/quran-majeed-ke-adbi-asrar-o-ramooz/book.json",
@@ -3424,8 +3424,8 @@
       "source_url": "https://archive.org/download/boszan/Quran-Majeed-Key-Adbi-Asrar-o-Ramooz.pdf",
       "pdf_download_url": "",
       "archive": "downloads/quran-majeed-ke-adbi-asrar-o-ramooz.zip",
-      "archive_bytes": 16463131,
-      "archive_sha256": "b326d540539d1b424a78b44e129d1e08833c1972a12b5a1cc992345e0353d50b"
+      "archive_bytes": 15331552,
+      "archive_sha256": "52f46bc22e5fda2112b43c0db17be3d860b67ffe8e82cc0495a96d59ed145870"
     },
     {
       "slug": "rahey-salamat-tumhari-nisbat",
@@ -3449,7 +3449,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 256,
       "text_char_count": 308622,
-      "total_webp_mb": 14.19,
+      "total_webp_mb": 13.3,
       "cover_bytes": 40720,
       "cover_image": "books/rahey-salamat-tumhari-nisbat/cover.webp",
       "book_json": "books/rahey-salamat-tumhari-nisbat/book.json",
@@ -3458,8 +3458,8 @@
       "source_url": "https://archive.org/download/rahey-salamat-tumhari-nisbat/Rahey%20Salamat%20Tumhari%20Nisbat.pdf",
       "pdf_download_url": "",
       "archive": "downloads/rahey-salamat-tumhari-nisbat.zip",
-      "archive_bytes": 15210916,
-      "archive_sha256": "c44b4cea59d382f4aa17d158f888dec688e7bddc211f6f1209aa7b5392ae4edb"
+      "archive_bytes": 14274537,
+      "archive_sha256": "ea59f43d7fe926b153e94eee23098dcaa68f7eaad8e527eff15bff0574cfdff5"
     },
     {
       "slug": "shajra-tayyeba-naqshbandiyah",
@@ -3483,7 +3483,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 218,
       "text_char_count": 153963,
-      "total_webp_mb": 11.43,
+      "total_webp_mb": 10.91,
       "cover_bytes": 52876,
       "cover_image": "books/shajra-tayyeba-naqshbandiyah/cover.webp",
       "book_json": "books/shajra-tayyeba-naqshbandiyah/book.json",
@@ -3492,8 +3492,8 @@
       "source_url": "https://archive.org/download/shajra-tayyeba-silsila-aliyah-naqshbandiyah/Shajra%20Tayyeba%20Silsila%20Aliyah%20Naqshbandiyah.pdf",
       "pdf_download_url": "",
       "archive": "downloads/shajra-tayyeba-naqshbandiyah.zip",
-      "archive_bytes": 12167124,
-      "archive_sha256": "f2df0162bdb8a9ad783f428c6e097ef6449cadc532477e2b5bf87d165484bed0"
+      "archive_bytes": 11623222,
+      "archive_sha256": "8066bb7d85def5387bfad93ab25262df0851ed3bab514f358baa6193cecc4e06"
     },
     {
       "slug": "sharm-o-haya",
@@ -3517,7 +3517,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 65,
       "text_char_count": 73557,
-      "total_webp_mb": 4.56,
+      "total_webp_mb": 4.41,
       "cover_bytes": 29738,
       "cover_image": "books/sharm-o-haya/cover.webp",
       "book_json": "books/sharm-o-haya/book.json",
@@ -3526,8 +3526,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/sharm-o-haya.zip",
-      "archive_bytes": 4873926,
-      "archive_sha256": "eb7e574f5721aed17fbf96b200cd5a1c745bbc841aa4cf0c57336ec1c775d870"
+      "archive_bytes": 4709212,
+      "archive_sha256": "90516431e7d9dcae8c300d96ee2c14755587558d45c6f57b9d438de8115900da"
     },
     {
       "slug": "soo-e-haram",
@@ -3551,7 +3551,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 256,
       "text_char_count": 328266,
-      "total_webp_mb": 25.87,
+      "total_webp_mb": 25.05,
       "cover_bytes": 32782,
       "cover_image": "books/soo-e-haram/cover.webp",
       "book_json": "books/soo-e-haram/book.json",
@@ -3560,8 +3560,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/SooEHaramByMolanaZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/soo-e-haram.zip",
-      "archive_bytes": 27477784,
-      "archive_sha256": "db369d56e87abe26c19ca6925caa6671e88c6de7f2d9547b6053f7aabee28b74"
+      "archive_bytes": 26625043,
+      "archive_sha256": "889867c75f13353575a8d096bc575d8d747cce0164ca3c00f279b5116658146f"
     },
     {
       "slug": "sukoon-e-khana",
@@ -3585,7 +3585,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 224,
       "text_char_count": 312206,
-      "total_webp_mb": 12.58,
+      "total_webp_mb": 11.37,
       "cover_bytes": 37076,
       "cover_image": "books/sukoon-e-khana/cover.webp",
       "book_json": "books/sukoon-e-khana/book.json",
@@ -3594,8 +3594,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/sukoon-e-khana.zip",
-      "archive_bytes": 13515701,
-      "archive_sha256": "c6622a8ce885fa15008136b7b59316fda4aa2d759b2d17b74b547eb97c16e7ce"
+      "archive_bytes": 12241493,
+      "archive_sha256": "dd156df6983a6aa6d03cd5b8e14508c4c642203bb42523afe7161f3fb07aa541"
     },
     {
       "slug": "sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat",
@@ -3619,7 +3619,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 26,
       "text_char_count": 34965,
-      "total_webp_mb": 2.07,
+      "total_webp_mb": 1.99,
       "cover_bytes": 33828,
       "cover_image": "books/sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat/cover.webp",
       "book_json": "books/sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat/book.json",
@@ -3628,8 +3628,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/Sunnat-e-NabvisallallahuAlaihiWasallamAurJadeedScienceyInkishafaatShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat.zip",
-      "archive_bytes": 2216589,
-      "archive_sha256": "33052114a352c7ed18c096734ca3afb062f749868274c987ebe21ceca91685ae"
+      "archive_bytes": 2126224,
+      "archive_sha256": "dbf5ecb2cee3b679563c117f1b41856d5a8eb641083c01132c39fec1a458b129"
     },
     {
       "slug": "ta-ba-manzil-sirf-deewanay-gaye",
@@ -3653,7 +3653,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 298,
       "text_char_count": 377901,
-      "total_webp_mb": 22.75,
+      "total_webp_mb": 21.94,
       "cover_bytes": 49882,
       "cover_image": "books/ta-ba-manzil-sirf-deewanay-gaye/cover.webp",
       "book_json": "books/ta-ba-manzil-sirf-deewanay-gaye/book.json",
@@ -3662,8 +3662,8 @@
       "source_url": "https://archive.org/download/boszan/TAABA-MANZAL-SIRF-DEWANAY-GAYE.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ta-ba-manzil-sirf-deewanay-gaye.zip",
-      "archive_bytes": 24273931,
-      "archive_sha256": "c54c08abc68be221670300ad699e3273349727bc3a2a2b383a8353099a951f5f"
+      "archive_bytes": 23421664,
+      "archive_sha256": "32fcb36609dea0340065cb7c0f30f19c241be783cc37f5f948c047219ecbad97"
     },
     {
       "slug": "tasawwuf-o-sulook",
@@ -3687,7 +3687,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 242,
       "text_char_count": 355529,
-      "total_webp_mb": 20.59,
+      "total_webp_mb": 20.13,
       "cover_bytes": 54236,
       "cover_image": "books/tasawwuf-o-sulook/cover.webp",
       "book_json": "books/tasawwuf-o-sulook/book.json",
@@ -3696,8 +3696,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/tasawwuf-o-sulook.zip",
-      "archive_bytes": 21971258,
-      "archive_sha256": "68b5d3006d94b2586c9988868e54e86b9edd70b158419401ce613fbf0bdaaa26"
+      "archive_bytes": 21492164,
+      "archive_sha256": "c053fd37a908e557dd61a4436f3465db54ca8417874f5e3f9bd85c3409c5544b"
     },
     {
       "slug": "ulama-e-deoband-ka-tareekhi-pas-e-manzar",
@@ -3721,7 +3721,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 27,
       "text_char_count": 48449,
-      "total_webp_mb": 2.01,
+      "total_webp_mb": 1.96,
       "cover_bytes": 35618,
       "cover_image": "books/ulama-e-deoband-ka-tareekhi-pas-e-manzar/cover.webp",
       "book_json": "books/ulama-e-deoband-ka-tareekhi-pas-e-manzar/book.json",
@@ -3730,8 +3730,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/Ulama-e-DeobandKaTareekhiPasemanzarByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/ulama-e-deoband-ka-tareekhi-pas-e-manzar.zip",
-      "archive_bytes": 2164709,
-      "archive_sha256": "86286754963f0bfc2e2d649ace5b7ef710446d171cfbbc65194211188e6dd968"
+      "archive_bytes": 2111996,
+      "archive_sha256": "c182006555b2690eb4a3dc19909a453e3f4b68cbf18806cdcf31b1fc50b6fefe"
     },
     {
       "slug": "umoor-e-khana-dari-mein-husn-e-intizam",
@@ -3755,7 +3755,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 266,
       "text_char_count": 291878,
-      "total_webp_mb": 20.14,
+      "total_webp_mb": 19.42,
       "cover_bytes": 34360,
       "cover_image": "books/umoor-e-khana-dari-mein-husn-e-intizam/cover.webp",
       "book_json": "books/umoor-e-khana-dari-mein-husn-e-intizam/book.json",
@@ -3764,8 +3764,8 @@
       "source_url": "https://archive.org/download/boszan/UMOOR_E_KHANA_DARI_MEIN_HUSN_E_INTIZAM.pdf",
       "pdf_download_url": "",
       "archive": "downloads/umoor-e-khana-dari-mein-husn-e-intizam.zip",
-      "archive_bytes": 21468328,
-      "archive_sha256": "0c30d1e8ca3f5cd96898121db96ecb89ccf05a662cc601adfd681f382a850616"
+      "archive_bytes": 20716826,
+      "archive_sha256": "22151cc4df296b793bbe22d697c3ea46dce5710e305e42b72976cd0ab60b26e1"
     },
     {
       "slug": "ushaq-e-umrah",
@@ -3789,7 +3789,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 34,
       "text_char_count": 47289,
-      "total_webp_mb": 3.79,
+      "total_webp_mb": 3.63,
       "cover_bytes": 48056,
       "cover_image": "books/ushaq-e-umrah/cover.webp",
       "book_json": "books/ushaq-e-umrah/book.json",
@@ -3798,8 +3798,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/ushaq-e-umrah.zip",
-      "archive_bytes": 4026773,
-      "archive_sha256": "3be55889aca523a9b124bfe692efb08d73e4cda7c58c06dea1d0725eeb819cac"
+      "archive_bytes": 3854330,
+      "archive_sha256": "f29b928c538e9138b8e8f44353427e5cc752dfabe5f824a0318326d071f9bc04"
     },
     {
       "slug": "yeh-rishta-hamesha-salamat-rahega",
@@ -3823,7 +3823,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 47,
       "text_char_count": 66505,
-      "total_webp_mb": 4.81,
+      "total_webp_mb": 4.6,
       "cover_bytes": 24488,
       "cover_image": "books/yeh-rishta-hamesha-salamat-rahega/cover.webp",
       "book_json": "books/yeh-rishta-hamesha-salamat-rahega/book.json",
@@ -3832,8 +3832,8 @@
       "source_url": "https://archive.org/details/KHUTBAATEFAQEERAllInOne",
       "pdf_download_url": "",
       "archive": "downloads/yeh-rishta-hamesha-salamat-rahega.zip",
-      "archive_bytes": 5121072,
-      "archive_sha256": "56e1fca584821fceef7246cbdf6fbbcf25c908d7eecfd6c5400074fb6d33eab9"
+      "archive_bytes": 4906163,
+      "archive_sha256": "8ecd5acf75cd04f53bf4c5cb546db1490f602552b2feaf77a39c27cb4bae62ef"
     },
     {
       "slug": "zaad-e-haram",
@@ -3857,7 +3857,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 148,
       "text_char_count": 154926,
-      "total_webp_mb": 11.7,
+      "total_webp_mb": 11.23,
       "cover_bytes": 34558,
       "cover_image": "books/zaad-e-haram/cover.webp",
       "book_json": "books/zaad-e-haram/book.json",
@@ -3866,8 +3866,8 @@
       "source_url": "https://archive.org/download/boszan/ZAAD_E_HARAM.pdf",
       "pdf_download_url": "",
       "archive": "downloads/zaad-e-haram.zip",
-      "archive_bytes": 12454902,
-      "archive_sha256": "e5fe9f6581e823d22b5bc2a69ad06a0489444927ee35fd8d21250df306b749fc"
+      "archive_bytes": 11961838,
+      "archive_sha256": "c1728620257eeecc0098a2f14026a9c84004d0779af4a2f55dec7da2e2efdab1"
     },
     {
       "slug": "zalzalah-mushahidat-o-waqiat",
@@ -3891,7 +3891,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 65,
       "text_char_count": 88295,
-      "total_webp_mb": 6.06,
+      "total_webp_mb": 5.68,
       "cover_bytes": 34110,
       "cover_image": "books/zalzalah-mushahidat-o-waqiat/cover.webp",
       "book_json": "books/zalzalah-mushahidat-o-waqiat/book.json",
@@ -3900,8 +3900,8 @@
       "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/ZalzalahMushahidat-o-WaqiatByShaykhZulfiqarAhmadNaqshbandi.pdf",
       "pdf_download_url": "",
       "archive": "downloads/zalzalah-mushahidat-o-waqiat.zip",
-      "archive_bytes": 6461311,
-      "archive_sha256": "1fe8fbbaf9e313a235e522c09afd2d7edc3aee7462f28c98b8dbda1fbaaf8eac"
+      "archive_bytes": 6063081,
+      "archive_sha256": "ebe8bb8c4ed96a13cf283d442bec5156487dd3ec1ae4fe6a4a826ae8c3de12fa"
     },
     {
       "slug": "zubdat-us-sulook",
@@ -3925,7 +3925,7 @@
       "text_source": "vision_unicode",
       "text_pages_count": 85,
       "text_char_count": 231126,
-      "total_webp_mb": 9.23,
+      "total_webp_mb": 8.96,
       "cover_bytes": 24368,
       "cover_image": "books/zubdat-us-sulook/cover.webp",
       "book_json": "books/zubdat-us-sulook/book.json",
@@ -3934,9 +3934,9 @@
       "source_url": "https://archive.org/download/ZubdatusSulookPeerZulfiqarNaqshbandi/Zubdatus%20Sulook%20Peer%20Zulfiqar%20Naqshbandi%20%20.pdf",
       "pdf_download_url": "",
       "archive": "downloads/zubdat-us-sulook.zip",
-      "archive_bytes": 9909655,
-      "archive_sha256": "859ff9d7544c5fe6af6b6e6d0cdfb1d89bf1ed3b1a11ccf8c585669a8a6c77ab"
+      "archive_bytes": 9621638,
+      "archive_sha256": "427c8d2bc237b5f9f22feb557738d037518999af16ad3b32b9717ffa1d98a309"
     }
   ],
-  "total_archive_mb": 1612.47
+  "total_archive_mb": 1543.99
 }
