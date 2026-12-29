@@ -1,31 +1,49 @@
-## Khutbaat-e-Faqeer v1.0.10
+## Khutbaat-e-Faqeer v1.0.18
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 110  |  **commit:** `09adae7`  |  **built:** 2026-12-28 09:54 UTC
+**versionCode:** 118  |  **commit:** `b67537e`  |  **built:** 2026-12-29 07:27 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.10-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.10/Khutbaat-e-Faqeer-v1.0.10-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.18-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.18/Khutbaat-e-Faqeer-v1.0.18-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.10/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.18/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- fix(ci): strip UTF-8 BOM from MainActivity.java and show live rclone stats/ETA (09adae7d)
-- Wave 2 Batch 1/2: 6 new books + app/docs/banner updated for 71 books (31c57822)
-- Batch D/4: 6 standalone books (Maut, Muhlik, Namaz, Misali, Amal, Gharaylu) (7ff6ef58)
-- Batch C/4: 5 standalone books (Khawateen, Sharm-o-Haya, Ishq-e-Ilahi/Rasool, Tasawwuf) (e387a947)
-- Batch B/4: Ahl-e-Dil Volumes 1-4 (scans, text & offline ZIPs) (0d475c55)
-- Batch A/4: App, sync CI, docs & Khutbaat-e-Faqeer Vols 22-26, 44 (7ad3ece3)
-- Part 5/5: Khutbaat-e-Faqeer Volumes 36-43 (scans, text & offline ZIPs) (4869e519)
-- Part 4/5: Khutbaat-e-Faqeer Volumes 27-35 (scans, text & offline ZIPs) (6e45a6d8)
-- Part 3/5: Khutbaat-e-Faqeer Volumes 11-21 (scans, text & offline ZIPs) (e676bcf0)
-- Part 2/5: Khutbaat-e-Faqeer Volumes 1-10 (scans, text & offline ZIPs) (50cefc68)
-- Part 1/5: App, branding, icons, social preview, PWA, docs & master indexes (75af7236)
+- feat(search,ui,pwa): Google-standard matan search, 11MB auto-loaded text bundle, highlight & auto-scroll in matan tab, reload flash fix & PWA v1798527517 (b67537e8)
+- chore(crop): finalize catalog, archives & app metadata [skip ci] (122d494a)
+- chore(crop): auto-crop margins batch 6 [skip ci] (69b683bf)
+- chore(crop): auto-crop margins batch 5 [skip ci] (838f6ad4)
+- chore(crop): auto-crop margins batch 4 [skip ci] (1f6e35d1)
+- chore(crop): auto-crop margins batch 3 [skip ci] (07c70020)
+- chore(crop): auto-crop margins batch 2 [skip ci] (12b88c01)
+- chore(crop): auto-crop margins batch 1 [skip ci] (c9eed4f8)
+- feat(crop): upgrade autocrop_webp to v3 (despeckle, side-shadow & watermark/artifact trim) [skip ci] (0dd08cb0)
+- chore(crop): finalize catalog, archives & app metadata [skip ci] (32c587af)
+- chore(crop): auto-crop margins batch 6 [skip ci] (e82b54d6)
+- chore(crop): auto-crop margins batch 5 [skip ci] (0ff66f76)
+- chore(crop): auto-crop margins batch 4 [skip ci] (27958aa8)
+- chore(crop): auto-crop margins batch 3 [skip ci] (0e1f985e)
+- chore(crop): auto-crop margins batch 2 [skip ci] (311b74e4)
+- chore(crop): auto-crop margins batch 1 [skip ci] (403e4313)
+- ci: add safe smart margin auto-crop workflow [skip ci] (064f9e06)
+- chore(pwa): bump cache v1.0.16, fix offline.html title, update .gitignore (9802b1e7)
+- feat(reader): add quick toolbar (zoom, fit width/screen, rotate, invert, first/last, fullscreen) (6205a050)
+- feat(search): add 4,535 Maktaba Jibreel Peer Zulfiqar headings (22,728 total) (509c30cb)
+- feat(search): integrate 0Khutbat Urdu synonyms & 1,009 extra Khutbaat headings (0b1dbfae)
+- fix(ci): pass masked KAGGLE_API_TOKEN and pin kaggle==2.2.5 (8cc20e5a)
+- fix(ci): shorten Kaggle dataset title to <=50 chars (39ea8721)
+- ci(sync): enable Kaggle OAuth credentials.json sync (7194a416)
+- Final Batch 4/4: Complete 90-book library (Wave 3 Acc 2 + app/docs/banner) (ae0cf49f)
+- Final Batch 3/4: Wave 3 Part B (5 books) [skip ci] (6a10c6dd)
+- Final Batch 2/4: Wave 3 Part A (7 books) [skip ci] (801b863c)
+- docs: download links for v1.0.10 (17f2ae9f)
+- Final Batch 1/4: Wave 2 remaining 6 books + tighten release CI trigger [skip ci] (90e60533)
 
 ### Which APK should I install?
 
