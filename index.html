@@ -2,7 +2,8 @@
 <html lang="ur" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <script>(function(){try{var l=JSON.parse(localStorage.getItem('khutbaat_faqeer_uiLang')||'"ur"');var r=document.documentElement;r.lang=l==='en'?'en':'ur';r.dir=l==='en'?'ltr':'rtl';var t=JSON.parse(localStorage.getItem('khutbaat_faqeer_theme')||'"light"');if(t==='auto')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}})();</script>
+  <script>(function(){try{var l=JSON.parse(localStorage.getItem('khutbaat_faqeer_uiLang')||'"ur"');var r=document.documentElement;r.lang=l==='en'?'en':'ur';r.dir=l==='en'?'ltr':'rtl';var t=JSON.parse(localStorage.getItem('khutbaat_faqeer_theme')||'"light"');if(t==='auto')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.setAttribute('data-theme',t==='dark'?'dark':'light');r.setAttribute('data-ui-boot','1');setTimeout(function(){r.removeAttribute('data-ui-boot');},1500);}catch(e){}})();</script>
+  <style>html[data-ui-boot="1"] body{opacity:0}html[data-ui-boot="1"]{background:#f8fafc}html[data-ui-boot="1"][data-theme="dark"]{background:#0b1120}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1600,6 +1601,7 @@
           const active = btn.dataset.uilangOpt === state.uiLang;
           btn.className = 'uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg ' + (active ? 'accent-bg' : 'ink-secondary');
         });
+        document.documentElement.removeAttribute('data-ui-boot');
 
         const titleEl = document.getElementById('topBarTitle');
         if (titleEl && state.view !== 'bookDetail' && c.viewTitles[state.view]) {
