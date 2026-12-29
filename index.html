@@ -124,41 +124,52 @@
   <style>
     :root {
       color-scheme: light;
-      --bg-app: #f8fafc;
+      --bg-app: #f4f7f9;
       --bg-surface: #ffffff;
-      --bg-elevated: #f1f5f9;
+      --bg-elevated: #eef2f6;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-hero-grad: linear-gradient(135deg, #ffffff 0%, #f0fdfa 58%, #e6f7f5 100%);
       --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --text-muted: #526074;
+      --text-muted: #5b687c;
       --accent: #0f766e;
       --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
+      --accent-soft: #e6f7f5;
       --accent-border: #99f6e4;
       --gold: #b45309;
       --gold-soft: #fef3c7;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
       --font-urdu: 'Calibri', 'Segoe UI', 'Noto Naskh Arabic', Tahoma, sans-serif;
       --urdu-lh: 1.82;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg-app: #0b1120;
+      --bg-app: #090f1d;
       --bg-surface: #111827;
-      --bg-elevated: #1e293b;
-      --border-subtle: #243042;
+      --bg-elevated: #1c2638;
+      --bg-glass: rgba(17, 24, 39, 0.88);
+      --bg-hero-grad: linear-gradient(135deg, #111827 0%, #0f252a 60%, #102a2e 100%);
+      --border-subtle: #233044;
+      --border-strong: #334155;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #14b8a6;
       --accent-hover: #0d9488;
       --accent-soft: rgba(20, 184, 166, 0.16);
-      --accent-border: rgba(20, 184, 166, 0.38);
+      --accent-border: rgba(20, 184, 166, 0.36);
       --gold: #f59e0b;
       --gold-soft: rgba(245, 158, 11, 0.22);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.46);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.62);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -174,6 +185,13 @@
     }
     button, a, select, input { touch-action: manipulation; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) {
+      * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); border: 2px solid transparent; background-clip: content-box; }
+    }
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -197,7 +215,7 @@
     html[dir="rtl"] .text-lg { font-size: 1.2rem; line-height: 1.6; }
     html[dir="rtl"] .text-xl { font-size: 1.375rem; line-height: 1.55; }
     .search-icon-start { inset-inline-start: 0.75rem; }
-    .search-icon-start-lg { inset-inline-start: 0.875rem; }
+    .search-icon-start-lg { inset-inline-start: 0.9rem; }
     .search-clear-end { inset-inline-end: 0.625rem; }
     .search-input-start { padding-inline-start: 2.35rem; padding-inline-end: 0.75rem; }
     .search-input-global { padding-inline-start: 2.75rem; padding-inline-end: 2.5rem; }
@@ -206,48 +224,222 @@
       min-height: 36px;
       display: inline-flex;
       align-items: center;
-      transition: all 0.15s ease;
+      transition: background-color 0.16s var(--ease-m3), color 0.16s var(--ease-m3), border-color 0.16s var(--ease-m3), transform 0.12s var(--ease-m3);
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-secondary);
       white-space: nowrap;
     }
-    .tab-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .tab-pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .tab-pill:active { transform: scale(0.97); }
+    .tab-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22); }
     .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .surface { background: var(--bg-surface); border-color: var(--border-subtle); }
+    .surface-glass { background: var(--bg-glass); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-color: var(--border-subtle); }
     .elevated { background: var(--bg-elevated); }
     .ink-primary { color: var(--text-primary); }
     .ink-secondary { color: var(--text-secondary); }
     .ink-muted { color: var(--text-muted); }
-    .accent-bg { background: var(--accent); color: #ffffff; }
+    .accent-bg { background: var(--accent); color: #ffffff; transition: background-color 0.15s var(--ease-m3), transform 0.12s var(--ease-m3); }
     .accent-bg:hover { background: var(--accent-hover); }
+    .accent-bg:active { transform: scale(0.98); }
     .accent-soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
     .divide-subtle > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--border-subtle); }
-    .hover-row { transition: background-color 0.14s ease; }
+    .hover-row { transition: background-color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3); }
     .hover-row:hover { background: var(--bg-elevated); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .xs-only { display: inline; }
+    .sm-up { display: none; }
+    @media (min-width: 640px) {
+      .xs-only { display: none; }
+      .sm-up { display: inline; }
+    }
+    /* Fluid Material 3 Content Shell — eliminates excessive desktop whitespace */
+    .view-shell {
+      width: 100%;
+      max-width: 1760px;
+      margin-inline: auto;
+      padding: 12px 12px 28px;
+    }
+    @media (min-width: 640px) { .view-shell { padding: 14px 18px 32px; } }
+    @media (min-width: 768px) { .view-shell { padding: 16px 22px 36px; } }
+    @media (min-width: 1280px) { .view-shell { padding: 18px 26px 40px; } }
+    /* Adaptive Navigation: Phone Bottom Nav (<768) | Tablet M3 Rail (768-1023) | Desktop Drawer (>=1024) */
+    .sidebar-rail { width: 248px; transition: width 0.22s var(--ease-m3); }
+    .nav-icon-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; transition: background-color 0.18s var(--ease-m3), color 0.18s var(--ease-m3), transform 0.15s var(--ease-m3); }
+    .nav-btn { color: var(--text-secondary); }
+    .nav-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-btn.is-active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-weight: 700; }
+    .sidebar-rail.collapsed { width: 74px; }
+    .sidebar-rail.collapsed .nav-label,
+    .sidebar-rail.collapsed .brand-text,
+    .sidebar-rail.collapsed .brand-icon-wrap,
+    .sidebar-rail.collapsed .sidebar-footer-text { display: none; }
+    .sidebar-rail.collapsed .sidebar-header { justify-content: center; padding-inline: 0.5rem; }
+    .sidebar-rail.collapsed .nav-btn { justify-content: center; padding-inline: 0; border-color: transparent; background: transparent; }
+    .sidebar-rail.collapsed .nav-icon-pill { width: 46px; height: 34px; }
+    .sidebar-rail.collapsed .nav-btn.is-active .nav-icon-pill { background: var(--accent-soft); color: var(--accent); }
+    @media (min-width: 768px) and (max-width: 1023.98px) {
+      #desktopSidebar { display: flex !important; width: 84px !important; }
+      #desktopSidebar .brand-text, #desktopSidebar #btnCollapseSidebar, #desktopSidebar .sidebar-footer-text { display: none !important; }
+      #desktopSidebar .sidebar-header { justify-content: center; padding-inline: 0.5rem; }
+      #desktopSidebar nav { padding: 10px 6px; display: flex; flex-direction: column; gap: 6px; }
+      #desktopSidebar .nav-btn { flex-direction: column; justify-content: center; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 14px; border: 0 !important; background: transparent !important; }
+      #desktopSidebar .nav-icon-pill { width: 56px; height: 32px; }
+      #desktopSidebar .nav-btn:hover .nav-icon-pill { background: var(--bg-elevated); }
+      #desktopSidebar .nav-btn.is-active .nav-icon-pill { background: var(--accent-soft); color: var(--accent); }
+      #desktopSidebar .nav-btn.is-active { color: var(--accent); }
+      #desktopSidebar .nav-label { display: block !important; font-size: 11px; line-height: 1.25; font-weight: 600; text-align: center; max-width: 74px; }
+    }
+    @media (min-width: 768px) {
+      #mobileBottomNav { display: none !important; }
+      #mobileBrandIcon { display: none !important; }
+    }
+    /* Compact Top Bar on small phones */
+    @media (max-width: 639.98px) {
+      #langSelectTop { max-width: 68px; padding-inline: 6px; font-size: 11px; }
+      #btnUiLangToggle { padding-inline: 8px; font-size: 11px; }
+    }
+    /* Library Bento Dashboard */
+    .lib-bento { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .lib-bento { grid-template-columns: minmax(0, 1.35fr) minmax(270px, 1fr); gap: 14px; align-items: stretch; } }
+    @media (min-width: 1024px) { .lib-bento { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 16px; } }
+    @media (min-width: 1440px) { .lib-bento { grid-template-columns: minmax(0, 1.75fr) minmax(360px, 1fr); gap: 18px; } }
+    .lib-hero-card {
+      background: var(--bg-hero-grad);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 768px) { .lib-hero-card { padding: 16px 20px; gap: 14px; } }
+    @media (min-width: 1280px) { .lib-hero-card { flex-direction: row; align-items: center; padding: 18px 22px; } }
+    .lib-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 1280px) { .lib-hero-stats { min-width: 264px; gap: 8px; } }
+    .lib-stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    @media (min-width: 768px) { .lib-stat-tile { padding: 9px 10px; } }
+    .lib-companion-card {
+      height: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+      border-radius: 1rem;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 768px) { .lib-companion-card { padding: 14px 16px; } }
+    @media (max-width: 767.98px) { .lib-companion-empty { display: none; } }
+    /* Compact Expandable Offline Bar */
+    .dl-bar-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-xs); }
+    .dl-bar-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; width: 100%; text-align: start; transition: background-color 0.14s var(--ease-m3); cursor: pointer; }
+    @media (min-width: 640px) { .dl-bar-head { padding: 11px 16px; gap: 12px; } }
+    .dl-bar-head:hover { background: var(--bg-elevated); }
+    .dl-prog-track { height: 3px; background: var(--bg-elevated); overflow: hidden; }
+    .dl-bar-body { padding: 12px 14px 14px; border-top: 1px solid var(--border-subtle); }
+    @media (min-width: 640px) { .dl-bar-body { padding: 14px 16px 16px; } }
+    .dl-chevron { transition: transform 0.2s var(--ease-m3); }
+    .dl-chevron.is-open { transform: rotate(180deg); }
+    /* Library Toolbar & Fluid Responsive Grids */
+    .lib-toolbar { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 768px) { .lib-toolbar { padding: 12px 14px; } }
+    .lib-toolbar-top { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 1024px) { .lib-toolbar-top { flex-direction: row; align-items: center; gap: 10px; } }
+    .lib-search-row { display: flex; gap: 8px; flex: 1; min-width: 0; }
+    .lib-filter-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .books-grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) { .books-grid-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+    @media (min-width: 768px) { .books-grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 1024px) { .books-grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 1280px) { .books-grid-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 1536px) { .books-grid-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; } }
+    @media (min-width: 1840px) { .books-grid-cards { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px; } }
+    .books-grid-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .books-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    @media (min-width: 1280px) { .books-grid-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 1760px) { .books-grid-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    .books-grid-cards > .col-span-full, .books-grid-list > .col-span-full, .search-results-grid > .col-span-full, .saved-grid > .col-span-full { grid-column: 1 / -1; }
     .book-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.18s var(--ease-m3), box-shadow 0.2s var(--ease-m3), border-color 0.18s var(--ease-m3);
     }
     @media (hover: hover) and (pointer: fine) {
-      .book-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
+      .book-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
     }
     .book-card:active { transform: scale(0.985); }
+    .book-cover-badges { position: absolute; top: 8px; inset-inline-start: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; z-index: 2; pointer-events: none; }
+    .book-cover-scrim { position: absolute; inset-inline: 0; bottom: 0; height: 42px; background: linear-gradient(to top, rgba(15, 23, 42, 0.56), transparent); pointer-events: none; }
     .card-bm-btn {
       background: rgba(255, 255, 255, 0.92);
       color: #1e293b;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.14s var(--ease-m3), background-color 0.14s var(--ease-m3);
     }
+    .card-bm-btn:active { transform: scale(0.92); }
     html[data-theme="dark"] .card-bm-btn {
       background: rgba(15, 23, 42, 0.86);
       color: #f8fafc;
     }
+    /* Search Console & Responsive Results Grid */
+    .search-console { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 12px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 768px) { .search-console { padding: 16px 18px; gap: 12px; } }
+    .search-results-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .search-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    @media (min-width: 1280px) { .search-results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    .search-hit-text { border-inline-start: 3px solid var(--accent); }
+    /* Book Detail Two-Pane Master-Detail (Desktop) & Play Books Mobile Header */
+    .detail-layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) { .detail-layout { grid-template-columns: 370px minmax(0, 1fr); gap: 20px; } }
+    @media (min-width: 1440px) { .detail-layout { grid-template-columns: 410px minmax(0, 1fr); gap: 24px; } }
+    .detail-info-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 640px) { .detail-info-card { padding: 18px; } }
+    @media (min-width: 1024px) { .detail-info-card { position: sticky; top: 16px; max-height: calc(100dvh - 96px); overflow-y: auto; } }
+    .detail-hero-top { display: flex; gap: 12px; align-items: flex-start; }
+    @media (min-width: 640px) { .detail-hero-top { gap: 16px; } }
+    .detail-cover-wrap { width: 88px; flex-shrink: 0; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
+    @media (min-width: 640px) { .detail-cover-wrap { width: 118px; } }
+    @media (min-width: 1024px) { .detail-cover-wrap { width: 112px; } }
+    .detail-primary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .detail-secondary-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (min-width: 1024px) { .detail-secondary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+    .detail-toc-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-xs); }
+    .detail-toc-header { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 640px) { .detail-toc-header { padding: 14px 18px; flex-direction: row; align-items: center; justify-content: space-between; } }
+    .toc-row-btn { transition: background-color 0.14s var(--ease-m3); position: relative; }
+    .toc-lvl-2 { border-inline-start: 2px solid var(--accent-border); }
+    .toc-lvl-3 { border-inline-start: 2px solid var(--border-strong); }
+    /* Saved & History Responsive Grid + Pill Tabs */
+    .saved-tabs-bar { display: flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--bg-elevated); overflow-x: auto; }
+    @media (min-width: 640px) { .saved-tabs-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-x: visible; } }
+    .saved-tab-btn { flex: 0 0 auto; min-height: 36px; padding: 6px 14px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; color: var(--text-muted); transition: background-color 0.16s var(--ease-m3), color 0.16s var(--ease-m3), box-shadow 0.16s var(--ease-m3); }
+    @media (min-width: 640px) { .saved-tab-btn { flex: 1; padding: 8px 10px; } }
+    .saved-tab-btn.is-active { background: var(--bg-surface); color: var(--accent); box-shadow: var(--shadow-xs); }
+    .saved-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .saved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    @media (min-width: 1280px) { .saved-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    /* Settings Balanced Two-Column Desktop Stacks */
+    .settings-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) { .settings-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 18px; } }
+    .settings-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    @media (min-width: 1024px) { .settings-col { gap: 18px; } }
+    /* Reader Polish & Custom Range Sliders */
     .reader-paper-white { background: #ffffff; color: #0f172a; }
     .reader-paper-sepia { background: #fbf5e9; color: #2c2115; }
     .reader-paper-dark { background: #111827; color: #e2e8f0; }
@@ -257,20 +449,32 @@
     .safe-top { padding-top: env(safe-area-inset-top); }
     .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
     .safe-exit-immersive { top: max(0.75rem, env(safe-area-inset-top)); inset-inline-end: max(0.75rem, env(safe-area-inset-right)); }
-    .m-nav-btn { min-height: 52px; color: var(--text-muted); }
+    .m-nav-btn { min-height: 54px; color: var(--text-muted); transition: color 0.16s var(--ease-m3); }
+    .m-nav-btn .m-nav-pill { width: 56px; height: 30px; transition: background-color 0.2s var(--ease-m3), transform 0.14s var(--ease-m3); }
+    .m-nav-btn:active .m-nav-pill { transform: scale(0.92); }
     .m-nav-btn.active { color: var(--accent); font-weight: 700; }
     .m-nav-btn.active .m-nav-pill { background: var(--accent-soft); }
     mark.hl { background: var(--gold-soft); color: inherit; padding: 0 2px; border-radius: 3px; font-weight: 600; }
-    .sidebar-rail { width: 248px; transition: width 0.2s ease; }
-    .sidebar-rail.collapsed { width: 72px; }
-    .sidebar-rail.collapsed .nav-label,
-    .sidebar-rail.collapsed .brand-text,
-    .sidebar-rail.collapsed .brand-icon-wrap,
-    .sidebar-rail.collapsed .sidebar-footer-text { display: none; }
-    .sidebar-rail.collapsed .sidebar-header { justify-content: center; padding-inline: 0.5rem; }
-    .sidebar-rail.collapsed .nav-btn { justify-content: center; padding-inline: 0; }
-    .sheet-backdrop { background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(4px); }
-    .reader-chrome { transition: transform 0.2s ease, opacity 0.2s ease; }
+    .sheet-backdrop { background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    /* Material 3 Responsive Dialogs -> Native Bottom Sheets on Mobile (<640px) */
+    @keyframes m3SheetUp { from { transform: translateY(28px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes m3DialogIn { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .m3-dialog-backdrop:not(.hidden) { display: flex; align-items: flex-end; justify-content: center; padding: 0; }
+    .m3-dialog-card { width: 100%; border-radius: 24px 24px 0 0; padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: var(--shadow-lg); animation: m3SheetUp 0.22s var(--ease-m3); }
+    .m3-dialog-card::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 12px; opacity: 0.85; }
+    @media (min-width: 640px) {
+      .m3-dialog-backdrop { align-items: center; padding: 16px; }
+      .m3-dialog-card { border-radius: 20px; padding: 20px; animation: m3DialogIn 0.16s var(--ease-m3); }
+      .m3-dialog-card::before { display: none; }
+    }
+    #readerQuickToolbar.is-text-mode .scan-only-tool { display: none !important; }
+    @media (max-width: 460px) { #readerQuickToolbar { justify-content: flex-start; } }
+    #pageScrubber { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    #pageScrubber::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: var(--border-strong); }
+    #pageScrubber::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 999px; background: var(--accent); margin-top: -6.5px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28); border: 2px solid var(--bg-surface); }
+    #pageScrubber::-moz-range-track { height: 5px; border-radius: 999px; background: var(--border-strong); }
+    #pageScrubber::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: var(--accent); border: 2px solid var(--bg-surface); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28); }
+    .reader-chrome { transition: transform 0.2s var(--ease-m3), opacity 0.2s ease; }
     .reader-immersive .reader-chrome-top { transform: translateY(-100%); opacity: 0; pointer-events: none; position: absolute; top: 0; left: 0; right: 0; }
     .reader-immersive .reader-chrome-bottom { transform: translateY(100%); opacity: 0; pointer-events: none; position: absolute; bottom: 0; left: 0; right: 0; }
     .reader-immersive #readerOptsBar { display: none !important; }
@@ -283,7 +487,7 @@
     #mobileBottomNav { position: sticky; bottom: 0; z-index: 30; flex-shrink: 0; }
     #mainScroll { min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     #app > div.flex-1 { min-height: 0; position: relative; }
-    @media (max-width: 1023.98px) {
+    @media (max-width: 767.98px) {
       #topBar {
         position: absolute;
         top: 0;
@@ -314,13 +518,13 @@
       }
       #mainScroll {
         padding-top: var(--mobile-topbar-h, calc(56px + env(safe-area-inset-top)));
-        padding-bottom: var(--mobile-bottomnav-h, calc(62px + max(0.5rem, env(safe-area-inset-bottom))));
+        padding-bottom: var(--mobile-bottomnav-h, calc(64px + max(0.5rem, env(safe-area-inset-bottom))));
       }
     }
     .dl-row { transition: background-color 0.14s ease; }
     .dl-row:hover { background: var(--bg-elevated); }
-    .offline-chip { background: rgba(15, 118, 110, 0.12); color: var(--accent); border: 1px solid var(--accent-border); }
-    html[data-theme="dark"] .offline-chip { background: rgba(20, 184, 166, 0.18); }
+    .offline-chip { background: rgba(15, 118, 110, 0.14); color: var(--accent); border: 1px solid var(--accent-border); backdrop-filter: blur(6px); }
+    html[data-theme="dark"] .offline-chip { background: rgba(20, 184, 166, 0.22); }
   </style>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
@@ -338,7 +542,7 @@
   <div id="gprogTop" aria-hidden="true"><div class="gprog-track"><div id="gprogTopBar" class="gprog-bar"></div></div></div>
   <div id="gprogChip" aria-hidden="true"><span id="gprogLabel" class="gp-label" dir="auto"></span><span class="gp-barwrap"><span id="gprogChipBar" class="gp-bar"></span></span><span id="gprogPct" class="gp-pct"></span><span id="gprogMeta" class="gp-meta"></span></div>
   <div id="app" class="app-shell">
-    <!-- Desktop Collapsible Navigation Rail -->
+    <!-- Tablet Material 3 Navigation Rail & Desktop Collapsible Drawer -->
     <aside id="desktopSidebar" class="hidden lg:flex flex-col surface border-r sidebar-rail shrink-0 z-20">
       <div class="sidebar-header h-16 px-4 flex items-center justify-between border-b" style="border-color:var(--border-subtle)">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -357,19 +561,19 @@
 
       <nav class="flex-1 p-3 space-y-1" aria-label="Main navigation">
         <button type="button" data-nav="library" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          <span class="nav-icon-pill shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg></span>
           <span class="nav-label truncate">Library</span>
         </button>
         <button type="button" data-nav="search" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <span class="nav-icon-pill shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg></span>
           <span class="nav-label truncate">4-Lang Search</span>
         </button>
         <button type="button" data-nav="saved" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
+          <span class="nav-icon-pill shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg></span>
           <span class="nav-label truncate">Saved &amp; History</span>
         </button>
         <button type="button" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="nav-icon-pill shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
           <span class="nav-label truncate">Data &amp; Settings</span>
         </button>
       </nav>
@@ -388,32 +592,32 @@
 
     <!-- Main Content Column -->
     <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-      <!-- Sticky Top App Bar -->
-      <header id="topBar" class="surface border-b safe-top shrink-0 z-10">
-        <div class="h-[56px] sm:h-[60px] px-2.5 sm:px-5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <button id="btnTopBack" type="button" class="hidden w-9 h-9 -ms-1 rounded-xl flex items-center justify-center hover-row ink-primary shrink-0" aria-label="Go back">
+      <!-- Sticky Frosted Material 3 Top App Bar -->
+      <header id="topBar" class="surface-glass border-b safe-top shrink-0 z-10">
+        <div class="h-[56px] sm:h-[60px] px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <button id="btnTopBack" type="button" class="hidden w-9 h-9 -ms-1 rounded-full flex items-center justify-center hover-row ink-primary shrink-0" aria-label="Go back">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
             </button>
-            <div class="lg:hidden w-8 h-8 rounded-lg accent-bg flex items-center justify-center shrink-0 shadow-sm" id="mobileBrandIcon">
+            <div class="lg:hidden w-8 h-8 rounded-xl accent-bg flex items-center justify-center shrink-0 shadow-sm" id="mobileBrandIcon">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
             </div>
             <h1 id="topBarTitle" class="text-sm sm:text-base font-bold truncate ink-primary min-w-0">Maktaba Library</h1>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btnUiLangToggle" type="button" title="Switch App UI Language (Urdu / English)" class="h-9 px-2.5 rounded-lg text-xs font-bold border surface ink-primary hover-row transition-colors whitespace-nowrap">English</button>
-            <select id="langSelectTop" aria-label="Book title language" class="h-9 text-xs font-semibold rounded-lg px-2 border surface ink-primary focus:outline-none">
+            <button id="btnUiLangToggle" type="button" title="Switch App UI Language (Urdu / English)" class="h-9 px-2.5 rounded-xl text-xs font-bold border surface ink-primary hover-row transition-colors whitespace-nowrap">English</button>
+            <select id="langSelectTop" aria-label="Book title language" class="h-9 text-xs font-semibold rounded-xl px-2 border surface ink-primary focus:outline-none">
               <option value="ur">اردو</option>
               <option value="en">English</option>
               <option value="ar">العربية</option>
               <option value="ru">Roman</option>
             </select>
-            <button id="btnTopFolder" type="button" title="Connect extracted maktaba folder" class="h-9 px-2 sm:px-2.5 rounded-lg text-xs font-semibold border accent-soft flex items-center gap-1.5">
+            <button id="btnTopFolder" type="button" title="Connect extracted maktaba folder" class="h-9 px-2.5 rounded-xl text-xs font-semibold border accent-soft flex items-center gap-1.5">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
               <span id="topFolderBadge" class="hidden md:inline">Mount Folder</span>
             </button>
-            <button id="btnThemeToggle" type="button" title="Toggle theme" aria-label="Toggle theme" class="w-9 h-9 rounded-lg border surface ink-secondary flex items-center justify-center hover-row">
+            <button id="btnThemeToggle" type="button" title="Toggle theme" aria-label="Toggle theme" class="w-9 h-9 rounded-xl border surface ink-secondary flex items-center justify-center hover-row">
               <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
               <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
             </button>
@@ -424,87 +628,90 @@
       <!-- Scrollable Viewport -->
       <main id="mainScroll" class="flex-1 overflow-y-auto overscroll-contain">
         <!-- VIEW 1: LIBRARY -->
-        <section id="viewLibrary" class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 space-y-3.5 pb-8">
-          <!-- Hero Banner -->
-          <div class="rounded-2xl p-3.5 sm:p-5 border surface shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
-            <div class="space-y-1 min-w-0">
-              <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-soft border">
-                <span>Digital Library</span>
-                <span>&bull;</span>
-                <span>4-Language Index</span>
+        <section id="viewLibrary" class="view-shell space-y-3.5">
+          <!-- Top Bento Row: Scholarly Hero + Continue Reading / Quick Start Companion -->
+          <div id="libTopBento" class="lib-bento">
+            <div id="libHeroCard" class="lib-hero-card rounded-2xl">
+              <div class="space-y-1 min-w-0 flex-1">
+                <div id="heroBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-soft border">
+                  <span>Digital Library</span><span>&bull;</span><span>4-Language Index</span>
+                </div>
+                <h2 id="heroTitle" class="text-base sm:text-lg xl:text-xl font-bold ink-primary leading-snug">Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)</h2>
+                <p id="heroSub" class="hidden sm:block font-urdu text-xs sm:text-sm ink-secondary" dir="rtl">مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ</p>
               </div>
-              <h2 class="text-base sm:text-xl font-bold ink-primary leading-snug">Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)</h2>
-              <p class="font-urdu text-sm sm:text-base ink-secondary" dir="rtl">مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ</p>
+              <div class="lib-hero-stats shrink-0">
+                <div class="lib-stat-tile">
+                  <div id="statBooks" class="text-sm sm:text-base lg:text-lg font-bold ink-primary">90</div>
+                  <div id="statBooksLbl" class="text-[11px] ink-muted truncate">Books</div>
+                </div>
+                <div class="lib-stat-tile">
+                  <div id="statPages" class="text-sm sm:text-base lg:text-lg font-bold ink-primary">20,546</div>
+                  <div id="statPagesLbl" class="text-[11px] ink-muted truncate">Pages</div>
+                </div>
+                <div class="lib-stat-tile">
+                  <div id="statToc" class="text-sm sm:text-base lg:text-lg font-bold ink-primary">17,184</div>
+                  <div id="statTocLbl" class="text-[11px] ink-muted truncate">4-Lang TOC</div>
+                </div>
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 shrink-0 text-center w-full md:w-auto md:min-w-[250px]">
-              <div class="rounded-xl px-2.5 py-2 elevated">
-                <div id="statBooks" class="text-base sm:text-lg font-bold ink-primary">90</div>
-                <div class="text-xs ink-muted">Books</div>
+
+            <!-- Companion Bento Slot: Continue Reading or Quick Start -->
+            <div id="continueReadingWrap"></div>
+          </div>
+
+          <!-- Compact Expandable Downloads & Offline Library Manager -->
+          <div id="downloadManagerCard" class="dl-bar-card">
+            <button id="btnDlExpandCard" type="button" aria-expanded="false" class="dl-bar-head">
+              <span class="w-9 h-9 rounded-xl accent-soft border flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              </span>
+              <span class="min-w-0 flex-1 block">
+                <span id="dlManagerTitle" class="block text-xs sm:text-sm font-bold ink-primary truncate">Download &amp; Save Books for Offline Reading</span>
+                <span id="dlManagerSummary" class="block text-[11px] ink-muted truncate mt-0.5">0 / 90 offline</span>
+              </span>
+              <span id="dlManagerStatus" class="text-[11px] font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">0 / 90 offline</span>
+              <span id="dlExpandChevron" class="dl-chevron w-8 h-8 rounded-lg elevated ink-secondary flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </span>
+            </button>
+            <div class="dl-prog-track"><div id="dlManagerBar" class="h-full accent-bg" style="width:0%"></div></div>
+            <div id="dlManagerBody" class="hidden dl-bar-body space-y-3">
+              <p id="dlManagerSub" class="text-xs ink-secondary">Download any single book, several books, or the whole collection as compact .zip archives, or save books inside the app so they open with no internet at all.</p>
+              <div id="dlManagerDetail" class="text-xs ink-muted">Select books below to save for offline reading or download their archives.</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btnDlSelectAll" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row">Select All</button>
+                <button id="btnDlClearSel" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary hover-row">Clear</button>
+                <button id="btnDlSaveSelected" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg">Save Selected Offline</button>
+                <button id="btnDlArchiveSelected" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-soft border">Download Selected (.zip)</button>
+                <button id="btnDlArchiveAll" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row">Download All (.zip)</button>
+                <button id="btnDlRemoveOffline" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10">Remove Offline Copies</button>
+                <button id="btnDlToggleList" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary hover-row ms-auto">Show Books</button>
               </div>
-              <div class="rounded-xl px-2.5 py-2 elevated">
-                <div id="statPages" class="text-base sm:text-lg font-bold ink-primary">20,546</div>
-                <div class="text-xs ink-muted">Pages</div>
-              </div>
-              <div class="rounded-xl px-2.5 py-2 elevated">
-                <div id="statToc" class="text-base sm:text-lg font-bold ink-primary">17,184</div>
-                <div class="text-xs ink-muted">4-Lang TOC</div>
-              </div>
+              <div id="dlBookChecklist" class="hidden max-h-60 overflow-y-auto rounded-xl border divide-subtle" style="border-color:var(--border-subtle)"></div>
             </div>
           </div>
 
-          <!-- Continue Reading -->
-          <div id="continueReadingWrap" class="hidden"></div>
-
-          <!-- Downloads & Offline Library Manager -->
-          <div id="downloadManagerCard" class="rounded-2xl p-3.5 sm:p-4 border surface shadow-sm space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                <div class="w-9 h-9 rounded-xl accent-soft border flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          <!-- Unified Search, Category & Filter Toolbar -->
+          <div class="lib-toolbar">
+            <div class="lib-toolbar-top">
+              <div class="lib-search-row">
+                <div class="relative flex-1 min-w-0">
+                  <svg class="w-4 h-4 absolute search-icon-start top-1/2 -translate-y-1/2 ink-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                  <input id="libSearchInput" type="search" placeholder="Filter books or jump to 4-language search..." class="w-full h-10 search-input-start text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
                 </div>
-                <div class="min-w-0">
-                  <h2 id="dlManagerTitle" class="text-sm sm:text-base font-bold ink-primary">Download &amp; Save Books for Offline Reading</h2>
-                  <p id="dlManagerSub" class="text-xs ink-secondary mt-0.5">Download any single book, several books, or the whole collection as compact .zip archives, or save books inside the app so they open with no internet at all.</p>
-                </div>
+                <button id="btnOpenGlobalSearch" type="button" class="h-10 px-3.5 rounded-xl text-xs font-semibold accent-bg shrink-0 whitespace-nowrap">
+                  TOC Search
+                </button>
               </div>
-              <span id="dlManagerStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">0 / 19 offline</span>
-            </div>
-            <div class="h-2 rounded-full elevated overflow-hidden"><div id="dlManagerBar" class="h-full accent-bg" style="width:0%"></div></div>
-            <div id="dlManagerDetail" class="text-xs ink-muted">Select books below to save for offline reading or download their archives.</div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btnDlSelectAll" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary">Select All</button>
-              <button id="btnDlClearSel" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary">Clear</button>
-              <button id="btnDlSaveSelected" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg">Save Selected Offline</button>
-              <button id="btnDlArchiveSelected" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-soft border">Download Selected (.zip)</button>
-              <button id="btnDlArchiveAll" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary">Download All (.zip)</button>
-              <button id="btnDlRemoveOffline" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500">Remove Offline Copies</button>
-              <button id="btnDlToggleList" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary ms-auto">Show Books</button>
-            </div>
-            <div id="dlBookChecklist" class="hidden max-h-56 overflow-y-auto rounded-xl border divide-subtle" style="border-color:var(--border-subtle)"></div>
-          </div>
-
-          <!-- Search, Sort, Language & Category Controls -->
-          <div class="space-y-2.5">
-            <div class="flex gap-2">
-              <div class="relative flex-1 min-w-0">
-                <svg class="w-4 h-4 absolute search-icon-start top-1/2 -translate-y-1/2 ink-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <input id="libSearchInput" type="search" placeholder="Filter books or jump to 4-language search..." class="w-full h-11 search-input-start text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
-              </div>
-              <button id="btnOpenGlobalSearch" type="button" class="h-11 px-3.5 rounded-xl text-xs font-semibold accent-bg shrink-0 whitespace-nowrap">
-                TOC Search
-              </button>
-            </div>
-
-            <div class="flex flex-col lg:flex-row lg:items-center gap-2">
-              <div id="categoryPills" class="w-full lg:w-auto min-w-0 flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <select id="libLangFilter" aria-label="Book language" class="h-9 flex-1 sm:flex-none text-xs font-medium rounded-lg px-2 border surface ink-primary min-w-0">
+              <div class="lib-filter-row">
+                <span id="libResultCount" class="text-[11px] font-bold px-2.5 h-9 rounded-xl elevated ink-secondary inline-flex items-center shrink-0">90</span>
+                <select id="libLangFilter" aria-label="Book language" class="h-9 flex-1 lg:flex-none text-xs font-medium rounded-xl px-2.5 border surface ink-primary min-w-0">
                   <option value="all">All Langs</option>
                   <option value="ur">Urdu</option>
                   <option value="en">English</option>
                   <option value="bilingual">Bilingual (AR)</option>
                 </select>
-                <select id="libSortSelect" aria-label="Sort books" class="h-9 flex-1 sm:flex-none text-xs font-medium rounded-lg px-2 border surface ink-primary min-w-0">
+                <select id="libSortSelect" aria-label="Sort books" class="h-9 flex-1 lg:flex-none text-xs font-medium rounded-xl px-2.5 border surface ink-primary min-w-0">
                   <option value="default">Sort: Default</option>
                   <option value="title">Title (A-Z)</option>
                   <option value="pages_desc">Longest First</option>
@@ -512,25 +719,26 @@
                   <option value="toc_desc">Most Chapters</option>
                   <option value="recent">Recently Read</option>
                 </select>
-                <button id="btnToggleLayout" type="button" title="Switch Grid/List view" aria-label="Switch Grid or List view" class="w-9 h-9 rounded-lg border surface ink-secondary flex items-center justify-center shrink-0 hover-row">
+                <button id="btnToggleLayout" type="button" title="Switch Grid/List view" aria-label="Switch Grid or List view" class="w-9 h-9 rounded-xl border surface ink-secondary flex items-center justify-center shrink-0 hover-row">
                   <svg id="iconLayoutGrid" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
                   <svg id="iconLayoutList" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                 </button>
               </div>
             </div>
+            <div id="categoryPills" class="w-full min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
           </div>
 
           <!-- Books Container -->
-          <div id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4"></div>
+          <div id="booksGrid" class="books-grid-cards"></div>
         </section>
 
         <!-- VIEW 2: 4-LANGUAGE INTELLIGENT SEARCH -->
-        <section id="viewSearch" class="hidden max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 space-y-3 pb-8">
-          <div class="pt-0.5 pb-1 space-y-2.5">
+        <section id="viewSearch" class="hidden view-shell space-y-3.5">
+          <div class="search-console">
             <div class="relative">
               <svg class="w-5 h-5 absolute search-icon-start-lg top-1/2 -translate-y-1/2 ink-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-              <input id="globalSearchInput" type="search" placeholder="Search in اردو, English, العربية, or Roman Urdu..." class="w-full h-12 search-input-global text-sm rounded-2xl border surface ink-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
-              <button id="btnClearSearch" type="button" class="hidden absolute search-clear-end top-1/2 -translate-y-1/2 w-7 h-7 rounded-full elevated ink-muted flex items-center justify-center" aria-label="Clear search">
+              <input id="globalSearchInput" type="search" placeholder="Search in اردو, English, العربية, or Roman Urdu..." class="w-full h-12 search-input-global text-sm rounded-full border surface ink-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              <button id="btnClearSearch" type="button" class="hidden absolute search-clear-end top-1/2 -translate-y-1/2 w-8 h-8 rounded-full elevated ink-muted flex items-center justify-center hover-row" aria-label="Clear search">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
@@ -539,13 +747,13 @@
             <div id="quickTopicsWrap" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
             <div id="recentSearchesWrap" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
 
-            <div class="flex flex-col md:flex-row md:items-center gap-2">
+            <div class="flex flex-col md:flex-row md:items-center gap-2 pt-1 border-t" style="border-color:var(--border-subtle)">
               <div id="searchLangPills" class="w-full md:w-auto min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
               <div class="flex flex-wrap items-center gap-2 md:ms-auto">
-                <select id="searchBookFilter" aria-label="Filter search by book" class="h-9 flex-1 sm:flex-none text-xs rounded-lg px-2.5 border surface ink-primary sm:max-w-[240px] min-w-[140px]">
-                  <option value="all">All 19 Books</option>
+                <select id="searchBookFilter" aria-label="Filter search by book" class="h-9 flex-1 sm:flex-none text-xs rounded-xl px-2.5 border surface ink-primary sm:max-w-[260px] min-w-[150px]">
+                  <option value="all">All 90 Books</option>
                 </select>
-                <label class="h-9 px-2.5 rounded-lg border surface inline-flex items-center gap-1.5 text-xs font-medium ink-secondary cursor-pointer shrink-0 select-none">
+                <label class="h-9 px-3 rounded-xl border surface inline-flex items-center gap-2 text-xs font-medium ink-secondary cursor-pointer shrink-0 select-none hover-row">
                   <input id="chkFullTextSearch" type="checkbox" class="rounded accent-teal-600 w-3.5 h-3.5" />
                   <span id="lblIncludeFullText">Include Page Text</span>
                 </label>
@@ -554,179 +762,187 @@
             <div id="searchMeta" class="text-xs ink-muted flex items-center justify-between flex-wrap gap-2"></div>
           </div>
 
-          <div id="searchResults" class="grid grid-cols-1 lg:grid-cols-2 gap-2.5"></div>
+          <div id="searchResults" class="search-results-grid"></div>
         </section>
 
         <!-- VIEW 3: BOOK DETAIL & 4-LANG TOC -->
-        <section id="viewBookDetail" class="hidden max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 space-y-4 pb-8"></section>
+        <section id="viewBookDetail" class="hidden view-shell space-y-4"></section>
 
         <!-- VIEW 4: SAVED, NOTES & HISTORY -->
-        <section id="viewSaved" class="hidden max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 space-y-3.5 pb-8">
-          <div id="savedStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl elevated">
-            <button type="button" data-saved-tab="books" class="saved-tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all">Bookmarked Books</button>
-            <button type="button" data-saved-tab="pages" class="saved-tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all">Saved Pages</button>
-            <button type="button" data-saved-tab="notes" class="saved-tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all">Study Notes</button>
-            <button type="button" data-saved-tab="history" class="saved-tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all">History</button>
+        <section id="viewSaved" class="hidden view-shell space-y-3.5">
+          <div id="savedStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+          <div class="saved-tabs-bar no-scrollbar">
+            <button type="button" data-saved-tab="books" class="saved-tab-btn">Bookmarked Books</button>
+            <button type="button" data-saved-tab="pages" class="saved-tab-btn">Saved Pages</button>
+            <button type="button" data-saved-tab="notes" class="saved-tab-btn">Study Notes</button>
+            <button type="button" data-saved-tab="history" class="saved-tab-btn">History</button>
           </div>
-          <div id="savedList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+          <div id="savedList" class="saved-grid"></div>
         </section>
 
         <!-- VIEW 5: SETTINGS & DATA CONNECTION -->
-        <section id="viewSettings" class="hidden max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start pb-8">
-          <div class="rounded-2xl p-4 sm:p-5 border surface space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <h2 class="text-base font-bold ink-primary" data-i18n="settings_folder_title">Connect Extracted Maktaba Folder (WebP + Full Unicode Text)</h2>
-                <p class="text-xs ink-secondary mt-1" data-i18n="settings_folder_sub">Select your extracted maktaba folder to unlock all 20,546 crisp WebP page scans and full-text search across 26.08M Unicode characters offline. When hosted over HTTP alongside ./maktaba/, files load automatically.</p>
-              </div>
-              <span id="settingsFolderStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">Not Connected</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="btnSettingsPickFolder" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
-                <span data-i18n="settings_pick_folder">Select Local maktaba/ Folder</span>
-              </button>
-              <button id="btnClearLocalFolder" type="button" class="hidden h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary">Disconnect</button>
-            </div>
-            <div id="folderStatsDetail" class="text-xs ink-muted hidden"></div>
-          </div>
+        <section id="viewSettings" class="hidden view-shell">
+          <div class="settings-grid">
+            <!-- Column 1: Appearance & Preferences -->
+            <div class="settings-col">
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-4">
+                <h2 class="text-base font-bold ink-primary" data-i18n="settings_appearance">Appearance &amp; Preferences</h2>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_ui_lang">App Interface Language</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_ui_lang_sub">Switch full app UI between Urdu (default) and English</div>
+                  </div>
+                  <div class="flex gap-1 p-1 rounded-xl elevated shrink-0">
+                    <button type="button" data-uilang-opt="ur" class="uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">اردو</button>
+                    <button type="button" data-uilang-opt="en" class="uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">English</button>
+                  </div>
+                </div>
 
-          <div id="offlineCacheCard" class="hidden rounded-2xl p-4 sm:p-5 border surface space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <h2 class="text-base font-bold ink-primary">Keep the Whole Library Offline</h2>
-                <p class="text-xs ink-secondary mt-1">Download every page scan and book file once, so the complete library keeps working with no internet at all. About 285 MB of free storage is needed. Pages you open are always saved automatically.</p>
-              </div>
-              <span id="offlineCacheStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">Idle</span>
-            </div>
-            <div class="h-2 rounded-full elevated overflow-hidden"><div id="offlineCacheBar" class="h-full accent-bg" style="width:0%"></div></div>
-            <div class="flex flex-wrap gap-2">
-              <button id="btnOfflineCacheStart" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg">Download Everything for Offline Use</button>
-              <button id="btnOfflineCacheStop" type="button" class="hidden h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary">Stop</button>
-            </div>
-            <div id="offlineCacheDetail" class="text-xs ink-muted"></div>
-          </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_urdu_font">Urdu Typography Font</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_urdu_font_sub">Calibri is default; choose any classic Urdu font</div>
+                  </div>
+                  <select id="selectUrduFontSettings" aria-label="Urdu Typography Font" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto sm:max-w-[260px]">
+                    <option value="calibri">Calibri (Default / ڈیفالٹ)</option>
+                    <option value="jameel">Jameel Noori Nastaleeq (جمیل نوری نستعلیق)</option>
+                    <option value="nastaliq">Noto Nastaliq Urdu (نوٹو نستعلیق)</option>
+                    <option value="naskh">Noto Naskh Arabic (نوٹو نسخ)</option>
+                    <option value="amiri">Amiri (امیری)</option>
+                    <option value="scheherazade">Scheherazade New (شہر زاد)</option>
+                    <option value="gulzar">Gulzar (گلزار)</option>
+                    <option value="lateef">Lateef (لطیف)</option>
+                  </select>
+                </div>
 
-          <div class="rounded-2xl p-4 sm:p-5 border surface space-y-3">
-            <h2 class="text-base font-bold ink-primary" data-i18n="settings_cdn_title">Hosted / CDN Base URL (Optional)</h2>
-            <p class="text-xs ink-secondary" data-i18n="settings_cdn_sub">Enter a hosted maktaba base URL (e.g. GitHub Pages or Cloudflare R2) to stream WebP pages from the cloud.</p>
-            <div class="flex flex-wrap gap-2">
-              <input id="inputBaseUrl" type="url" dir="ltr" placeholder="https://yasinullah.github.io/PeerZulfiqarSB/maktaba" class="flex-1 min-w-[180px] h-10 px-3 text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
-              <button id="btnUseGhPagesUrl" type="button" class="h-10 px-3 rounded-xl text-xs font-semibold accent-soft border">Use GitHub Pages</button>
-              <button id="btnSaveBaseUrl" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg">Save</button>
-            </div>
-          </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_theme">Theme</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_theme_sub">White light theme is default</div>
+                  </div>
+                  <div class="flex gap-1 p-1 rounded-xl elevated shrink-0">
+                    <button type="button" data-theme-opt="light" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Light</button>
+                    <button type="button" data-theme-opt="dark" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Dark</button>
+                    <button type="button" data-theme-opt="auto" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Auto</button>
+                  </div>
+                </div>
 
-          <div class="rounded-2xl p-4 sm:p-5 border surface space-y-4">
-            <h2 class="text-base font-bold ink-primary" data-i18n="settings_appearance">Appearance &amp; Preferences</h2>
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_ui_lang">App Interface Language</div>
-                <div class="text-xs ink-muted" data-i18n="settings_ui_lang_sub">Switch full app UI between Urdu (default) and English</div>
-              </div>
-              <div class="flex gap-1 p-1 rounded-xl elevated shrink-0">
-                <button type="button" data-uilang-opt="ur" class="uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">اردو</button>
-                <button type="button" data-uilang-opt="en" class="uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">English</button>
-              </div>
-            </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_sfx">UI Sound Effects (SFX)</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_sfx_sub">Subtle tactile click &amp; page-turn audio</div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <input id="sfxVolume" type="range" min="0" max="1" step="0.05" value="0.25" class="w-24 accent-teal-600" aria-label="SFX volume" />
+                    <button id="btnToggleSfx" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                  </div>
+                </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_urdu_font">Urdu Typography Font</div>
-                <div class="text-xs ink-muted" data-i18n="settings_urdu_font_sub">Calibri is default; choose any classic Urdu font</div>
-              </div>
-              <select id="selectUrduFontSettings" aria-label="Urdu Typography Font" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none max-w-full sm:max-w-[260px]">
-                <option value="calibri">Calibri (Default / ڈیفالٹ)</option>
-                <option value="jameel">Jameel Noori Nastaleeq (جمیل نوری نستعلیق)</option>
-                <option value="nastaliq">Noto Nastaliq Urdu (نوٹو نستعلیق)</option>
-                <option value="naskh">Noto Naskh Arabic (نوٹو نسخ)</option>
-                <option value="amiri">Amiri (امیری)</option>
-                <option value="scheherazade">Scheherazade New (شہر زاد)</option>
-                <option value="gulzar">Gulzar (گلزار)</option>
-                <option value="lateef">Lateef (لطیف)</option>
-              </select>
-            </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_text_disclaimer">Text Beta Disclaimer Icon</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_text_disclaimer_sub">Show the subtle Beta info icon in text and immersive reading</div>
+                  </div>
+                  <button id="btnToggleTextDisclaimer" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_theme">Theme</div>
-                <div class="text-xs ink-muted" data-i18n="settings_theme_sub">White light theme is default</div>
-              </div>
-              <div class="flex gap-1 p-1 rounded-xl elevated shrink-0">
-                <button type="button" data-theme-opt="light" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Light</button>
-                <button type="button" data-theme-opt="dark" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Dark</button>
-                <button type="button" data-theme-opt="auto" class="theme-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg">Auto</button>
-              </div>
-            </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_backup">Backup &amp; Restore Study Data</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_backup_sub">Export or import bookmarks, notes, reading progress, downloads and all app settings</div>
+                  </div>
+                  <div class="flex gap-2 shrink-0">
+                    <button id="btnExportBackup" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row">Export JSON</button>
+                    <button id="btnImportBackup" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold accent-soft border">Import</button>
+                  </div>
+                </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_sfx">UI Sound Effects (SFX)</div>
-                <div class="text-xs ink-muted" data-i18n="settings_sfx_sub">Subtle tactile click &amp; page-turn audio</div>
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <input id="sfxVolume" type="range" min="0" max="1" step="0.05" value="0.25" class="w-24 accent-teal-600" aria-label="SFX volume" />
-                <button id="btnToggleSfx" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_shortcuts">Keyboard Shortcuts</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_shortcuts_sub">View desktop navigation &amp; reader hotkeys</div>
+                  </div>
+                  <button id="btnShowShortcuts" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row shrink-0">View Keys</button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reset">Reset Saved Data</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reset_sub">Clear bookmarks, notes, and reading history</div>
+                  </div>
+                  <button id="btnRequestClearData" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10 shrink-0">Clear All</button>
+                </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_text_disclaimer">Text Beta Disclaimer Icon</div>
-                <div class="text-xs ink-muted" data-i18n="settings_text_disclaimer_sub">Show the subtle Beta info icon in text and immersive reading</div>
+            <!-- Column 2: Storage, Local Folder, Offline Cache, CDN & About -->
+            <div class="settings-col">
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <h2 class="text-base font-bold ink-primary" data-i18n="settings_folder_title">Connect Extracted Maktaba Folder (WebP + Full Unicode Text)</h2>
+                    <p class="text-xs ink-secondary mt-1" data-i18n="settings_folder_sub">Select your extracted maktaba folder to unlock all 20,546 crisp WebP page scans and full-text search across 26.08M Unicode characters offline. When hosted over HTTP alongside ./maktaba/, files load automatically.</p>
+                  </div>
+                  <span id="settingsFolderStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">Not Connected</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btnSettingsPickFolder" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                    <span data-i18n="settings_pick_folder">Select Local maktaba/ Folder</span>
+                  </button>
+                  <button id="btnClearLocalFolder" type="button" class="hidden h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary hover-row">Disconnect</button>
+                </div>
+                <div id="folderStatsDetail" class="text-xs ink-muted hidden"></div>
               </div>
-              <button id="btnToggleTextDisclaimer" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_backup">Backup &amp; Restore Study Data</div>
-                <div class="text-xs ink-muted" data-i18n="settings_backup_sub">Export or import bookmarks, notes, reading progress, downloads and all app settings</div>
+              <div id="offlineCacheCard" class="hidden rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <h2 class="text-base font-bold ink-primary">Keep the Whole Library Offline</h2>
+                    <p class="text-xs ink-secondary mt-1">Download every page scan and book file once, so the complete library keeps working with no internet at all. About 285 MB of free storage is needed. Pages you open are always saved automatically.</p>
+                  </div>
+                  <span id="offlineCacheStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">Idle</span>
+                </div>
+                <div class="h-2 rounded-full elevated overflow-hidden"><div id="offlineCacheBar" class="h-full accent-bg" style="width:0%"></div></div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btnOfflineCacheStart" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg">Download Everything for Offline Use</button>
+                  <button id="btnOfflineCacheStop" type="button" class="hidden h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary">Stop</button>
+                </div>
+                <div id="offlineCacheDetail" class="text-xs ink-muted"></div>
               </div>
-              <div class="flex gap-2 shrink-0">
-                <button id="btnExportBackup" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary">Export JSON</button>
-                <button id="btnImportBackup" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold accent-soft border">Import</button>
-              </div>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_shortcuts">Keyboard Shortcuts</div>
-                <div class="text-xs ink-muted" data-i18n="settings_shortcuts_sub">View desktop navigation &amp; reader hotkeys</div>
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <h2 class="text-base font-bold ink-primary" data-i18n="settings_cdn_title">Hosted / CDN Base URL (Optional)</h2>
+                <p class="text-xs ink-secondary" data-i18n="settings_cdn_sub">Enter a hosted maktaba base URL (e.g. GitHub Pages or Cloudflare R2) to stream WebP pages from the cloud.</p>
+                <div class="flex flex-wrap gap-2">
+                  <input id="inputBaseUrl" type="url" dir="ltr" placeholder="https://yasinullah.github.io/PeerZulfiqarSB/maktaba" class="flex-1 min-w-[180px] h-10 px-3 text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+                  <button id="btnUseGhPagesUrl" type="button" class="h-10 px-3 rounded-xl text-xs font-semibold accent-soft border">Use GitHub Pages</button>
+                  <button id="btnSaveBaseUrl" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg">Save</button>
+                </div>
               </div>
-              <button id="btnShowShortcuts" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary shrink-0">View Keys</button>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold ink-primary" data-i18n="settings_reset">Reset Saved Data</div>
-                <div class="text-xs ink-muted" data-i18n="settings_reset_sub">Clear bookmarks, notes, and reading history</div>
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <h2 class="text-base font-bold ink-primary" data-i18n="settings_about">Live Web App &amp; Repository</h2>
+                <p class="text-xs ink-secondary" data-i18n="settings_about_sub">Hosted live on GitHub Pages with full WebP scans, Unicode text, and 4-language TOC search.</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://yasinullah.github.io/PeerZulfiqarSB/" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg inline-flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                    <span>Live GitHub Pages</span>
+                  </a>
+                  <a href="https://github.com/yasinULLAH/PeerZulfiqarSB" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row inline-flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    <span>GitHub Repository</span>
+                  </a>
+                </div>
+                <div class="text-xs ink-muted pt-1">Developed by Yasin Ullah — Bannu Software Solutions (WhatsApp: 0336-1593533)</div>
               </div>
-              <button id="btnRequestClearData" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10 shrink-0">Clear All</button>
             </div>
-          </div>
-
-          <div class="rounded-2xl p-4 sm:p-5 border surface space-y-3">
-            <h2 class="text-base font-bold ink-primary" data-i18n="settings_about">Live Web App &amp; Repository</h2>
-            <p class="text-xs ink-secondary" data-i18n="settings_about_sub">Hosted live on GitHub Pages with full WebP scans, Unicode text, and 4-language TOC search.</p>
-            <div class="flex flex-wrap gap-2">
-              <a href="https://yasinullah.github.io/PeerZulfiqarSB/" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
-                <span>Live GitHub Pages</span>
-              </a>
-              <a href="https://github.com/yasinULLAH/PeerZulfiqarSB" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Repository</span>
-              </a>
-            </div>
-            <div class="text-xs ink-muted pt-1">Developed by Yasin Ullah — Bannu Software Solutions (WhatsApp: 0336-1593533)</div>
           </div>
         </section>
       </main>
 
       <!-- Mobile & Portrait Tablet Material 3 Bottom Navigation Bar -->
-      <nav id="mobileBottomNav" aria-label="Bottom navigation" class="lg:hidden surface border-t flex items-center justify-around px-2 pt-1.5 safe-bottom shrink-0 z-20">
+      <nav id="mobileBottomNav" aria-label="Bottom navigation" class="lg:hidden surface-glass border-t flex items-center justify-around px-2 pt-1.5 safe-bottom shrink-0 z-20">
         <button type="button" data-nav="library" class="m-nav-btn flex-1 min-w-0 max-w-[120px] flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium">
           <span class="m-nav-pill px-4 py-1 rounded-full transition-colors flex items-center justify-center">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
@@ -757,7 +973,7 @@
     <!-- FULL-SCREEN DUAL-MODE READER OVERLAY -->
     <div id="readerOverlay" class="hidden fixed inset-0 z-40 flex flex-col" style="background:var(--bg-app)">
       <!-- Reader Top Bar -->
-      <div class="reader-chrome reader-chrome-top surface border-b safe-top shrink-0 z-20">
+      <div class="reader-chrome reader-chrome-top surface-glass border-b safe-top shrink-0 z-20">
         <div class="h-14 px-2 sm:px-4 flex items-center justify-between gap-1.5 sm:gap-2">
           <div class="flex items-center gap-1.5 min-w-0 flex-1">
             <button id="btnReaderClose" type="button" class="w-9 h-9 rounded-xl flex items-center justify-center hover-row ink-primary shrink-0" aria-label="Close reader">
@@ -851,34 +1067,34 @@
       <div id="readerStage" class="flex-1 overflow-auto overscroll-contain flex flex-col p-2 sm:p-5 relative"></div>
 
       <!-- Reader Bottom Scrubber + Direct Page Jump -->
-      <div class="reader-chrome reader-chrome-bottom surface border-t px-3 sm:px-6 py-2 safe-bottom shrink-0 z-20">
+      <div class="reader-chrome reader-chrome-bottom surface-glass border-t px-3 sm:px-6 py-2 safe-bottom shrink-0 z-20">
         <div id="readerQuickToolbar" class="max-w-3xl mx-auto flex items-center justify-center gap-1 sm:gap-1.5 pb-1.5 mb-1.5 border-b overflow-x-auto no-scrollbar" style="border-color:var(--border-subtle)">
-          <button id="btnQuickFirst" type="button" title="First Page" aria-label="First Page" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickFirst" type="button" title="First Page" aria-label="First Page" class="h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5"/></svg>
           </button>
-          <button id="btnQuickZoomOut" type="button" title="Zoom Out" aria-label="Zoom Out" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickZoomOut" type="button" title="Zoom Out" aria-label="Zoom Out" class="h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM13.5 10.5h-6"/></svg>
           </button>
-          <button id="btnQuickZoomReset" type="button" title="Reset Zoom & Rotation (100%)" aria-label="Reset Zoom" class="h-8 min-w-[46px] px-2 rounded-lg elevated ink-primary text-xs font-bold hover:opacity-80 flex items-center justify-center shrink-0">100%</button>
-          <button id="btnQuickZoomIn" type="button" title="Zoom In" aria-label="Zoom In" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickZoomReset" type="button" title="Reset Zoom & Rotation (100%)" aria-label="Reset Zoom" class="h-8 min-w-[46px] px-2 rounded-lg elevated ink-primary text-xs font-bold hover:opacity-85 flex items-center justify-center shrink-0">100%</button>
+          <button id="btnQuickZoomIn" type="button" title="Zoom In" aria-label="Zoom In" class="h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
           </button>
-          <button id="btnQuickFitWidth" type="button" title="Fit Width" aria-label="Fit Width" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickFitWidth" type="button" title="Fit Width" aria-label="Fit Width" class="scan-only-tool h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 15L4.5 12m0 0l3-3m-3 3h15m0 0l-3-3m3 3l-3 3M3 4.5v15M21 4.5v15"/></svg>
           </button>
-          <button id="btnQuickFitScreen" type="button" title="Fit Screen" aria-label="Fit Screen" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickFitScreen" type="button" title="Fit Screen" aria-label="Fit Screen" class="scan-only-tool h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
           </button>
-          <button id="btnQuickRotate" type="button" title="Rotate 90°" aria-label="Rotate" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickRotate" type="button" title="Rotate 90°" aria-label="Rotate" class="scan-only-tool h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
           </button>
-          <button id="btnQuickInvert" type="button" title="Night Scan Invert" aria-label="Night Scan Invert" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickInvert" type="button" title="Night Scan Invert" aria-label="Night Scan Invert" class="scan-only-tool h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
           </button>
-          <button id="btnQuickImmersive" type="button" title="Fullscreen / Immersive" aria-label="Fullscreen" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickImmersive" type="button" title="Fullscreen / Immersive" aria-label="Fullscreen" class="h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
           </button>
-          <button id="btnQuickLast" type="button" title="Last Page" aria-label="Last Page" class="h-8 w-8 rounded-lg border surface ink-primary hover:opacity-80 flex items-center justify-center shrink-0">
+          <button id="btnQuickLast" type="button" title="Last Page" aria-label="Last Page" class="h-8 w-8 rounded-lg border surface ink-primary hover-row flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5"/></svg>
           </button>
         </div>
@@ -921,8 +1137,8 @@
     </div>
 
     <!-- Study Note Modal -->
-    <div id="noteModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl surface border p-4 sm:p-5 space-y-3 shadow-xl">
+    <div id="noteModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-md max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="noteModalTitle" class="text-sm font-bold ink-primary truncate">Study Note</h3>
           <button id="btnCloseNoteModal" type="button" class="w-8 h-8 rounded-lg elevated ink-muted flex items-center justify-center shrink-0" aria-label="Close note">
@@ -941,8 +1157,8 @@
     </div>
 
     <!-- Citation & Share Modal -->
-    <div id="citeModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl surface border p-4 sm:p-5 space-y-3 shadow-xl">
+    <div id="citeModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-md max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="citeModalTitle" class="text-sm font-bold ink-primary">Scholarly Citation</h3>
           <button id="btnCloseCiteModal" type="button" class="w-8 h-8 rounded-lg elevated ink-muted flex items-center justify-center shrink-0" aria-label="Close citation">
@@ -954,14 +1170,14 @@
     </div>
 
     <!-- Direct Page Jump Modal -->
-    <div id="jumpModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-xs max-h-[90dvh] overflow-y-auto rounded-2xl surface border p-4 sm:p-5 space-y-3 shadow-xl">
+    <div id="jumpModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-xs max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <h3 id="jumpModalTitle" class="text-sm font-bold ink-primary">Jump to Page</h3>
         <div class="flex gap-1 p-1 rounded-xl elevated text-xs font-semibold">
           <button id="btnJumpTypePdf" type="button" class="flex-1 py-1.5 rounded-lg">PDF Page</button>
           <button id="btnJumpTypeBook" type="button" class="flex-1 py-1.5 rounded-lg">Printed Book Page</button>
         </div>
-        <input id="jumpPageInput" type="number" inputmode="numeric" min="1" class="w-full h-10 px-3 text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+        <input id="jumpPageInput" type="number" inputmode="numeric" min="1" class="w-full h-11 px-3 text-sm rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
         <div id="jumpPageHint" class="text-xs ink-muted"></div>
         <div class="flex justify-end gap-2">
           <button id="btnCancelJump" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary">Cancel</button>
@@ -971,8 +1187,8 @@
     </div>
 
     <!-- Keyboard Shortcuts Modal -->
-    <div id="shortcutsModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-2xl surface border p-4 sm:p-5 space-y-3 shadow-xl">
+    <div id="shortcutsModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-sm max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="shortcutsModalTitle" class="text-sm font-bold ink-primary">Keyboard Shortcuts</h3>
           <button id="btnCloseShortcuts" type="button" class="w-8 h-8 rounded-lg elevated ink-muted flex items-center justify-center shrink-0" aria-label="Close shortcuts">
@@ -990,8 +1206,8 @@
       </div>
     </div>
 
-    <div id="betaDisclaimerModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-sm rounded-2xl surface border p-4 sm:p-5 space-y-3 shadow-xl">
+    <div id="betaDisclaimerModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-sm surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="betaDisclaimerTitle" class="text-sm font-bold ink-primary">Beta Disclaimer</h3>
           <button id="btnCloseBetaDisclaimer" type="button" class="w-8 h-8 rounded-lg elevated ink-muted flex items-center justify-center shrink-0" aria-label="Close disclaimer">
@@ -1007,8 +1223,8 @@
     </div>
 
     <!-- In-Page Confirmation Modal -->
-    <div id="confirmModal" data-modal-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 sheet-backdrop">
-      <div class="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-2xl surface border p-4 sm:p-5 space-y-4 shadow-xl">
+    <div id="confirmModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+      <div class="m3-dialog-card sm:max-w-sm max-h-[90dvh] overflow-y-auto surface border space-y-4">
         <h3 class="text-base font-bold ink-primary">Clear Saved Bookmarks, Notes &amp; History?</h3>
         <p class="text-xs ink-secondary">This removes all bookmarked books, bookmarked pages, study notes, and reading progress stored in this browser.</p>
         <div class="flex justify-end gap-2">
@@ -1525,6 +1741,7 @@
       const offlineBusy = {};
       let dlBatchRunning = false;
       let dlListOpen = false;
+      let dlPanelOpen = false;
       let searchResultLimit = 60;
       let readerRenderSeq = 0;
       let lastRenderedReaderSlug = null;
@@ -1734,7 +1951,7 @@
           tocSearchBtn: 'TOC Search',
           globalSearchPh: 'Search 17,184 TOC headings in Urdu, English, Arabic or Roman Urdu...',
           includeFullText: 'Include Page Text',
-          all19Books: 'All 19 Books',
+          all19Books: 'All 90 Books',
           tabBooks: 'Bookmarked Books',
           tabPages: 'Saved Pages',
           tabNotes: 'Study Notes',
@@ -1814,7 +2031,11 @@
         document.documentElement.dir = isUr ? 'rtl' : 'ltr';
 
         const toggleBtn = document.getElementById('btnUiLangToggle');
-        if (toggleBtn) toggleBtn.textContent = isUr ? 'English' : 'اردو';
+        if (toggleBtn) {
+          toggleBtn.innerHTML = isUr
+            ? '<span class="xs-only">EN</span><span class="sm-up">English</span>'
+            : 'اردو';
+        }
 
         const brandDivs = document.querySelectorAll('#desktopSidebar .brand-text > div');
         if (brandDivs[0]) brandDivs[0].textContent = c.brandTitle;
@@ -1839,28 +2060,34 @@
         }
         syncTopFolderVisibility();
 
-        const heroWrap = document.querySelector('#viewLibrary > div:first-child');
-        if (heroWrap) {
-          const badge = heroWrap.querySelector('.accent-soft');
-          const h2 = heroWrap.querySelector('h2');
-          const sub = heroWrap.querySelector('p');
-          if (badge) badge.textContent = c.heroBadge;
-          if (h2) { h2.textContent = c.heroTitle; h2.className = 'text-base sm:text-xl font-bold ink-primary leading-snug' + (isUr ? ' font-urdu' : ''); }
-          if (sub) { sub.textContent = c.heroSub; sub.dir = isUr ? 'ltr' : 'rtl'; sub.className = (isUr ? 'text-xs sm:text-sm ink-muted' : 'font-urdu text-sm sm:text-base ink-secondary'); }
-          const statLabels = heroWrap.querySelectorAll('.grid > div > div:last-child');
-          if (statLabels[0]) statLabels[0].textContent = c.statBooks;
-          if (statLabels[1]) statLabels[1].textContent = c.statPages;
-          if (statLabels[2]) statLabels[2].textContent = c.statToc;
-        }
-
         const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         const setPh = (id, txt) => { const el = document.getElementById(id); if (el) el.placeholder = txt; };
+
+        setTxt('heroBadge', c.heroBadge);
+        const hTitle = document.getElementById('heroTitle');
+        if (hTitle) {
+          hTitle.textContent = c.heroTitle;
+          hTitle.className = 'text-base sm:text-lg xl:text-xl font-bold ink-primary leading-snug' + (isUr ? ' font-urdu' : '');
+        }
+        const hSub = document.getElementById('heroSub');
+        if (hSub) {
+          hSub.textContent = c.heroSub;
+          hSub.dir = isUr ? 'ltr' : 'rtl';
+          hSub.className = 'hidden sm:block ' + (isUr ? 'text-xs ink-muted' : 'font-urdu text-xs sm:text-sm ink-secondary');
+        }
+        setTxt('statBooksLbl', c.statBooks);
+        setTxt('statPagesLbl', c.statPages);
+        setTxt('statTocLbl', c.statToc);
+
         setPh('libSearchInput', c.libSearchPh);
         setTxt('btnOpenGlobalSearch', c.tocSearchBtn);
         setPh('globalSearchInput', c.globalSearchPh);
         setTxt('lblIncludeFullText', c.includeFullText);
         const bookFilterAllOpt = document.querySelector('#searchBookFilter option[value="all"]');
-        if (bookFilterAllOpt) bookFilterAllOpt.textContent = c.all19Books;
+        if (bookFilterAllOpt) {
+          const totalB = (APP_DATA.books || []).length;
+          bookFilterAllOpt.textContent = isUr ? ('تمام ' + totalB + ' جلدیں') : ('All ' + totalB + ' Books');
+        }
 
         const savedMap = { books: c.tabBooks, pages: c.tabPages, notes: c.tabNotes, history: c.tabHistory };
         document.querySelectorAll('.saved-tab-btn').forEach(btn => {
@@ -1946,9 +2173,9 @@
         });
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          const active = btn.dataset.nav === viewName;
-          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ' +
-            (active ? 'accent-soft border' : 'ink-secondary hover-row');
+          const active = btn.dataset.nav === viewName || (viewName === 'bookDetail' && btn.dataset.nav === 'library');
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
         });
         document.querySelectorAll('.m-nav-btn').forEach(btn => {
           const active = btn.dataset.nav === viewName || (viewName === 'bookDetail' && btn.dataset.nav === 'library');
@@ -1997,28 +2224,59 @@
           const b = booksBySlug[slug];
           if (b) {
             const pct = Math.min(100, Math.round((info.page / b.page_count) * 100));
-            crWrap.classList.remove('hidden');
+            crWrap.className = '';
             crWrap.innerHTML = `
-              <div class="rounded-2xl p-3 sm:p-3.5 border surface shadow-sm flex items-center gap-3">
-                <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-12 h-16 object-cover rounded-lg border shrink-0" style="border-color:var(--border-subtle)" />
-                <div class="flex-1 min-w-0">
-                  <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--accent)">${ur ? 'مطالعہ جاری رکھیں' : 'Continue Reading'}</div>
-                  <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}" dir="${isRtlLang(state.displayLang) ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(b))}</div>
-                  <div class="flex items-center gap-2 mt-1.5">
-                    <div class="flex-1 h-1.5 rounded-full elevated overflow-hidden"><div class="h-full rounded-full accent-bg" style="width:${pct}%"></div></div>
-                    <span class="text-xs ink-muted shrink-0">${ur ? 'ص' : 'p.'} ${info.page}/${b.page_count} (${pct}%)</span>
-                  </div>
+              <div class="lib-companion-card">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">${ur ? 'مطالعہ جاری رکھیں' : 'Continue Reading'}</span>
+                  ${histEntries.length > 1 ? `<button type="button" id="btnCompanionHistory" class="text-[11px] font-semibold ink-muted hover:underline">${ur ? 'مکمل ریکارڈ (' + histEntries.length + ')' : 'History (' + histEntries.length + ')'}</button>` : ''}
                 </div>
-                <button type="button" data-resume-slug="${slug}" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg shrink-0">${ur ? 'جاری رکھیں' : 'Resume'}</button>
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-12 h-16 object-cover rounded-xl border shrink-0 shadow-sm" style="border-color:var(--border-subtle)" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}" dir="${isRtlLang(state.displayLang) ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(b))}</div>
+                    <div class="flex items-center gap-2 mt-1.5">
+                      <div class="flex-1 h-1.5 rounded-full elevated overflow-hidden"><div class="h-full rounded-full accent-bg" style="width:${pct}%"></div></div>
+                      <span class="text-[11px] font-semibold ink-muted shrink-0">${ur ? 'ص' : 'p.'} ${info.page}/${b.page_count} (${pct}%)</span>
+                    </div>
+                  </div>
+                  <button type="button" data-resume-slug="${slug}" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg shrink-0">${ur ? 'جاری رکھیں' : 'Resume'}</button>
+                </div>
               </div>
             `;
             crWrap.querySelector('[data-resume-slug]').addEventListener('click', () => {
               playSfx('click');
               openReader(slug, info.page);
             });
+            const histBtn = document.getElementById('btnCompanionHistory');
+            if (histBtn) histBtn.addEventListener('click', () => { playSfx('click'); state.savedTab = 'history'; setView('saved'); });
           }
         } else {
-          crWrap.classList.add('hidden');
+          const featuredSlug = APP_DATA.meta.default_book_slug || (APP_DATA.books[0] && APP_DATA.books[0].slug);
+          const fb = featuredSlug ? booksBySlug[featuredSlug] : null;
+          crWrap.className = 'lib-companion-empty';
+          if (fb) {
+            crWrap.innerHTML = `
+              <div class="lib-companion-card">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">${ur ? 'مطالعہ شروع کریں' : 'Quick Start Reading'}</span>
+                  <button type="button" id="btnCompanionSearch" class="text-[11px] font-semibold ink-muted hover:underline">${ur ? '4-لسانی تلاش' : '4-Lang Search'}</button>
+                </div>
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${APP_DATA.covers[fb.slug]}" alt="${escHtml(fb.title_english)}" class="w-12 h-16 object-cover rounded-xl border shrink-0 shadow-sm" style="border-color:var(--border-subtle)" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}" dir="${isRtlLang(state.displayLang) ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(fb))}</div>
+                    <div class="text-xs ink-muted mt-0.5 truncate">${fb.page_count} ${ur ? 'صفحات' : 'pages'} &bull; ${fb.toc_count} ${ur ? 'عنوانات' : 'TOC'}</div>
+                  </div>
+                  <button type="button" id="btnStartFeatured" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-bg shrink-0">${ur ? 'پڑھیں' : 'Read'}</button>
+                </div>
+              </div>
+            `;
+            document.getElementById('btnStartFeatured').addEventListener('click', () => { playSfx('click'); openReader(fb.slug, 1); });
+            document.getElementById('btnCompanionSearch').addEventListener('click', () => { playSfx('click'); setView('search'); });
+          } else {
+            crWrap.innerHTML = '';
+          }
         }
 
         const CAT_UR = {
@@ -2065,13 +2323,19 @@
         else if (state.libSort === 'toc_desc') filtered.sort((a, b) => b.toc_count - a.toc_count);
         else if (state.libSort === 'recent') filtered.sort((a, b) => ((state.history[b.slug] && state.history[b.slug].ts) || 0) - ((state.history[a.slug] && state.history[a.slug].ts) || 0));
 
+        const countEl = document.getElementById('libResultCount');
+        if (countEl) {
+          const totalB = APP_DATA.books.length;
+          countEl.textContent = filtered.length === totalB
+            ? (ur ? totalB + ' کتب' : totalB + ' Books')
+            : (filtered.length + ' / ' + totalB);
+        }
+
         const grid = document.getElementById('booksGrid');
-        grid.className = state.libLayout === 'list'
-          ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
-          : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 sm:gap-4';
+        grid.className = state.libLayout === 'list' ? 'books-grid-list' : 'books-grid-cards';
 
         if (!filtered.length) {
-          grid.innerHTML = `<div class="col-span-full text-center py-10 px-4 rounded-2xl border surface space-y-3">
+          grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface space-y-3">
             <div class="text-sm font-semibold ink-primary">${ur ? 'کوئی کتاب نہیں ملی' : 'No matching books found'}</div>
             <p class="text-xs ink-muted">${ur ? 'آپ 17,184 چار لسانی عنوانات اور ابواب میں تلاش کر سکتے ہیں۔' : 'Try searching inside all 17,184 4-language TOC headings.'}</p>
             ${state.libQuery.trim() ? `<button id="btnJumpEmptySearch" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold accent-bg">${ur ? 'فہرست میں تلاش کریں' : 'Search in 4-Lang TOC'}: "${escHtml(state.libQuery.trim())}"</button>` : ''}
@@ -2089,25 +2353,28 @@
             const pct = h ? Math.min(100, Math.round((h.page / b.page_count) * 100)) : 0;
             return `
               <article class="book-card rounded-2xl p-3 flex items-center gap-3 cursor-pointer" data-open-book="${b.slug}">
-                <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-16 h-[85px] object-cover rounded-xl border shrink-0" style="border-color:var(--border-subtle)" loading="lazy" />
+                <div class="relative w-16 h-[86px] rounded-xl overflow-hidden border shrink-0 elevated" style="border-color:var(--border-subtle)">
+                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" loading="lazy" />
+                  ${pct > 0 ? `<div class="absolute bottom-0 inset-x-0 h-1 bg-black/30"><div class="h-full accent-bg" style="width:${pct}%"></div></div>` : ''}
+                </div>
                 <div class="flex-1 min-w-0 space-y-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wide truncate" style="color:var(--accent)">${escHtml(ur ? (CAT_UR[b.category] || b.category) : b.category)}</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wide truncate" style="color:var(--accent)">${escHtml(ur ? (CAT_UR[b.category] || b.category) : b.category)}</span>
                     <span class="flex items-center gap-1 shrink-0">
                       ${state.offlineBooks[b.slug] ? `<span class="offline-chip text-[10px] font-bold px-1.5 py-0.5 rounded-md">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
-                      <span class="text-[11px] font-bold px-1.5 py-0.5 rounded elevated ink-secondary">${getLangBadge(b.language)}</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded elevated ink-secondary">${getLangBadge(b.language)}</span>
                     </span>
                   </div>
                   <h3 class="text-sm font-bold leading-snug truncate ink-primary ${fontClassForLang(state.displayLang)}" dir="${dir}">${escHtml(getBookTitle(b))}</h3>
                   <div class="text-xs ink-muted truncate">${escHtml(getBookSecondaryTitle(b))}</div>
-                  <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs ink-muted pt-0.5">
+                  <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] ink-muted pt-0.5">
                     <span>${b.page_count} ${ur ? 'صفحات' : 'pages'}</span>
                     <span>&bull;</span>
                     <span>${b.toc_count} ${ur ? 'عنوانات' : 'TOC'}</span>
-                    ${pct > 0 ? `<span style="color:var(--accent)" class="font-semibold">${pct}%</span>` : ''}
+                    ${pct > 0 ? `<span style="color:var(--accent)" class="font-bold">${pct}%</span>` : ''}
                   </div>
                 </div>
-                <div class="flex flex-col gap-1 shrink-0">
+                <div class="flex flex-col gap-1.5 shrink-0">
                   <button type="button" data-bm-book="${b.slug}" aria-label="Bookmark book" class="w-9 h-9 rounded-xl elevated flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="${isBm ? 'var(--accent)' : 'none'}" stroke="${isBm ? 'var(--accent)' : 'currentColor'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
                   </button>
@@ -2127,25 +2394,27 @@
               <article class="book-card rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-open-book="${b.slug}">
                 <div class="relative aspect-[3/4] elevated overflow-hidden">
                   <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" loading="lazy" />
-                  <span class="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900/75 text-white uppercase backdrop-blur-sm">${getLangBadge(b.language)}</span>
-                  <button type="button" data-bm-book="${b.slug}" aria-label="Bookmark book" class="card-bm-btn absolute top-1.5 right-1.5 w-9 h-9 rounded-full flex items-center justify-center shadow-sm">
+                  <div class="book-cover-badges">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/75 text-white uppercase backdrop-blur-sm">${getLangBadge(b.language)}</span>
+                    ${state.offlineBooks[b.slug] ? `<span class="offline-chip text-[10px] font-bold px-1.5 py-0.5 rounded-md">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
+                  </div>
+                  <button type="button" data-bm-book="${b.slug}" aria-label="Bookmark book" class="card-bm-btn absolute top-1.5 w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style="inset-inline-end:6px">
                     <svg class="w-4 h-4" fill="${isBm ? 'var(--accent)' : 'none'}" stroke="${isBm ? 'var(--accent)' : 'currentColor'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
                   </button>
-                  ${state.offlineBooks[b.slug] ? '' : `<button type="button" data-dl-archive="${b.slug}" aria-label="Download book archive" title="Download .zip" class="card-bm-btn absolute bottom-2 right-1.5 w-9 h-9 rounded-full flex items-center justify-center shadow-sm">
+                  ${state.offlineBooks[b.slug] ? '' : `<button type="button" data-dl-archive="${b.slug}" aria-label="Download book archive" title="Download .zip" class="card-bm-btn absolute bottom-2 w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style="inset-inline-end:6px;z-index:2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
                   </button>`}
-                  ${state.offlineBooks[b.slug] ? `<span class="offline-chip absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded-md">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
-                  ${pct > 0 ? `<div class="absolute bottom-0 inset-x-0 h-1.5 bg-black/25"><div class="h-full accent-bg" style="width:${pct}%"></div></div>` : ''}
+                  ${pct > 0 ? `<div class="book-cover-scrim"></div><div class="absolute bottom-0 inset-x-0 h-1.5 bg-black/30"><div class="h-full accent-bg" style="width:${pct}%"></div></div>` : ''}
                 </div>
                 <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-[11px] font-semibold uppercase tracking-wide truncate" style="color:var(--accent)">${escHtml(ur ? (CAT_UR[b.category] || b.category) : b.category)}</div>
+                    <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide truncate" style="color:var(--accent)">${escHtml(ur ? (CAT_UR[b.category] || b.category) : b.category)}</div>
                     <h3 class="text-sm font-bold leading-snug line-clamp-2 mt-0.5 pb-0.5 ink-primary ${fontClassForLang(state.displayLang)}" dir="${dir}">${escHtml(getBookTitle(b))}</h3>
-                    <div class="text-xs ink-muted truncate">${escHtml(getBookSecondaryTitle(b))}</div>
+                    <div class="text-[11px] ink-muted truncate">${escHtml(getBookSecondaryTitle(b))}</div>
                   </div>
-                  <div class="flex items-center justify-between text-xs ink-muted pt-2 border-t" style="border-color:var(--border-subtle)">
+                  <div class="flex items-center justify-between text-[11px] ink-muted pt-2 border-t" style="border-color:var(--border-subtle)">
                     <span>${b.page_count} ${ur ? 'صفحات' : 'pages'}</span>
-                    <span>${b.toc_count} ${ur ? 'عنوانات' : 'TOC'}</span>
+                    <span class="font-medium">${pct > 0 ? pct + '%' : b.toc_count + ' ' + (ur ? 'عنوانات' : 'TOC')}</span>
                   </div>
                 </div>
               </article>
@@ -2539,7 +2808,7 @@
           html += fullTextMatches.map(m => {
             const b = booksBySlug[m.slug];
             return `
-              <button type="button" data-jump-slug="${m.slug}" data-jump-page="${m.page}" data-jump-mode="text" class="w-full text-start rounded-xl p-3 border surface hover:border-teal-400 transition-colors block">
+              <button type="button" data-jump-slug="${m.slug}" data-jump-page="${m.page}" data-jump-mode="text" class="search-hit-text w-full text-start rounded-2xl p-3.5 border surface hover:border-teal-400 transition-colors block shadow-sm">
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span class="font-semibold truncate" style="color:var(--accent)">${escHtml(getBookTitle(b))}</span>
                   <span class="px-2 py-0.5 rounded-md elevated ink-muted shrink-0">PDF p. ${m.page}</span>
@@ -2623,53 +2892,83 @@
         const toc = tocByBook[b.slug] || [];
         const isBm = state.bookmarkedBooks.includes(b.slug);
         const lastHist = state.history[b.slug];
+        const pct = lastHist ? Math.min(100, Math.round((lastHist.page / b.page_count) * 100)) : 0;
         const wrap = document.getElementById('viewBookDetail');
         const showUrDesc = ur || state.displayLang === 'ur';
         const descText = showUrDesc ? (b.description_urdu || b.description_english) : (b.description_english || b.description_urdu);
         const isOffline = !!state.offlineBooks[b.slug];
 
         wrap.innerHTML = `
-          <div class="rounded-2xl p-4 sm:p-6 border surface shadow-sm flex flex-col sm:flex-row gap-4 sm:gap-5">
-            <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-32 sm:w-40 aspect-[3/4] object-cover rounded-xl border shadow-sm mx-auto sm:mx-0 shrink-0" style="border-color:var(--border-subtle)" />
-            <div class="flex-1 min-w-0 space-y-2.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full accent-soft border">${escHtml(b.category)}</span>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full elevated ink-secondary">${b.page_count} ${ur ? 'صفحات' : 'Pages'}</span>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full elevated ink-secondary">${b.toc_count} ${ur ? 'عنوانات' : 'TOC'}</span>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full elevated ink-secondary">${b.total_webp_mb} MB WebP</span>
-                ${b.archive_bytes ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full elevated ink-secondary">${fmtMB(b.archive_bytes)} ${ur ? 'آرکائیو' : 'Archive'}</span>` : ''}
-                ${isOffline ? `<span class="offline-chip text-xs font-semibold px-2.5 py-0.5 rounded-full">${ur ? 'آف لائن محفوظ' : 'Saved Offline'}</span>` : ''}
+          <div class="detail-layout">
+            <aside class="detail-info-card">
+              <div class="detail-hero-top">
+                <div class="detail-cover-wrap">
+                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full aspect-[3/4] object-cover block" />
+                  ${pct > 0 ? `<div class="absolute bottom-0 inset-x-0 h-1.5 bg-black/30"><div class="h-full accent-bg" style="width:${pct}%"></div></div>` : ''}
+                </div>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1">
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full accent-soft border">${escHtml(b.category)}</span>
+                    ${isOffline ? `<span class="offline-chip text-[10px] font-bold px-2 py-0.5 rounded-full">${ur ? 'آف لائن محفوظ' : 'Offline'}</span>` : ''}
+                  </div>
+                  <h2 class="font-urdu text-lg sm:text-xl font-bold ink-primary leading-snug break-words" dir="rtl">${escHtml(b.title_urdu)}</h2>
+                  <div class="text-xs sm:text-sm font-bold ink-secondary break-words" dir="ltr">${escHtml(b.title_english)}</div>
+                  <div class="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] ink-muted">
+                    <span class="font-arabic" dir="rtl">${escHtml(b.title_arabic)}</span>
+                    <span>&bull;</span>
+                    <span dir="ltr">${escHtml(b.title_roman_urdu)}</span>
+                  </div>
+                </div>
               </div>
-              <h2 class="font-urdu text-xl sm:text-2xl font-bold ink-primary break-words" dir="rtl">${escHtml(b.title_urdu)}</h2>
-              <div class="text-sm sm:text-base font-bold ink-primary break-words" dir="ltr">${escHtml(b.title_english)}</div>
-              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs ink-secondary">
-                <span class="font-arabic" dir="rtl">${escHtml(b.title_arabic)}</span>
-                <span>&bull;</span>
-                <span dir="ltr">${escHtml(b.title_roman_urdu)}</span>
-              </div>
-              <p class="text-xs sm:text-sm ink-secondary leading-relaxed ${showUrDesc ? 'font-urdu' : ''}" dir="${showUrDesc ? 'rtl' : 'ltr'}">${escHtml(descText)}</p>
-              <div class="text-xs ink-muted break-words">${ur ? 'مصنف:' : 'Author:'} ${escHtml(ur ? (b.author_urdu || 'حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ') : (b.author_english || 'Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)'))}${b.publisher ? ' &bull; ' + escHtml(b.publisher) : ''}</div>
-              <div class="flex flex-wrap items-center gap-2 pt-2">
-                <button id="btnDetailRead" type="button" class="h-10 flex-1 sm:flex-none px-5 rounded-xl text-xs sm:text-sm font-semibold accent-bg whitespace-nowrap">${lastHist ? (ur ? 'مطالعہ جاری (صفحہ ' + lastHist.page + ')' : 'Resume Page ' + lastHist.page) : (ur ? 'مطالعہ شروع کریں' : 'Start Reading')}</button>
-                <button id="btnDetailReadText" type="button" class="h-10 flex-1 sm:flex-none px-4 rounded-xl text-xs sm:text-sm font-semibold border surface ink-primary hover-row whitespace-nowrap">${ur ? 'یونیکوڈ متن پڑھیں' : 'Read Unicode Text'}</button>
-                <button id="btnDetailOffline" type="button" class="h-10 px-3.5 rounded-xl text-xs sm:text-sm font-semibold ${isOffline ? 'border border-red-400/50 text-red-500 hover:bg-red-500/10' : 'accent-soft border'} whitespace-nowrap">${isOffline ? (ur ? 'آف لائن کاپی ہٹائیں' : 'Remove Offline Copy') : (ur ? 'آف لائن محفوظ کریں' : 'Save Offline')}</button>
-                <button id="btnDetailArchive" type="button" class="h-10 px-3.5 rounded-xl text-xs sm:text-sm font-semibold accent-bg whitespace-nowrap">${ur ? 'ڈاؤن لوڈ .zip' : 'Download .zip'}${b.archive_bytes ? ' (' + fmtMB(b.archive_bytes) + ')' : ''}</button>
-                <button id="btnDetailBm" type="button" class="h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row flex items-center gap-1.5">
-                  <svg class="w-4 h-4" fill="${isBm ? 'var(--accent)' : 'none'}" stroke="${isBm ? 'var(--accent)' : 'currentColor'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
-                  <span>${isBm ? (ur ? 'محفوظ شدہ' : 'Saved') : (ur ? 'محفوظ کریں' : 'Save Book')}</span>
-                </button>
-                <button id="btnDetailCite" type="button" class="h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? 'حوالہ' : 'Cite'}</button>
-                ${b.source_url ? `<a href="${escHtml(b.source_url)}" target="_blank" rel="noopener noreferrer" class="h-10 px-3.5 rounded-xl text-xs font-semibold border surface ink-secondary hover-row inline-flex items-center">Archive.org</a>` : ''}
-              </div>
-            </div>
-          </div>
 
-          <div class="rounded-2xl border surface overflow-hidden">
-            <div class="p-3.5 sm:p-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-color:var(--border-subtle)">
-              <div class="font-bold text-sm ink-primary">${ur ? `فہرستِ مضامین (${toc.length} عنوانات — 4 زبانیں)` : `Table of Contents (${toc.length} entries in 4 languages)`}</div>
-              <input id="detailTocFilter" type="search" placeholder="${ur ? 'اردو، انگریزی، عربی یا رومن میں باب تلاش کریں...' : 'Filter chapters in Urdu, English, Arabic, Roman...'}" class="w-full sm:w-72 h-9 px-3 text-xs rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="rounded-xl py-2 px-1.5 elevated">
+                  <div class="text-xs sm:text-sm font-bold ink-primary">${b.page_count}</div>
+                  <div class="text-[10px] ink-muted">${ur ? 'صفحات' : 'Pages'}</div>
+                </div>
+                <div class="rounded-xl py-2 px-1.5 elevated">
+                  <div class="text-xs sm:text-sm font-bold ink-primary">${b.toc_count}</div>
+                  <div class="text-[10px] ink-muted">${ur ? 'عنوانات' : 'TOC'}</div>
+                </div>
+                <div class="rounded-xl py-2 px-1.5 elevated">
+                  <div class="text-xs sm:text-sm font-bold ink-primary">${b.archive_bytes ? fmtMB(b.archive_bytes) : (b.total_webp_mb + ' MB')}</div>
+                  <div class="text-[10px] ink-muted">${ur ? 'سائز' : 'Size'}</div>
+                </div>
+              </div>
+
+              <div class="detail-primary-actions">
+                <button id="btnDetailRead" type="button" class="h-11 px-3 rounded-xl text-xs sm:text-sm font-bold accent-bg truncate">${lastHist ? (ur ? 'جاری (ص ' + lastHist.page + ')' : 'Resume p.' + lastHist.page) : (ur ? 'مطالعہ شروع کریں' : 'Start Reading')}</button>
+                <button id="btnDetailReadText" type="button" class="h-11 px-3 rounded-xl text-xs sm:text-sm font-semibold border surface ink-primary hover-row truncate">${ur ? 'یونیکوڈ متن' : 'Unicode Text'}</button>
+              </div>
+
+              <div class="detail-secondary-actions">
+                <button id="btnDetailOffline" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 ${isOffline ? 'border border-red-400/50 text-red-500 hover:bg-red-500/10' : 'accent-soft border'}">${isOffline ? (ur ? 'آف لائن ہٹائیں' : 'Remove Offline') : (ur ? 'آف لائن محفوظ' : 'Save Offline')}</button>
+                <button id="btnDetailArchive" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row flex items-center justify-center gap-1.5">${ur ? 'ڈاؤن لوڈ .zip' : 'Download .zip'}</button>
+                <button id="btnDetailBm" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="${isBm ? 'var(--accent)' : 'none'}" stroke="${isBm ? 'var(--accent)' : 'currentColor'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
+                  <span>${isBm ? (ur ? 'محفوظ شدہ' : 'Saved') : (ur ? 'محفوظ کریں' : 'Bookmark')}</span>
+                </button>
+                <button id="btnDetailCite" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row flex items-center justify-center">${ur ? 'حوالہ کاپی' : 'Cite'}</button>
+                ${b.source_url ? `<a href="${escHtml(b.source_url)}" target="_blank" rel="noopener noreferrer" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary hover-row inline-flex items-center justify-center">Archive.org</a>` : ''}
+              </div>
+
+              ${descText ? `<p class="text-xs sm:text-sm ink-secondary leading-relaxed pt-2 border-t ${showUrDesc ? 'font-urdu' : ''}" style="border-color:var(--border-subtle)" dir="${showUrDesc ? 'rtl' : 'ltr'}">${escHtml(descText)}</p>` : ''}
+              <div class="text-[11px] ink-muted break-words pt-1 border-t" style="border-color:var(--border-subtle)">${ur ? 'مصنف:' : 'Author:'} ${escHtml(ur ? (b.author_urdu || 'حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ') : (b.author_english || 'Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)'))}${b.publisher ? ' &bull; ' + escHtml(b.publisher) : ''}</div>
+            </aside>
+
+            <div class="detail-toc-card">
+              <div class="detail-toc-header">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="font-bold text-sm ink-primary truncate">${ur ? 'فہرستِ مضامین (4 زبانیں)' : 'Table of Contents (4 Languages)'}</div>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full elevated ink-secondary shrink-0">${toc.length}</span>
+                </div>
+                <div class="relative w-full sm:w-72">
+                  <svg class="w-4 h-4 absolute search-icon-start top-1/2 -translate-y-1/2 ink-muted pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                  <input id="detailTocFilter" type="search" placeholder="${ur ? 'اردو، انگریزی، عربی یا رومن میں باب تلاش کریں...' : 'Filter chapters in Urdu, English, Arabic, Roman...'}" class="w-full h-9 search-input-start text-xs rounded-xl border surface ink-primary focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+                </div>
+              </div>
+              <div id="detailTocList" class="divide-subtle"></div>
             </div>
-            <div id="detailTocList" class="divide-subtle"></div>
           </div>
         `;
 
@@ -2694,25 +2993,26 @@
           const rows = toc.filter(t => !toks.length || toks.every(tok => t.nAll.includes(tok)));
           const list = document.getElementById('detailTocList');
           if (!rows.length) {
-            list.innerHTML = `<div class="p-6 text-center text-xs ink-muted">${ur ? 'کوئی متعلقہ باب نہیں ملا۔' : 'No matching chapters.'}</div>`;
+            list.innerHTML = `<div class="p-8 text-center text-xs ink-muted">${ur ? 'کوئی متعلقہ باب نہیں ملا۔' : 'No matching chapters.'}</div>`;
             return;
           }
           list.innerHTML = rows.map(t => {
-            const indent = t.level >= 3 ? '2.5rem' : t.level === 2 ? '1.75rem' : '1rem';
+            const indent = t.level >= 3 ? '2.25rem' : t.level === 2 ? '1.5rem' : '1rem';
+            const lvlCls = t.level >= 3 ? 'toc-lvl-3' : t.level === 2 ? 'toc-lvl-2' : '';
             return `
-              <button type="button" data-toc-page="${t.pdf || 1}" class="w-full text-start pe-4 py-3 hover-row flex items-start justify-between gap-3" style="padding-inline-start:${indent}">
+              <button type="button" data-toc-page="${t.pdf || 1}" class="toc-row-btn ${lvlCls} w-full text-start pe-4 py-3 hover-row flex items-start justify-between gap-3" style="padding-inline-start:${indent}">
                 <div class="flex-1 min-w-0 space-y-1">
-                  <div class="font-urdu text-sm font-bold ink-primary" dir="rtl">${escHtml(t.ur)}</div>
+                  <div class="font-urdu text-sm sm:text-base font-bold ink-primary leading-snug" dir="rtl">${escHtml(t.ur)}</div>
                   <div class="text-xs ink-secondary" dir="ltr">${escHtml(t.en)}</div>
-                  <div class="flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs ink-muted">
+                  <div class="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] ink-muted">
                     <span dir="ltr">${escHtml(t.ru)}</span>
                     <span>&bull;</span>
                     <span class="font-arabic" dir="rtl">${escHtml(t.ar)}</span>
                   </div>
                 </div>
-                <div class="text-end shrink-0">
-                  <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md elevated ink-primary">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
-                  ${t.printed != null ? `<div class="text-xs ink-muted mt-0.5">${ur ? 'کتاب' : 'Book'} ${t.printed}</div>` : ''}
+                <div class="text-end shrink-0 pt-0.5">
+                  <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-lg elevated ink-primary">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
+                  ${t.printed != null ? `<div class="text-[11px] ink-muted mt-0.5">${ur ? 'کتاب' : 'Book'} ${t.printed}</div>` : ''}
                 </div>
               </button>
             `;
@@ -2731,34 +3031,46 @@
         const notesArr = Object.values(state.notes).sort((a, b) => b.ts - a.ts);
         const histArr = Object.entries(state.history).sort((a, b) => b[1].ts - a[1].ts);
         document.getElementById('savedStatsBar').innerHTML = `
-          <div class="rounded-xl p-3 border surface text-center"><div class="text-base font-bold ink-primary">${state.bookmarkedBooks.length}</div><div class="text-xs ink-muted">${ur ? 'محفوظ کتابیں' : 'Saved Books'}</div></div>
-          <div class="rounded-xl p-3 border surface text-center"><div class="text-base font-bold ink-primary">${state.bookmarkedPages.length}</div><div class="text-xs ink-muted">${ur ? 'محفوظ صفحات' : 'Saved Pages'}</div></div>
-          <div class="rounded-xl p-3 border surface text-center"><div class="text-base font-bold ink-primary">${notesArr.length}</div><div class="text-xs ink-muted">${ur ? 'ذاتی نوٹس' : 'Study Notes'}</div></div>
-          <div class="rounded-xl p-3 border surface text-center"><div class="text-base font-bold ink-primary">${histArr.length} / ${APP_DATA.books.length}</div><div class="text-xs ink-muted">${ur ? 'مطالعہ شدہ کتابیں' : 'Books Opened'}</div></div>
+          <div class="rounded-2xl p-3 sm:p-3.5 border surface shadow-sm text-center"><div class="text-base sm:text-lg font-bold ink-primary">${state.bookmarkedBooks.length}</div><div class="text-[11px] sm:text-xs ink-muted">${ur ? 'محفوظ کتابیں' : 'Saved Books'}</div></div>
+          <div class="rounded-2xl p-3 sm:p-3.5 border surface shadow-sm text-center"><div class="text-base sm:text-lg font-bold ink-primary">${state.bookmarkedPages.length}</div><div class="text-[11px] sm:text-xs ink-muted">${ur ? 'محفوظ صفحات' : 'Saved Pages'}</div></div>
+          <div class="rounded-2xl p-3 sm:p-3.5 border surface shadow-sm text-center"><div class="text-base sm:text-lg font-bold ink-primary">${notesArr.length}</div><div class="text-[11px] sm:text-xs ink-muted">${ur ? 'ذاتی نوٹس' : 'Study Notes'}</div></div>
+          <div class="rounded-2xl p-3 sm:p-3.5 border surface shadow-sm text-center"><div class="text-base sm:text-lg font-bold ink-primary">${histArr.length} / ${APP_DATA.books.length}</div><div class="text-[11px] sm:text-xs ink-muted">${ur ? 'مطالعہ شدہ کتابیں' : 'Books Opened'}</div></div>
         `;
 
         document.querySelectorAll('.saved-tab-btn').forEach(btn => {
           const active = btn.dataset.savedTab === state.savedTab;
-          btn.className = 'saved-tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all ' + (active ? 'surface shadow-sm ink-primary' : 'ink-muted');
+          btn.classList.toggle('is-active', active);
         });
+
+        const emptyCard = (msg) => `
+          <div class="col-span-full text-center py-12 px-4 rounded-2xl border surface space-y-3">
+            <div class="text-xs sm:text-sm ink-muted max-w-md mx-auto">${msg}</div>
+            <button type="button" data-empty-lib="1" class="h-9 px-4 rounded-xl text-xs font-semibold accent-bg">${ur ? 'لائبریری دیکھیں' : 'Browse Library'}</button>
+          </div>
+        `;
+        const bindEmptyLib = () => {
+          const b = container.querySelector('[data-empty-lib]');
+          if (b) b.addEventListener('click', () => { playSfx('click'); setView('library'); });
+        };
 
         const container = document.getElementById('savedList');
         if (state.savedTab === 'books') {
           if (!state.bookmarkedBooks.length) {
-            container.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface text-xs ink-muted">${ur ? 'ابھی تک کوئی کتاب محفوظ نہیں کی گئی۔ لائبریری میں کسی بھی کتاب پر بک مارک آئیکن دبائیں۔' : 'No bookmarked books yet. Tap the bookmark icon on any book in the Library.'}</div>`;
+            container.innerHTML = emptyCard(ur ? 'ابھی تک کوئی کتاب محفوظ نہیں کی گئی۔ لائبریری میں کسی بھی کتاب پر بک مارک آئیکن دبائیں۔' : 'No bookmarked books yet. Tap the bookmark icon on any book in the Library.');
+            bindEmptyLib();
             return;
           }
           container.innerHTML = state.bookmarkedBooks.map(slug => {
             const b = booksBySlug[slug];
             if (!b) return '';
             return `
-              <div class="rounded-xl p-3 border surface flex items-center gap-3">
-                <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-11 h-14 object-cover rounded-lg border shrink-0" style="border-color:var(--border-subtle)" />
+              <div class="rounded-2xl p-3 border surface shadow-sm flex items-center gap-3 hover:border-teal-400 transition-colors">
+                <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-12 h-16 object-cover rounded-xl border shrink-0" style="border-color:var(--border-subtle)" />
                 <div class="flex-1 min-w-0 cursor-pointer" data-saved-open="${slug}">
                   <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}">${escHtml(getBookTitle(b))}</div>
-                  <div class="text-xs ink-muted truncate">${escHtml(getBookSecondaryTitle(b))} &bull; ${b.page_count} ${ur ? 'صفحات' : 'pages'}</div>
+                  <div class="text-xs ink-muted truncate mt-0.5">${escHtml(getBookSecondaryTitle(b))} &bull; ${b.page_count} ${ur ? 'صفحات' : 'pages'}</div>
                 </div>
-                <button type="button" data-unbm-book="${slug}" class="h-9 px-3 rounded-lg text-xs border surface ink-muted hover-row shrink-0">${ur ? 'ہٹائیں' : 'Remove'}</button>
+                <button type="button" data-unbm-book="${slug}" class="h-9 px-3 rounded-xl text-xs border surface ink-muted hover-row shrink-0">${ur ? 'ہٹائیں' : 'Remove'}</button>
               </div>
             `;
           }).join('');
@@ -2766,19 +3078,20 @@
           container.querySelectorAll('[data-unbm-book]').forEach(el => el.addEventListener('click', () => { toggleBookBookmark(el.dataset.unbmBook); renderSaved(); }));
         } else if (state.savedTab === 'pages') {
           if (!state.bookmarkedPages.length) {
-            container.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface text-xs ink-muted">${ur ? 'ابھی تک کوئی صفحہ محفوظ نہیں۔ ریڈر میں بک مارک آئیکن دبائیں۔' : 'No saved pages yet. Tap the bookmark icon inside the Reader.'}</div>`;
+            container.innerHTML = emptyCard(ur ? 'ابھی تک کوئی صفحہ محفوظ نہیں۔ ریڈر میں بک مارک آئیکن دبائیں۔' : 'No saved pages yet. Tap the bookmark icon inside the Reader.');
+            bindEmptyLib();
             return;
           }
           container.innerHTML = state.bookmarkedPages.map((bp, idx) => {
             const b = booksBySlug[bp.slug];
             if (!b) return '';
             return `
-              <div class="rounded-xl p-3 border surface flex items-center justify-between gap-3">
+              <div class="rounded-2xl p-3.5 border surface shadow-sm flex items-center justify-between gap-3 hover:border-teal-400 transition-colors">
                 <button type="button" data-open-bp="${idx}" class="text-start flex-1 min-w-0">
                   <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}">${escHtml(getBookTitle(b))}</div>
-                  <div class="text-xs ink-secondary truncate">${ur ? 'صفحہ' : 'Page'} ${bp.page}${bp.label ? ' — ' + escHtml(bp.label) : ''}</div>
+                  <div class="text-xs ink-secondary truncate mt-0.5">${ur ? 'صفحہ' : 'Page'} ${bp.page}${bp.label ? ' — ' + escHtml(bp.label) : ''}</div>
                 </button>
-                <button type="button" data-del-bp="${idx}" class="h-9 px-3 rounded-lg text-xs border surface ink-muted hover-row shrink-0">${ur ? 'ہٹائیں' : 'Remove'}</button>
+                <button type="button" data-del-bp="${idx}" class="h-9 px-3 rounded-xl text-xs border surface ink-muted hover-row shrink-0">${ur ? 'ہٹائیں' : 'Remove'}</button>
               </div>
             `;
           }).join('');
@@ -2786,7 +3099,8 @@
           container.querySelectorAll('[data-del-bp]').forEach(el => el.addEventListener('click', () => { state.bookmarkedPages.splice(parseInt(el.dataset.delBp, 10), 1); storage.set('bookmarkedPages', state.bookmarkedPages); renderSaved(); }));
         } else if (state.savedTab === 'notes') {
           if (!notesArr.length) {
-            container.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface text-xs ink-muted">${ur ? 'ابھی کوئی ذاتی نوٹ نہیں۔ ریڈر میں کسی بھی صفحے پر نوٹ محفوظ کریں۔' : 'No study notes yet. Open any book page in the Reader and tap the Note icon to save annotations.'}</div>`;
+            container.innerHTML = emptyCard(ur ? 'ابھی کوئی ذاتی نوٹ نہیں۔ ریڈر میں کسی بھی صفحے پر نوٹ محفوظ کریں۔' : 'No study notes yet. Open any book page in the Reader and tap the Note icon to save annotations.');
+            bindEmptyLib();
             return;
           }
           container.innerHTML = notesArr.map(n => {
@@ -2794,7 +3108,7 @@
             if (!b) return '';
             const key = n.slug + '::' + n.page;
             return `
-              <div class="rounded-xl p-3.5 border surface space-y-2">
+              <div class="rounded-2xl p-3.5 border surface shadow-sm space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <button type="button" data-note-open-slug="${n.slug}" data-note-open-page="${n.page}" class="text-start min-w-0 flex-1">
                     <span class="text-xs font-bold" style="color:var(--accent)">${escHtml(getBookTitle(b))}</span>
@@ -2810,7 +3124,8 @@
           container.querySelectorAll('[data-note-del]').forEach(el => el.addEventListener('click', () => { delete state.notes[el.dataset.noteDel]; storage.set('notes', state.notes); renderSaved(); showToast(ur ? 'نوٹ حذف ہو گیا' : 'Note deleted'); }));
         } else {
           if (!histArr.length) {
-            container.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface text-xs ink-muted">${ur ? 'آپ کے مطالعے کا ریکارڈ کتاب کھولنے کے بعد یہاں ظاہر ہوگا۔' : 'Your reading history will appear here once you open a book.'}</div>`;
+            container.innerHTML = emptyCard(ur ? 'آپ کے مطالعے کا ریکارڈ کتاب کھولنے کے بعد یہاں ظاہر ہوگا۔' : 'Your reading history will appear here once you open a book.');
+            bindEmptyLib();
             return;
           }
           container.innerHTML = histArr.map(([slug, h]) => {
@@ -2818,13 +3133,14 @@
             if (!b) return '';
             const pct = Math.min(100, Math.round((h.page / b.page_count) * 100));
             return `
-              <button type="button" data-hist-slug="${slug}" data-hist-page="${h.page}" class="w-full text-start rounded-xl p-3 border surface flex items-center gap-3 hover:border-teal-400">
-                <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-11 h-14 object-cover rounded-lg border shrink-0" style="border-color:var(--border-subtle)" />
+              <button type="button" data-hist-slug="${slug}" data-hist-page="${h.page}" class="w-full text-start rounded-2xl p-3 border surface shadow-sm flex items-center gap-3 hover:border-teal-400 transition-colors">
+                <img src="${APP_DATA.covers[slug]}" alt="${escHtml(b.title_english)}" class="w-12 h-16 object-cover rounded-xl border shrink-0" style="border-color:var(--border-subtle)" />
                 <div class="flex-1 min-w-0">
                   <div class="text-sm font-bold truncate ink-primary ${fontClassForLang(state.displayLang)}">${escHtml(getBookTitle(b))}</div>
-                  <div class="text-xs ink-muted">${ur ? `آخری مطالعہ: صفحہ ${h.page} از ${b.page_count} (${pct}%)` : `Last read: Page ${h.page} of ${b.page_count} (${pct}%)`}</div>
+                  <div class="text-xs ink-muted mt-0.5">${ur ? `صفحہ ${h.page} از ${b.page_count} (${pct}%)` : `Page ${h.page} of ${b.page_count} (${pct}%)`}</div>
+                  <div class="h-1.5 rounded-full elevated overflow-hidden mt-1.5"><div class="h-full rounded-full accent-bg" style="width:${pct}%"></div></div>
                 </div>
-                <span class="h-9 px-3 rounded-lg text-xs font-semibold accent-soft border inline-flex items-center shrink-0">${ur ? 'جاری رکھیں' : 'Resume'}</span>
+                <span class="h-9 px-3 rounded-xl text-xs font-semibold accent-soft border inline-flex items-center shrink-0">${ur ? 'جاری رکھیں' : 'Resume'}</span>
               </button>
             `;
           }).join('');
@@ -2970,6 +3286,7 @@
       function applyScanZoomDom() {
         const zoomLbl = document.getElementById('zoomLabel');
         if (zoomLbl) zoomLbl.textContent = state.readerZoom + '%';
+        if (typeof syncQuickZoomLabel === 'function') syncQuickZoomLabel();
         const imgEl = document.getElementById('readerPageImg');
         const wrapEl = document.getElementById('readerScanWrap');
         if (!imgEl || !wrapEl) return;
@@ -3046,6 +3363,8 @@
 
         document.getElementById('btnModeScan').className = 'h-8 px-2 sm:px-2.5 rounded-md transition-all ' + (state.readerMode === 'scan' ? 'surface shadow-sm ink-primary' : 'ink-muted');
         document.getElementById('btnModeText').className = 'h-8 px-2 sm:px-2.5 rounded-md transition-all ' + (state.readerMode === 'text' ? 'surface shadow-sm ink-primary' : 'ink-muted');
+        const qBar = document.getElementById('readerQuickToolbar');
+        if (qBar) qBar.classList.toggle('is-text-mode', state.readerMode === 'text');
 
         const isPageBm = state.bookmarkedPages.some(x => x.slug === slug && x.page === pnum);
         const bmIcon = document.getElementById('readerBmIcon');
@@ -3361,9 +3680,11 @@
         const bar = document.getElementById('dlManagerBar');
         const status = document.getElementById('dlManagerStatus');
         const detail = document.getElementById('dlManagerDetail');
+        const summary = document.getElementById('dlManagerSummary');
         if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
         if (status) status.textContent = Math.round(pct) + '%';
         if (detail && detailText) detail.textContent = detailText;
+        if (summary && detailText) summary.textContent = detailText;
       }
 
       function renderDownloadManager() {
@@ -3376,7 +3697,7 @@
         const totalArchiveBytes = books.reduce((sum, b) => sum + (Number(b.archive_bytes) || 0), 0);
         const busy = dlBatchRunning || Object.keys(offlineBusy).length > 0;
         const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        setTxt('dlManagerTitle', ur ? 'کتابیں ڈاؤن لوڈ کریں اور آف لائن پڑھیں' : 'Download & Save Books for Offline Reading');
+        setTxt('dlManagerTitle', ur ? 'آف لائن کتابیں اور .zip ڈاؤن لوڈز' : 'Offline Library & .zip Downloads');
         setTxt('dlManagerSub', ur
           ? 'کوئی ایک کتاب، کئی کتابیں یا پورا ذخیرہ کمپیکٹ .zip آرکائیو کی صورت میں ڈاؤن لوڈ کریں، یا کتابیں ایپ میں محفوظ کریں تاکہ بغیر انٹرنیٹ کے بھی کھلیں۔ ڈیفالٹ کتاب خودکار محفوظ ہو جاتی ہے۔'
           : 'Download any single book, several books, or the whole collection as compact .zip archives, or save books inside the app so they open with no internet at all. The default book is downloaded automatically.');
@@ -3384,10 +3705,21 @@
           setTxt('dlManagerStatus', ur ? `${offlineSlugs.length} / ${books.length} آف لائن` : `${offlineSlugs.length} / ${books.length} offline`);
           const bar = document.getElementById('dlManagerBar');
           if (bar) bar.style.width = Math.round(offlineSlugs.length / Math.max(1, books.length) * 100) + '%';
+          const summaryLine = ur
+            ? `${fmtMB(offlineBytes)} محفوظ • تمام آرکائیوز ${fmtMB(totalArchiveBytes)}${dlSelected.size ? ' • منتخب ' + dlSelected.size : ''}`
+            : `${fmtMB(offlineBytes)} saved offline • all archives ${fmtMB(totalArchiveBytes)}${dlSelected.size ? ' • ' + dlSelected.size + ' selected' : ''}`;
+          setTxt('dlManagerSummary', summaryLine);
           setTxt('dlManagerDetail', ur
             ? `${fmtMB(offlineBytes)} آف لائن ایپ میں محفوظ • تمام آرکائیوز ${fmtMB(totalArchiveBytes)} • منتخب ${dlSelected.size} کتابیں`
             : `${fmtMB(offlineBytes)} saved offline in app • all archives ${fmtMB(totalArchiveBytes)} • ${dlSelected.size} selected`);
         }
+        const bodyEl = document.getElementById('dlManagerBody');
+        const chevEl = document.getElementById('dlExpandChevron');
+        const headBtn = document.getElementById('btnDlExpandCard');
+        if (bodyEl) bodyEl.classList.toggle('hidden', !dlPanelOpen);
+        if (chevEl) chevEl.classList.toggle('is-open', dlPanelOpen);
+        if (headBtn) headBtn.setAttribute('aria-expanded', dlPanelOpen ? 'true' : 'false');
+
         setTxt('btnDlSelectAll', ur ? 'سب منتخب کریں' : 'Select All');
         setTxt('btnDlClearSel', ur ? 'صاف کریں' : 'Clear');
         setTxt('btnDlSaveSelected', ur ? 'منتخب آف لائن محفوظ کریں' : 'Save Selected Offline');
@@ -4027,6 +4359,8 @@
         renderSettings();
       });
 
+      const btnDlExpand = document.getElementById('btnDlExpandCard');
+      if (btnDlExpand) btnDlExpand.addEventListener('click', () => { playSfx('click'); dlPanelOpen = !dlPanelOpen; if (dlPanelOpen) dlListOpen = true; renderDownloadManager(); });
       document.getElementById('btnDlToggleList').addEventListener('click', () => { playSfx('click'); dlListOpen = !dlListOpen; renderDownloadManager(); });
       document.getElementById('btnDlSelectAll').addEventListener('click', () => { playSfx('click'); APP_DATA.books.forEach(b => dlSelected.add(b.slug)); renderDownloadManager(); });
       document.getElementById('btnDlClearSel').addEventListener('click', () => { playSfx('click'); dlSelected.clear(); renderDownloadManager(); });
@@ -4501,7 +4835,7 @@
       });
 
       // Native Hardware Back Button / Browser Back Handler
-      const MODAL_IDS = ['noteModal', 'citeModal', 'jumpModal', 'shortcutsModal', 'confirmModal', 'tocDrawer'];
+      const MODAL_IDS = ['noteModal', 'citeModal', 'jumpModal', 'shortcutsModal', 'betaDisclaimerModal', 'confirmModal', 'tocDrawer'];
       function closeAnyOpenModal() {
         let closed = false;
         MODAL_IDS.forEach(id => {
@@ -4618,7 +4952,7 @@
         const topBar = document.getElementById('topBar');
         const bottomNav = document.getElementById('mobileBottomNav');
         const mainCol = topBar ? topBar.parentElement : null;
-        const mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+        const mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
 
         let topH = 57;
         let botH = 64;
@@ -4631,7 +4965,7 @@
         let pendingSmooth = false;
 
         function isMobile() {
-          return mqDesktop ? !mqDesktop.matches : window.innerWidth < 1024;
+          return mqDesktop ? !mqDesktop.matches : window.innerWidth < 768;
         }
 
         function applyVars(smooth) {
