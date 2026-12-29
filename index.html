@@ -14,6 +14,24 @@
     @keyframes bs-rotate{to{transform:rotate(360deg)}}
     html.data-error #bootSplash .bs-spin{display:none}
     html.data-error #bootSplash .bs-sub::after{content:" ⚠ Internet connection check karein / Check your internet connection and reload";display:block;margin-top:10px;color:#fecaca;font-weight:600}
+    #bootSplash .bs-bar{width:min(260px,72vw);height:4px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:26px;position:relative}
+    #bootSplash .bs-fill{height:100%;width:0%;border-radius:999px;background:#5eead4;transition:width .15s linear}
+    #bootSplash .bs-fill.bs-ind{width:36%;animation:bs-slide 1.1s ease-in-out infinite}
+    @keyframes bs-slide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+    #bootSplash .bs-stats{font-size:.72rem;opacity:.85;margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:.2px;min-height:1em}
+    #gprogTop{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none;opacity:0;transition:opacity .2s ease}
+    #gprogTop.on{opacity:1}
+    #gprogTop .gprog-track{height:100%;overflow:hidden;position:relative}
+    #gprogTop .gprog-bar{height:100%;width:0%;background:var(--accent,#0f766e);border-radius:0 2px 2px 0;transition:width .2s linear}
+    #gprogTop.ind .gprog-bar{width:34%;animation:bs-slide 1.05s ease-in-out infinite}
+    #gprogChip{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:var(--bg-surface,#ffffff);border:1px solid var(--border-subtle,#e2e8f0);box-shadow:var(--shadow-md,0 6px 18px rgba(15,23,42,.08));opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:calc(100vw - 24px)}
+    #gprogChip.on{opacity:1}
+    #gprogChip .gp-label{font-size:11px;font-weight:600;color:var(--text-secondary,#475569);max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #gprogChip .gp-barwrap{width:120px;height:4px;border-radius:999px;background:var(--bg-elevated,#f1f5f9);overflow:hidden;flex-shrink:0;position:relative}
+    #gprogChip .gp-bar{display:block;height:100%;width:0%;background:var(--accent,#0f766e);border-radius:999px;transition:width .2s linear}
+    #gprogChip .gp-bar.gp-ind{width:34%;animation:bs-slide 1.05s ease-in-out infinite}
+    #gprogChip .gp-pct{font-size:11px;font-weight:700;color:var(--accent,#0f766e);min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+    #gprogChip .gp-meta{font-size:10px;color:var(--text-muted,#526074);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
@@ -32,7 +50,77 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 9.5A6.5 6.5 0 0 0 11 7.5c-1.1 0-2.1.2-3 .5v14.2c.9-.3 1.9-.5 3-.5 1.9 0 3.7.7 5 1.8m0-14a6.5 6.5 0 0 1 5-2c1.1 0 2.1.2 3 .5v14.2c-.9-.3-1.9-.5-3-.5-1.9 0-3.7.7-5 1.8m0-14v14' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./vendor/tailwind.css" />
   <link rel="stylesheet" href="./fonts/fonts.css" />
-  <script src="./app_data.js" defer onerror="document.documentElement.classList.add('data-error')"></script>
+  <script>
+    (function () {
+      var TOTAL = 7049901;
+      var st = { phase: 'download', received: 0, total: TOTAL, startTs: Date.now() };
+      window.__appDataProgress = st;
+      var timer = setInterval(tick, 140);
+      function tick() {
+        if (st.phase === 'done' || st.phase === 'error') { clearInterval(timer); return; }
+        var bar = document.getElementById('bsBarFill');
+        if (!bar) return;
+        var stats = document.getElementById('bsStats');
+        if (st.phase === 'prepare') {
+          bar.classList.add('bs-ind');
+          bar.style.width = '';
+          if (stats) stats.textContent = '';
+          return;
+        }
+        if (st.total > 0 && st.received > 0) {
+          var pct = Math.min(99, Math.round(st.received * 100 / st.total));
+          bar.style.width = pct + '%';
+          if (stats) {
+            var secs = (Date.now() - st.startTs) / 1000;
+            var rate = secs > 0.5 ? st.received / secs : 0;
+            var eta = rate > 2048 ? Math.max(1, Math.round((st.total - st.received) / rate)) : 0;
+            stats.textContent = pct + '% • ' + mb(st.received) + ' / ' + mb(st.total) + (eta ? ' • ~' + eta + 's' : '');
+          }
+        }
+      }
+      function mb(b) { return (b / 1048576).toFixed(1) + ' MB'; }
+      function fallbackScript() {
+        var s = document.createElement('script');
+        s.src = './app_data.js';
+        s.onerror = function () { st.phase = 'error'; document.documentElement.classList.add('data-error'); };
+        document.head.appendChild(s);
+      }
+      function runPayload(code) {
+        st.phase = 'prepare';
+        try { (new Function(code))(); }
+        catch (e) { fallbackScript(); }
+      }
+      if (!window.fetch || !window.TextDecoder) { fallbackScript(); return; }
+      fetch('./app_data.js', { cache: 'default' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var total = parseInt(res.headers.get('Content-Length') || '0', 10);
+        if (res.headers.get('Content-Encoding')) total = TOTAL;
+        if (!total) total = TOTAL;
+        st.total = total;
+        if (!res.body || !res.body.getReader) {
+          return res.text().then(function (t) { st.received = st.total; return t; });
+        }
+        var reader = res.body.getReader();
+        var chunks = [];
+        var received = 0;
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var all = new Uint8Array(received);
+              var off = 0;
+              chunks.forEach(function (c) { all.set(c, off); off += c.length; });
+              return new TextDecoder('utf-8').decode(all);
+            }
+            chunks.push(r.value);
+            received += r.value.length;
+            st.received = received;
+            return pump();
+          });
+        }
+        return pump();
+      }).then(runPayload).catch(function () { fallbackScript(); });
+    })();
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -243,8 +331,12 @@
     </div>
     <div class="bs-title">مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ</div>
     <div class="bs-sub"><span>لوڈ ہو رہا ہے…</span> · <span dir="ltr">Loading library…</span></div>
+    <div class="bs-bar"><div id="bsBarFill" class="bs-fill"></div></div>
+    <div id="bsStats" class="bs-stats"></div>
     <div class="bs-spin"></div>
   </div>
+  <div id="gprogTop" aria-hidden="true"><div class="gprog-track"><div id="gprogTopBar" class="gprog-bar"></div></div></div>
+  <div id="gprogChip" aria-hidden="true"><span id="gprogLabel" class="gp-label" dir="auto"></span><span class="gp-barwrap"><span id="gprogChipBar" class="gp-bar"></span></span><span id="gprogPct" class="gp-pct"></span><span id="gprogMeta" class="gp-meta"></span></div>
   <div id="app" class="app-shell">
     <!-- Desktop Collapsible Navigation Rail -->
     <aside id="desktopSidebar" class="hidden lg:flex flex-col surface border-r sidebar-rail shrink-0 z-20">
@@ -1101,6 +1193,94 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      const gprog = (function () {
+        const top = document.getElementById('gprogTop');
+        const topBar = document.getElementById('gprogTopBar');
+        const chip = document.getElementById('gprogChip');
+        const chipBar = document.getElementById('gprogChipBar');
+        const chipLabel = document.getElementById('gprogLabel');
+        const chipPct = document.getElementById('gprogPct');
+        const chipMeta = document.getElementById('gprogMeta');
+        let chipHideTimer = null;
+        function showTop(indeterminate) {
+          if (!top) return;
+          top.classList.add('on');
+          top.classList.toggle('ind', !!indeterminate);
+          if (indeterminate) topBar.style.width = '';
+        }
+        function setTop(pct) {
+          if (!top) return;
+          top.classList.remove('ind');
+          topBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+        }
+        function hideTop() { if (top) top.classList.remove('on'); }
+        function chipShow(label, pct, meta) {
+          if (!chip) return;
+          if (chipHideTimer) { clearTimeout(chipHideTimer); chipHideTimer = null; }
+          chipLabel.textContent = label || '';
+          if (pct === null || pct === undefined) {
+            chipBar.classList.add('gp-ind');
+            chipBar.style.width = '';
+            chipPct.textContent = '···';
+          } else {
+            chipBar.classList.remove('gp-ind');
+            chipBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+            chipPct.textContent = Math.round(pct) + '%';
+          }
+          chipMeta.textContent = meta || '';
+          chip.classList.add('on');
+        }
+        function chipDone(label) {
+          if (!chip) return;
+          chipBar.classList.remove('gp-ind');
+          chipBar.style.width = '100%';
+          chipPct.textContent = '100%';
+          chipMeta.textContent = '✓';
+          if (label) chipLabel.textContent = label;
+          if (chipHideTimer) clearTimeout(chipHideTimer);
+          chipHideTimer = setTimeout(() => chip.classList.remove('on'), 1100);
+        }
+        function chipHide() {
+          if (!chip) return;
+          if (chipHideTimer) { clearTimeout(chipHideTimer); chipHideTimer = null; }
+          chip.classList.remove('on');
+        }
+        return { showTop, setTop, hideTop, chipShow, chipDone, chipHide };
+      })();
+
+      async function readResponseWithProgress(res, onProgress) {
+        if (!res.body || !res.body.getReader) return res.blob();
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        for (;;) {
+          const r = await reader.read();
+          if (r.done) break;
+          chunks.push(r.value);
+          received += r.value.length;
+          if (onProgress) onProgress(received);
+        }
+        return new Blob(chunks);
+      }
+
+      function fmtEta(sec) {
+        if (!isFinite(sec) || sec <= 0) return '';
+        const s = Math.round(sec);
+        if (s < 60) return '~' + s + 's';
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return '~' + m + 'm' + (r ? ' ' + r + 's' : '');
+      }
+
+      function progressMeta(done, total, startTs) {
+        const secs = Math.max(0.35, (Date.now() - startTs) / 1000);
+        const rate = done / secs;
+        const eta = total > done && rate > 512 ? fmtEta((total - done) / rate) : '';
+        const parts = [fmtMB(done) + (total ? ' / ' + fmtMB(total) : ''), (rate / 1048576).toFixed(1) + ' MB/s'];
+        if (eta) parts.push(eta);
+        return parts.join(' • ');
       }
 
       function normCharClass(ch) {
@@ -2018,16 +2198,24 @@
         const silent = !!(opts && opts.silent);
         matanLoading = true;
         if (!silent && state.view === 'search') renderSearch();
+        const bundleUr = isUrUi();
+        const bundleStartTs = Date.now();
+        gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', null, '');
         try {
           let gzBlob = await offlineGet('__matan_bundle_v1');
           if (!gzBlob) {
             const base = maktabaBaseUrl();
-            if (!base) { matanLoading = false; return false; }
+            if (!base) { matanLoading = false; gprog.chipHide(); return false; }
             const res = await fetch(base + '/matan_index.json.gz');
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            gzBlob = await res.blob();
+            const gzTotal = res.headers.get('Content-Encoding') ? 0 : (parseInt(res.headers.get('Content-Length') || '0', 10) || 0);
+            gzBlob = await readResponseWithProgress(res, received => {
+              const pct = gzTotal ? Math.min(99, received * 100 / gzTotal) : null;
+              gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', pct, progressMeta(received, gzTotal, bundleStartTs));
+            });
             try { await offlinePut('__matan_bundle_v1', gzBlob); } catch (e) {}
           }
+          gprog.chipShow(bundleUr ? 'مکمل متن تیار ہو رہا ہے' : 'Preparing full-text index', null, '');
           let jsonText = '';
           if (typeof DecompressionStream === 'function') {
             const ds = new DecompressionStream('gzip');
@@ -2040,11 +2228,13 @@
           await hydrateMatanPayload(payload);
           matanLoading = false;
           warmMatanNorms();
+          gprog.chipDone(bundleUr ? 'مکمل متن تیار' : 'Full text ready');
           if (state.view === 'search') renderSearch();
           showToast(isUrUi() ? `تمام ${matanBookCount} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `All ${matanBookCount} books' full text ready for search`);
           return true;
         } catch (e) {
           matanLoading = false;
+          gprog.chipHide();
           if (!silent) await indexAllBooksForFullText();
           return false;
         }
@@ -2127,6 +2317,16 @@
       }
 
       function renderSearch() {
+        gprog.showTop(true);
+        const runSearchRender = () => {
+          renderSearchNow();
+          if (state.view === 'search') gprog.hideTop();
+        };
+        if (window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(runSearchRender));
+        else setTimeout(runSearchRender, 30);
+      }
+
+      function renderSearchNow() {
         const ur = isUrUi();
         const qtWrap = document.getElementById('quickTopicsWrap');
         qtWrap.innerHTML = `<span class="text-xs font-semibold ink-muted shrink-0">${ur ? 'موضوعات:' : 'Topics:'}</span>` + QUICK_TOPICS.map(t => `
@@ -2820,6 +3020,8 @@
         const slug = state.readerSlug;
         const b = booksBySlug[slug];
         if (!b) return;
+        gprog.showTop(true);
+        const hideReaderBar = () => gprog.hideTop();
         const ur = isUrUi();
         const pnum = state.readerPage;
         const pageChanged = lastRenderedReaderSlug !== slug || lastRenderedReaderPage !== pnum;
@@ -2888,11 +3090,13 @@
             const revealImg = () => {
               if (imgEl) imgEl.classList.remove('opacity-0');
               if (loaderEl) loaderEl.classList.add('hidden');
+              hideReaderBar();
             };
             if (imgEl.complete && imgEl.naturalWidth > 0) revealImg();
             else imgEl.onload = revealImg;
             if (typeof applyReaderTransform === 'function') applyReaderTransform();
             imgEl.onerror = () => {
+              hideReaderBar();
               if (seq === readerRenderSeq) renderScanFallback(stage, true);
             };
 
@@ -2923,6 +3127,7 @@
               }
             });
           } else {
+            hideReaderBar();
             renderScanFallback(stage, false);
           }
         } else {
@@ -2977,6 +3182,7 @@
               `}
             </div>
           `;
+          hideReaderBar();
           const copyBtn = document.getElementById('btnCopyPageText');
           if (copyBtn) copyBtn.addEventListener('click', () => copyText(pageText, ur ? 'صفحہ کا متن کاپی ہو گیا' : 'Page text copied'));
           if (state.activeHighlightQuery) {
@@ -3255,9 +3461,13 @@
         const total = b.page_count + 2;
         let done = 0;
         let bytes = 0;
+        const dlStartTs = Date.now();
         const update = () => {
           const pct = Math.round(done / total * 100);
           setManagerProgress(pct, `${ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline'}: ${getBookTitle(b)} (${done}/${total})`);
+          const secs = Math.max(0.4, (Date.now() - dlStartTs) / 1000);
+          const eta = done > 0 ? fmtEta((total - done) / (done / secs)) : '';
+          gprog.chipShow(ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline', pct, getBookTitle(b) + ' • ' + done + '/' + total + ' • ' + fmtMB(bytes) + (eta ? ' • ' + eta : ''));
         };
         const fetchBlob = async url => {
           let lastErr = null;
@@ -3315,6 +3525,7 @@
           storage.set('offlineBooks', state.offlineBooks);
           localStorage.setItem('khutbaat_faqeer_default_offline_slug', slug);
           delete offlineBusy[slug];
+          gprog.chipDone(ur ? 'محفوظ ہو گیا' : 'Saved offline');
           renderDownloadManager();
           if (state.view === 'library') renderLibrary();
           else if (state.view === 'bookDetail' && state.activeBookSlug === slug) renderBookDetail();
@@ -3323,6 +3534,7 @@
         } catch (e) {
           try { await offlineDeleteBook(slug); } catch (e2) {}
           delete offlineBusy[slug];
+          gprog.chipHide();
           renderDownloadManager();
           if (!options.silent) showToast(ur ? 'آف لائن محفوظ کرنا ناکام ہو گیا' : 'Could not save book offline');
           return false;
@@ -4675,11 +4887,14 @@
         var done = 0;
         var failed = 0;
         var idx = 0;
+        var runStart = Date.now();
         function render() {
           var pct = list.length ? Math.round(done * 100 / list.length) : 100;
           bar.style.width = pct + '%';
           statusEl.textContent = pct + '%';
-          detail.textContent = done.toLocaleString() + ' / ' + list.length.toLocaleString() + ' files saved' + (failed ? ' (' + failed + ' failed, will retry next time)' : '');
+          var secs = Math.max(0.4, (Date.now() - runStart) / 1000);
+          var eta = done > 0 ? fmtEta((list.length - done) / (done / secs)) : '';
+          detail.textContent = done.toLocaleString() + ' / ' + list.length.toLocaleString() + ' files saved' + (failed ? ' (' + failed + ' failed, will retry next time)' : '') + (eta ? ' • ' + eta : '');
         }
         async function worker() {
           while (!cancelled && idx < list.length) {
@@ -4722,8 +4937,12 @@
       stop.addEventListener('click', function () { cancelled = true; });
     })();
     }
-    if (window.__APP_DATA__) bootApp();
-    else window.__appDataReady = bootApp;
+    function tryBoot() {
+      if (window.__APP_DATA__ && !window.__appBooted && document.getElementById('statBooks')) bootApp();
+    }
+    tryBoot();
+    window.__appDataReady = tryBoot;
+    document.addEventListener('DOMContentLoaded', tryBoot);
     })();
   </script>
 <script src="./pwa-register.js" defer></script>
