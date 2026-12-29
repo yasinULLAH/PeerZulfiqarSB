@@ -1,26 +1,6 @@
 name: Build & Release (APK + EXE)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'manifest.json'
-      - 'sw.js'
-      - 'version.json'
-      - 'offline.html'
-      - 'fonts/**'
-      - 'vendor/**'
-      - 'icon-*.png'
-      - 'logo*.png'
-      - 'favicon.ico'
-      - 'apple-touch-icon.png'
-      - 'android/**'
-      - 'src-tauri/**'
-      - 'maktaba/catalog.json'
-      - 'maktaba/toc_index.json'
-      - 'maktaba/books/**'
-      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 concurrency:

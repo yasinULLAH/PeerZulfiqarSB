@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="ur" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>(function(){try{var l=JSON.parse(localStorage.getItem('khutbaat_faqeer_uiLang')||'"ur"');var r=document.documentElement;r.lang=l==='en'?'en':'ur';r.dir=l==='en'?'ltr':'rtl';var t=JSON.parse(localStorage.getItem('khutbaat_faqeer_theme')||'"light"');if(t==='auto')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.setAttribute('data-theme',t==='dark'?'dark':'light');r.setAttribute('data-ui-boot','1');setTimeout(function(){r.removeAttribute('data-ui-boot');},1500);}catch(e){}})();</script>
+  <style>html[data-ui-boot="1"] body{opacity:0}html[data-ui-boot="1"]{background:#f8fafc}html[data-ui-boot="1"][data-theme="dark"]{background:#0b1120}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1077,30 +1079,124 @@
           .replace(/"/g, '&quot;');
       }
 
-      // Bug-fixed safe highlighter: highlights on raw text BEFORE HTML escaping
-      function highlightMatch(rawText, rawQuery) {
-        const text = String(rawText || '');
-        const tokens = (rawQuery || '').trim().split(/\s+/).filter(t => t.length >= 2);
-        if (!tokens.length || !text) return escHtml(text);
-        const escapedToks = tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        let re;
+      function normCharClass(ch) {
+        if (ch === 'ا') return '[اأإآٱ]';
+        if (ch === 'ی') return '[یيىئ]';
+        if (ch === 'ہ') return '[ہھة]';
+        if (ch === 'ک') return '[کك]';
+        if (ch === 'و') return '[وؤ]';
+        return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function buildHighlightRegex(terms) {
+        const uniq = [];
+        const seen = new Set();
+        (terms || []).forEach(t => {
+          const nt = normText(t);
+          if (!nt || seen.has(nt)) return;
+          seen.add(nt);
+          uniq.push(nt);
+        });
+        uniq.sort((a, b) => b.length - a.length);
+        if (!uniq.length) return null;
+        const diar = '[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]*';
+        const parts = uniq.map(nt => {
+          if (/[\u0600-\u06FF]/.test(nt)) {
+            return Array.from(nt).map(c => c === ' ' ? '\\s+' : normCharClass(c) + diar).join('');
+          }
+          return Array.from(nt).map(c => c === ' ' ? '\\s+' : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('');
+        });
         try {
-          re = new RegExp('(' + escapedToks.join('|') + ')', 'gi');
+          return new RegExp('(' + parts.join('|') + ')', 'giu');
         } catch (e) {
-          return escHtml(text);
+          return null;
+        }
+      }
+
+      function highlightMatch(rawText, rawQuery, extraTerms) {
+        const text = String(rawText || '');
+        if (!text) return '';
+        const qClean = (rawQuery || '').trim();
+        const terms = [];
+        if (qClean) {
+          if (qClean.includes(' ')) terms.push(qClean);
+          qClean.split(/\s+/).forEach(t => {
+            if (t.length >= 2 || /[\u0600-\u06FF]/.test(t)) terms.push(t);
+          });
+        }
+        if (Array.isArray(extraTerms)) {
+          extraTerms.forEach(t => { if (t) terms.push(t); });
+        }
+        const re = buildHighlightRegex(terms);
+        if (!re) return escHtml(text);
+        const ranges = [];
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          if (m[0].length === 0) { re.lastIndex++; continue; }
+          ranges.push([m.index, m.index + m[0].length]);
+          if (ranges.length >= 200) break;
+        }
+        if (!ranges.length) return escHtml(text);
+        ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+        const merged = [ranges[0]];
+        for (let i = 1; i < ranges.length; i++) {
+          const prev = merged[merged.length - 1];
+          if (ranges[i][0] <= prev[1]) {
+            if (ranges[i][1] > prev[1]) prev[1] = ranges[i][1];
+          } else {
+            merged.push(ranges[i]);
+          }
         }
         let result = '';
         let lastIdx = 0;
-        let m;
-        while ((m = re.exec(text)) !== null) {
-          if (m.index > lastIdx) result += escHtml(text.slice(lastIdx, m.index));
-          result += '<mark class="hl">' + escHtml(m[0]) + '</mark>';
-          lastIdx = m.index + m[0].length;
-          if (m[0].length === 0) re.lastIndex++;
+        for (const [st, en] of merged) {
+          if (st > lastIdx) result += escHtml(text.slice(lastIdx, st));
+          result += '<mark class="hl">' + escHtml(text.slice(st, en)) + '</mark>';
+          lastIdx = en;
         }
         if (lastIdx < text.length) result += escHtml(text.slice(lastIdx));
         return result;
       }
+
+      function buildSmartSnippet(rawText, rawQuery, expandedGroups) {
+        const text = String(rawText || '').replace(/\s+/g, ' ').trim();
+        if (text.length <= 260) return text;
+        const terms = [];
+        const qClean = (rawQuery || '').trim();
+        if (qClean) {
+          terms.push(qClean);
+          qClean.split(/\s+/).forEach(t => { if (t.length >= 2 || /[\u0600-\u06FF]/.test(t)) terms.push(t); });
+        }
+        if (Array.isArray(expandedGroups)) {
+          expandedGroups.forEach(g => g.forEach(alt => { if (alt && alt.length >= 2) terms.push(alt); }));
+        }
+        const re = buildHighlightRegex(terms);
+        let anchor = -1;
+        if (re) {
+          const m = re.exec(text);
+          if (m) anchor = m.index;
+        }
+        if (anchor < 0) return text.slice(0, 240);
+        const win = 240;
+        let start = Math.max(0, anchor - 70);
+        let end = Math.min(text.length, start + win);
+        if (end - start < win && start > 0) start = Math.max(0, end - win);
+        if (start > 0) {
+          const sp = text.indexOf(' ', start);
+          if (sp > 0 && sp < anchor) start = sp + 1;
+        }
+        if (end < text.length) {
+          const sp = text.lastIndexOf(' ', end);
+          if (sp > anchor + 10) end = sp;
+        }
+        return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+      }
+
+      const matanIndex = {};
+      let matanReady = false;
+      let matanLoading = false;
+      let matanBookCount = 0;
+      let matanResultLimit = 60;
 
       // Detect if running over HTTP/HTTPS where relative ./maktaba/ can be auto-resolved
       const canUseRelativeHttp = /^https?:$/i.test(window.location.protocol);
@@ -1205,6 +1301,8 @@
         readerSlug: null,
         readerPage: 1,
         readerMode: 'scan',
+        activeHighlightQuery: '',
+        activeHighlightSyns: [],
         readerPaper: storage.get('readerPaper', 'white'),
         readerZoom: storage.get('readerZoom', 100),
         readerNightInvert: storage.get('readerNightInvert', false),
@@ -1599,6 +1697,7 @@
           const active = btn.dataset.uilangOpt === state.uiLang;
           btn.className = 'uilang-opt-btn px-3 py-1.5 text-xs font-semibold rounded-lg ' + (active ? 'accent-bg' : 'ink-secondary');
         });
+        document.documentElement.removeAttribute('data-ui-boot');
 
         const titleEl = document.getElementById('topBarTitle');
         if (titleEl && state.view !== 'bookDetail' && c.viewTitles[state.view]) {
@@ -1871,26 +1970,99 @@
         storage.set('recentSearches', state.recentSearches);
       }
 
+      async function hydrateMatanPayload(payload) {
+        const books = (payload && payload.books) || {};
+        const slugs = Object.keys(books);
+        for (let i = 0; i < slugs.length; i++) {
+          const slug = slugs[i];
+          const rows = books[slug];
+          const arr = new Array(rows.length);
+          for (let j = 0; j < rows.length; j++) {
+            const r = rows[j];
+            const txt = r[2] || '';
+            arr[j] = { page_number: r[0], printed_page: r[1], text: txt, _n: normText(txt) };
+          }
+          matanIndex[slug] = arr;
+          if (i % 10 === 9) await new Promise(r => setTimeout(r, 0));
+        }
+        matanBookCount = Object.keys(matanIndex).length;
+        matanReady = matanBookCount >= APP_DATA.books.length;
+      }
+
+      async function loadMatanBundle(opts) {
+        if (matanReady || matanLoading) return matanReady;
+        const silent = !!(opts && opts.silent);
+        matanLoading = true;
+        if (!silent && state.view === 'search') renderSearch();
+        try {
+          let gzBlob = await offlineGet('__matan_bundle_v1');
+          if (!gzBlob) {
+            const base = maktabaBaseUrl();
+            if (!base) { matanLoading = false; return false; }
+            const res = await fetch(base + '/matan_index.json.gz');
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            gzBlob = await res.blob();
+            try { await offlinePut('__matan_bundle_v1', gzBlob); } catch (e) {}
+          }
+          let jsonText = '';
+          if (typeof DecompressionStream === 'function') {
+            const ds = new DecompressionStream('gzip');
+            const stream = gzBlob.stream().pipeThrough(ds);
+            jsonText = await new Response(stream).text();
+          } else {
+            throw new Error('DecompressionStream unavailable');
+          }
+          const payload = JSON.parse(jsonText);
+          await hydrateMatanPayload(payload);
+          matanLoading = false;
+          if (state.view === 'search') renderSearch();
+          showToast(isUrUi() ? `تمام ${matanBookCount} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `All ${matanBookCount} books' full text ready for search`);
+          return true;
+        } catch (e) {
+          matanLoading = false;
+          if (!silent) await indexAllBooksForFullText();
+          return false;
+        }
+      }
+
+      function scheduleAutoLoadMatan() {
+        if (matanReady || matanLoading) return;
+        if (!maktabaBaseUrl()) return;
+        setTimeout(() => {
+          loadMatanBundle({ silent: true });
+        }, 1200);
+      }
+
       async function indexAllBooksForFullText() {
-        if (fullTextLoading) return;
+        if (fullTextLoading || matanLoading) return;
+        if (maktabaBaseUrl()) {
+          const ok = await loadMatanBundle({ silent: true });
+          if (ok) return;
+        }
         fullTextLoading = true;
         renderSearch();
-        const slugs = Object.keys(booksBySlug).filter(s => !localFiles.loadedBooks[s]);
+        const slugs = Object.keys(booksBySlug).filter(s => !localFiles.loadedBooks[s] && !matanIndex[s]);
         let idx = 0;
         async function worker() {
           while (idx < slugs.length) {
             const slug = slugs[idx++];
             await ensureLocalBookLoaded(slug);
+            const loaded = localFiles.loadedBooks[slug];
+            if (loaded && Array.isArray(loaded.pages) && !matanIndex[slug]) {
+              matanIndex[slug] = loaded.pages.filter(p => p.text).map(p => ({ page_number: p.page_number, printed_page: p.printed_page, text: p.text, _n: normText(p.text) }));
+              matanBookCount = Object.keys(matanIndex).length;
+            }
             const meta = document.getElementById('searchMeta');
             if (meta && state.view === 'search') {
-              const loadedCount = Object.keys(localFiles.loadedBooks).length;
-              meta.innerHTML = `<span class="font-semibold" style="color:var(--accent)">${isUrUi() ? `مکمل متن لوڈ ہو رہا ہے (${loadedCount}/${APP_DATA.books.length})...` : `Indexing full text (${loadedCount}/${APP_DATA.books.length})...`}</span>`;
+              const lc = Math.max(matanBookCount, Object.keys(localFiles.loadedBooks).length);
+              meta.innerHTML = `<span class="font-semibold" style="color:var(--accent)">${isUrUi() ? `مکمل متن لوڈ ہو رہا ہے (${lc}/${APP_DATA.books.length})...` : `Indexing full text (${lc}/${APP_DATA.books.length})...`}</span>`;
             }
           }
         }
         await Promise.all([worker(), worker(), worker(), worker()]);
         fullTextLoading = false;
-        showToast(isUrUi() ? 'تمام 90 جلدوں کا مکمل متن تلاش کے لیے تیار ہے' : 'Full text indexed for all 90 volumes');
+        matanReady = matanBookCount >= APP_DATA.books.length;
+        showToast(isUrUi() ? `تمام ${APP_DATA.books.length} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `Full text indexed for all ${APP_DATA.books.length} books`);
         if (state.view === 'search') renderSearch();
       }
 
@@ -1985,37 +2157,106 @@
         if (tokens.length) scored.sort((a, b) => b.score - a.score);
         const matches = scored.map(x => x.t);
 
-        const fullTextMatches = [];
-        const loadedBookCount = Object.keys(localFiles.loadedBooks).length;
+        const fullTextScored = [];
+        const synHighlightTerms = [];
+        expandedGroups.forEach(g => { for (let i = 1; i < g.length; i++) synHighlightTerms.push(g[i]); });
+        const loadedBookCount = Math.max(matanBookCount, Object.keys(localFiles.loadedBooks).length);
         if (state.searchFullText && tokens.length > 0) {
           const slugsToCheck = state.searchBook === 'all' ? Object.keys(booksBySlug) : [state.searchBook];
           for (const slug of slugsToCheck) {
-            const loaded = localFiles.loadedBooks[slug];
-            const pages = loaded ? loaded.pages : (APP_DATA.samples[slug] || []).map(s => ({ page_number: s.page, printed_page: s.printed_page, text: s.text }));
-            for (const p of pages) {
-              if (fullTextMatches.length >= 60) break;
-              const n = normText(p.text);
-              if (expandedGroups.every(g => g.some(alt => n.includes(alt)))) {
-                fullTextMatches.push({ slug, page: p.page_number, printed: p.printed_page, snippet: (p.text || '').slice(0, 220) });
+            let pages = matanIndex[slug];
+            if (!pages) {
+              const loaded = localFiles.loadedBooks[slug];
+              if (loaded && loaded.pages) {
+                pages = loaded.pages.filter(p => p.text).map(p => ({ page_number: p.page_number, printed_page: p.printed_page, text: p.text, _n: p._n || (p._n = normText(p.text)) }));
+                matanIndex[slug] = pages;
+              } else {
+                pages = (APP_DATA.samples[slug] || []).map(s => ({ page_number: s.page, printed_page: s.printed_page, text: s.text, _n: s._n || (s._n = normText(s.text)) }));
               }
             }
+            for (let pi = 0; pi < pages.length; pi++) {
+              const p = pages[pi];
+              const n = p._n;
+              if (!n) continue;
+              const allExact = tokens.every(tok => n.includes(tok));
+              let score = 0;
+              if (allExact) {
+                score = 40;
+                const pIdx = n.indexOf(qNorm);
+                if (pIdx >= 0) {
+                  score += 100;
+                  let cnt = 1;
+                  let pos = pIdx + qNorm.length;
+                  while (cnt < 6) {
+                    pos = n.indexOf(qNorm, pos);
+                    if (pos < 0) break;
+                    cnt++;
+                    pos += qNorm.length;
+                  }
+                  score += (cnt - 1) * 12;
+                }
+                if (tokens.length > 1) {
+                  let minP = 1e9;
+                  let maxP = -1;
+                  let hits = 0;
+                  for (const tok of tokens) {
+                    const f = n.indexOf(tok);
+                    if (f >= 0) {
+                      if (f < minP) minP = f;
+                      if (f > maxP) maxP = f;
+                      hits++;
+                      const f2 = n.indexOf(tok, f + tok.length);
+                      if (f2 >= 0) hits++;
+                    }
+                  }
+                  if (maxP >= minP && maxP - minP < 140) score += 25;
+                  score += Math.min(hits * 4, 40);
+                } else {
+                  const tok = tokens[0];
+                  let cnt = 0;
+                  let pos = 0;
+                  while (cnt < 10) {
+                    pos = n.indexOf(tok, pos);
+                    if (pos < 0) break;
+                    cnt++;
+                    pos += tok.length;
+                  }
+                  score += Math.min(cnt * 4, 40);
+                }
+              } else if (expandedGroups.some(g => g.length > 1) && expandedGroups.every(g => g.some(alt => n.includes(alt)))) {
+                score = 12;
+              } else {
+                continue;
+              }
+              fullTextScored.push({ slug, page: p.page_number, printed: p.printed_page, text: p.text, score });
+            }
           }
+          fullTextScored.sort((a, b) => b.score - a.score);
         }
+        const fullTextTotal = fullTextScored.length;
+        const fullTextMatches = fullTextScored.slice(0, matanResultLimit).map(m => ({
+          slug: m.slug,
+          page: m.page,
+          printed: m.printed,
+          snippet: buildSmartSnippet(m.text, qRaw, expandedGroups)
+        }));
 
         const totalShown = Math.min(matches.length, searchResultLimit);
+        const totalBooks = APP_DATA.meta.total_books || APP_DATA.books.length;
+        const totalPagesFmt = (APP_DATA.meta.total_pages || 0).toLocaleString();
         const canFetchOnline = canUseRelativeHttp || !!state.baseUrl;
         let ftHint = '';
-        if (state.searchFullText && loadedBookCount < APP_DATA.books.length) {
+        if (state.searchFullText && loadedBookCount < totalBooks) {
           if (canFetchOnline) {
-            ftHint = fullTextLoading
-              ? `<span class="font-semibold" style="color:var(--accent)">${ur ? 'مکمل متن لوڈ ہو رہا ہے...' : 'Indexing full text...'}</span>`
-              : `<button id="btnIndexFullTextOnline" type="button" class="px-2.5 py-1 rounded-lg accent-soft border font-semibold">${ur ? `تمام 90 جلدوں کا متن لوڈ کریں (${loadedBookCount}/19)` : `Index All 19 Books (${loadedBookCount}/19)`}</button>`;
+            ftHint = (fullTextLoading || matanLoading)
+              ? `<span class="font-semibold" style="color:var(--accent)">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ ہو رہا ہے...` : `Downloading all ${totalBooks} books' text...`}</span>`
+              : `<button id="btnIndexFullTextOnline" type="button" class="px-2.5 py-1 rounded-lg accent-soft border font-semibold">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ کریں (${loadedBookCount}/${totalBooks})` : `Index All ${totalBooks} Books (${loadedBookCount}/${totalBooks})`}</button>`;
           } else if (!localFiles.connected) {
-            ftHint = `<span class="text-amber-600 font-medium">${ur ? 'مکمل 3,610 صفحات کے متن کے لیے مکتبہ فولڈر جوڑیں' : 'Mount local folder for full 3,610-page text search'}</span>`;
+            ftHint = `<span class="text-amber-600 font-medium">${ur ? `مکمل ${totalPagesFmt} صفحات کے متن کے لیے مکتبہ فولڈر جوڑیں` : `Mount local folder for full ${totalPagesFmt}-page text search`}</span>`;
           }
         }
         document.getElementById('searchMeta').innerHTML = `
-          <span>${ur ? `${matches.length} میں سے ${totalShown} عنوانات` : `Showing ${totalShown} of ${matches.length} TOC headings`}${state.searchFullText && tokens.length ? (ur ? ` + ${fullTextMatches.length} صفحہ نتائج` : ` + ${fullTextMatches.length} page text matches`) : ''}</span>
+          <span>${ur ? `${matches.length} میں سے ${totalShown} عنوانات` : `Showing ${totalShown} of ${matches.length} TOC headings`}${state.searchFullText && tokens.length ? (ur ? ` + ${fullTextTotal} صفحہ نتائج` : ` + ${fullTextTotal} page text matches`) : ''}</span>
           ${ftHint}
         `;
         const idxBtn = document.getElementById('btnIndexFullTextOnline');
@@ -2025,7 +2266,7 @@
         let html = '';
 
         if (fullTextMatches.length > 0) {
-          html += `<div class="col-span-full text-xs font-bold uppercase tracking-wider ink-muted pt-1">${ur ? `صفحات کے متن میں نتائج (${fullTextMatches.length})` : `Page Text Matches (${fullTextMatches.length})`}</div>`;
+          html += `<div class="col-span-full text-xs font-bold uppercase tracking-wider ink-muted pt-1">${ur ? `صفحات کے متن میں نتائج (${fullTextMatches.length} / ${fullTextTotal})` : `Page Text Matches (${fullTextMatches.length} of ${fullTextTotal})`}</div>`;
           html += fullTextMatches.map(m => {
             const b = booksBySlug[m.slug];
             return `
@@ -2034,10 +2275,13 @@
                   <span class="font-semibold truncate" style="color:var(--accent)">${escHtml(getBookTitle(b))}</span>
                   <span class="px-2 py-0.5 rounded-md elevated ink-muted shrink-0">PDF p. ${m.page}</span>
                 </div>
-                <p class="text-xs ink-secondary mt-1.5 line-clamp-3 ${b.direction === 'rtl' ? 'font-urdu' : ''}" dir="${b.direction}">${highlightMatch(m.snippet, qRaw)}...</p>
+                <p class="text-xs ink-secondary mt-1.5 line-clamp-3 ${b.direction === 'rtl' ? 'font-urdu' : ''}" dir="${b.direction}">${highlightMatch(m.snippet, qRaw, synHighlightTerms)}</p>
               </button>
             `;
           }).join('');
+          if (fullTextTotal > matanResultLimit) {
+            html += `<div class="col-span-full flex justify-center pt-1"><button id="btnLoadMoreMatan" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید صفحہ نتائج دکھائیں (${fullTextTotal - matanResultLimit} باقی)` : `Show More Text Matches (${fullTextTotal - matanResultLimit} remaining)`}</button></div>`;
+          }
         }
 
         if (!matches.length && !fullTextMatches.length) {
@@ -2074,10 +2318,22 @@
           btn.addEventListener('click', () => {
             playSfx('click');
             if (qRaw) saveRecentSearch(qRaw);
+            const jumpSyns = [];
+            expandedGroups.forEach(g => { for (let i = 1; i < g.length; i++) jumpSyns.push(g[i]); });
+            state.activeHighlightQuery = qRaw || '';
+            state.activeHighlightSyns = qRaw ? jumpSyns : [];
             if (btn.dataset.jumpMode) state.readerMode = btn.dataset.jumpMode;
             openReader(btn.dataset.jumpSlug, parseInt(btn.dataset.jumpPage, 10) || 1);
           });
         });
+        const moreMatanBtn = document.getElementById('btnLoadMoreMatan');
+        if (moreMatanBtn) {
+          moreMatanBtn.addEventListener('click', () => {
+            playSfx('click');
+            matanResultLimit += 60;
+            renderSearch();
+          });
+        }
         const moreBtn = document.getElementById('btnLoadMoreSearch');
         if (moreBtn) {
           moreBtn.addEventListener('click', () => {
@@ -2418,6 +2674,8 @@
       function closeReader() {
         state.readerOpen = false;
         state.readerImmersive = false;
+        state.activeHighlightQuery = '';
+        state.activeHighlightSyns = [];
         if (currentFullscreenElement()) {
           try {
             if (document.exitFullscreen) document.exitFullscreen();
@@ -2614,6 +2872,9 @@
           if (loaded && loaded.pages && loaded.pages[pnum - 1]) {
             pageText = loaded.pages[pnum - 1].text || '';
             isFullLoaded = true;
+          } else if (matanIndex[slug]) {
+            const mp = matanIndex[slug].find(x => x.page_number === pnum);
+            if (mp) { pageText = mp.text || ''; isFullLoaded = true; }
           } else {
             const exact = (APP_DATA.samples[slug] || []).find(s => s.page === pnum);
             if (exact) pageText = exact.text;
@@ -2628,8 +2889,8 @@
               ${headingsHere.length ? `
                 <div class="pb-3 border-b space-y-1" style="border-color:var(--border-subtle)">
                   ${headingsHere.map(h => `
-                    <div class="font-urdu text-lg font-bold" dir="rtl">${escHtml(h.ur)}</div>
-                    <div class="text-xs opacity-75" dir="ltr">${escHtml(h.en)} &bull; ${escHtml(h.ru)}</div>
+                    <div class="font-urdu text-lg font-bold" dir="rtl">${state.activeHighlightQuery ? highlightMatch(h.ur, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ur)}</div>
+                    <div class="text-xs opacity-75" dir="ltr">${state.activeHighlightQuery ? highlightMatch(h.en, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.en)} &bull; ${state.activeHighlightQuery ? highlightMatch(h.ru, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ru)}</div>
                   `).join('')}
                 </div>
               ` : ''}
@@ -2645,7 +2906,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
                   </button>
                 </div>
-                <div class="whitespace-pre-wrap leading-loose break-words ${textFontCls}" dir="${b.direction}" style="font-size:${fontSizePx}px">${escHtml(pageText)}</div>
+                <div id="readerMatanBody" class="whitespace-pre-wrap leading-loose break-words ${textFontCls}" dir="${b.direction}" style="font-size:${fontSizePx}px">${state.activeHighlightQuery ? highlightMatch(pageText, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(pageText)}</div>
               ` : `
                 <div class="py-8 text-center space-y-3">
                   <p class="text-sm font-semibold">${isFullLoaded ? (ur ? 'اس صفحے پر تحریری متن موجود نہیں (سرورق یا خالی صفحہ)۔' : 'This page has no extracted body text (cover or blank page).') : (ur ? 'تمام ' + b.page_count + ' صفحات کا یونیکوڈ متن لوڈ کرنے کے لیے maktaba فولڈر جوڑیں۔' : 'Connect your extracted maktaba/ folder to load full Unicode text for all ' + b.page_count + ' pages.')}</p>
@@ -2656,6 +2917,12 @@
           `;
           const copyBtn = document.getElementById('btnCopyPageText');
           if (copyBtn) copyBtn.addEventListener('click', () => copyText(pageText, ur ? 'صفحہ کا متن کاپی ہو گیا' : 'Page text copied'));
+          if (state.activeHighlightQuery) {
+            const firstHl = stage.querySelector('#readerMatanBody mark.hl, mark.hl');
+            if (firstHl && firstHl.scrollIntoView) {
+              setTimeout(() => { try { firstHl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 60);
+            }
+          }
           const dlBtn = document.getElementById('btnDownloadPageText');
           if (dlBtn) dlBtn.addEventListener('click', () => downloadBlob(`${slug}_page_${pnum}.txt`, pageText, 'text/plain;charset=utf-8'));
           const betaInfoBtn = document.getElementById('btnTextBetaInfo');
@@ -4290,6 +4557,7 @@
       renderDownloadManager();
       window.requestAnimationFrame(() => mobileChrome.measure());
       scheduleAutoDownloadDefaultBook();
+      scheduleAutoLoadMatan();
 
 
 
