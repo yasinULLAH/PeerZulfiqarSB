@@ -24,14 +24,19 @@
     #gprogTop .gprog-track{height:100%;overflow:hidden;position:relative}
     #gprogTop .gprog-bar{height:100%;width:0%;background:var(--accent,#0f766e);border-radius:0 2px 2px 0;transition:width .2s linear}
     #gprogTop.ind .gprog-bar{width:34%;animation:bs-slide 1.05s ease-in-out infinite}
-    #gprogChip{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:var(--bg-surface,#ffffff);border:1px solid var(--border-subtle,#e2e8f0);box-shadow:var(--shadow-md,0 6px 18px rgba(15,23,42,.08));opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:calc(100vw - 24px)}
-    #gprogChip.on{opacity:1}
-    #gprogChip .gp-label{font-size:11px;font-weight:600;color:var(--text-secondary,#475569);max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    #gprogChip .gp-barwrap{width:120px;height:4px;border-radius:999px;background:var(--bg-elevated,#f1f5f9);overflow:hidden;flex-shrink:0;position:relative}
-    #gprogChip .gp-bar{display:block;height:100%;width:0%;background:var(--accent,#0f766e);border-radius:999px;transition:width .2s linear}
+    #gprogChip{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--bg-surface,#ffffff);border:1px solid var(--border-subtle,#e2e8f0);box-shadow:var(--shadow-md,0 6px 18px rgba(15,23,42,.08));opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:calc(100vw - 20px)}
+    #gprogChip.on{opacity:1;pointer-events:auto}
+    #gprogChip .gp-label{font-size:11px;font-weight:700;color:var(--text-primary,#0f172a);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #gprogChip .gp-barwrap{width:88px;height:5px;border-radius:999px;background:var(--bg-elevated,#f1f5f9);overflow:hidden;flex-shrink:0;position:relative}
+    #gprogChip .gp-bar{display:block;height:100%;width:0%;background:var(--accent,#0f766e);border-radius:999px;transition:width .18s linear}
     #gprogChip .gp-bar.gp-ind{width:34%;animation:bs-slide 1.05s ease-in-out infinite}
-    #gprogChip .gp-pct{font-size:11px;font-weight:700;color:var(--accent,#0f766e);min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
-    #gprogChip .gp-meta{font-size:10px;color:var(--text-muted,#526074);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+    #gprogChip .gp-pct{font-size:11px;font-weight:700;color:var(--accent,#0f766e);min-width:32px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+    #gprogChip .gp-meta{font-size:10px;color:var(--text-muted,#526074);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw;direction:ltr}
+    #gprogChip .gp-cancel{display:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-elevated,#f1f5f9);color:var(--text-secondary,#475569);align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;font-size:12px;line-height:1}
+    #gprogChip.cancellable .gp-cancel{display:inline-flex}
+    #gprogChip .gp-cancel:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+    @media (max-width: 480px){#gprogChip{flex-wrap:wrap;border-radius:16px;padding:8px 12px;justify-content:center;gap:6px 8px}#gprogChip .gp-barwrap{width:96px}#gprogChip .gp-meta{max-width:78vw;width:100%;text-align:center}}
+    @media (min-width: 1024px){#gprogChip{bottom:24px}#gprogChip .gp-barwrap{width:130px}}
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
@@ -64,17 +69,24 @@
         if (st.phase === 'prepare') {
           bar.classList.add('bs-ind');
           bar.style.width = '';
-          if (stats) stats.textContent = '';
+          if (stats) {
+            var isEn = false;
+            try { isEn = JSON.parse(localStorage.getItem('khutbaat_faqeer_uiLang') || '"ur"') === 'en'; } catch (e) {}
+            stats.textContent = isEn ? 'Preparing 90 books & 17,184 TOC entries…' : '90 کتب اور 17,184 عنوانات تیار ہو رہے ہیں…';
+          }
           return;
         }
         if (st.total > 0 && st.received > 0) {
-          var pct = Math.min(99, Math.round(st.received * 100 / st.total));
+          var denom = Math.max(st.total, st.received);
+          var pct = Math.min(99, Math.round(st.received * 100 / denom));
+          bar.classList.remove('bs-ind');
           bar.style.width = pct + '%';
           if (stats) {
             var secs = (Date.now() - st.startTs) / 1000;
-            var rate = secs > 0.5 ? st.received / secs : 0;
-            var eta = rate > 2048 ? Math.max(1, Math.round((st.total - st.received) / rate)) : 0;
-            stats.textContent = pct + '% • ' + mb(st.received) + ' / ' + mb(st.total) + (eta ? ' • ~' + eta + 's' : '');
+            var rate = secs > 0.4 ? st.received / secs : 0;
+            var eta = rate > 2048 && denom > st.received ? Math.max(1, Math.round((denom - st.received) / rate)) : 0;
+            var spd = rate > 0 ? ' • ' + (rate / 1048576).toFixed(1) + ' MB/s' : '';
+            stats.textContent = pct + '% • ' + mb(st.received) + ' / ' + mb(denom) + spd + (eta ? ' • ~' + eta + 's' : '');
           }
         }
       }
@@ -87,8 +99,11 @@
       }
       function runPayload(code) {
         st.phase = 'prepare';
-        try { (new Function(code))(); }
-        catch (e) { fallbackScript(); }
+        tick();
+        setTimeout(function () {
+          try { (new Function(code))(); }
+          catch (e) { fallbackScript(); }
+        }, 16);
       }
       if (!window.fetch || !window.TextDecoder) { fallbackScript(); return; }
       fetch('./app_data.js', { cache: 'default' }).then(function (res) {
@@ -146,7 +161,8 @@
       --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
       --ease-m3: cubic-bezier(0.2, 0, 0, 1);
       --font-urdu: 'Calibri', 'Segoe UI', 'Noto Naskh Arabic', Tahoma, sans-serif;
-      --urdu-lh: 1.82;
+      --urdu-lh: 1.88;
+      --matan-lh-scale: 1;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
@@ -523,8 +539,371 @@
     }
     .dl-row { transition: background-color 0.14s ease; }
     .dl-row:hover { background: var(--bg-elevated); }
-    .offline-chip { background: rgba(15, 118, 110, 0.14); color: var(--accent); border: 1px solid var(--accent-border); backdrop-filter: blur(6px); }
+    .offline-chip { background: rgba(15, 118, 110, 0.14); color: var(--accent); border: 1px solid var(--accent-border); }
     html[data-theme="dark"] .offline-chip { background: rgba(20, 184, 166, 0.22); }
+    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.3); }
+    .h-\[86px\] { height: 86px; }
+    .max-h-60 { max-height: 15rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .min-w-\[46px\] { min-width: 46px; }
+    .min-w-\[150px\] { min-width: 150px; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:underline:hover { text-decoration: underline; }
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:w-auto { width: auto; }
+      .sm\:max-w-xs { max-width: 20rem; }
+      .sm\:max-w-sm { max-width: 24rem; }
+      .sm\:max-w-md { max-width: 28rem; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-none { flex: none; }
+      .lg\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+    .bidi-iso { unicode-bidi: isolate; direction: ltr; display: inline-block; font-variant-numeric: tabular-nums; }
+    .books-grid-cards > .book-card:nth-child(n+9),
+    .books-grid-list > .book-card:nth-child(n+7),
+    .search-results-grid > .search-hit-item:nth-child(n+9),
+    #detailTocList > .toc-row-btn:nth-child(n+16),
+    #dlBookChecklist > .dl-row:nth-child(n+16) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
+    }
+    .books-grid-list > .book-card:nth-child(n+7) { contain-intrinsic-size: auto 112px; }
+    .search-results-grid > .search-hit-item:nth-child(n+9) { contain-intrinsic-size: auto 148px; }
+    #detailTocList > .toc-row-btn:nth-child(n+16) { contain-intrinsic-size: auto 84px; }
+    #dlBookChecklist > .dl-row:nth-child(n+16) { contain-intrinsic-size: auto 54px; }
+    #readerOverlay, .m3-dialog-card, #tocDrawer > div { contain: layout style paint; }
+    #readerStage, .m3-dialog-backdrop, .m3-dialog-card, #tocDrawer, #drawerTocList { overscroll-behavior: contain; }
+    @media (max-width: 767.98px) {
+      .surface-glass { backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); }
+      .sheet-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(15, 23, 42, 0.58); }
+      .card-bm-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      #topBar, #mobileBottomNav { will-change: transform; }
+      #readerTitle { font-size: 0.82rem; }
+      #readerSub { font-size: 0.68rem; }
+    }
+    @media (min-width: 768px) and (max-width: 1023.98px) {
+      #desktopSidebar #btnSidebarConnect { padding-inline: 0.5rem; }
+      #desktopSidebar #btnSidebarConnect svg { margin: 0; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-info-card { max-width: 100%; }
+      .detail-cover-wrap { width: 132px; }
+      .view-shell { padding: 16px 20px 34px; }
+    }
+    @media (max-width: 420px) {
+      #topBar .h-\[56px\] { padding-inline: 8px; gap: 6px; }
+      #topBarTitle { font-size: 0.82rem; }
+      #readerOverlay .h-14 { padding-inline: 6px; gap: 4px; }
+      #readerOverlay .h-14 .w-9 { width: 34px; height: 34px; }
+      #btnModeScan, #btnModeText { padding-inline: 7px; font-size: 11px; }
+      .reader-paper-card { padding: 14px 12px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    #readerBottomInner[dir="rtl"] #btnQuickFirst svg,
+    #readerBottomInner[dir="rtl"] #btnQuickLast svg { transform: scaleX(-1); }
+    .reader-paper-card {
+      max-width: 820px;
+      width: 100%;
+      margin-inline: auto;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-subtle);
+      padding: 20px 18px;
+    }
+    @media (min-width: 640px) { .reader-paper-card { padding: 28px 34px; } }
+    @media (min-width: 1024px) { .reader-paper-card { padding: 34px 44px; } }
+    .reader-paper-sepia { background: #fbf4e4; color: #2b2116; border-color: #e6d7b9 !important; }
+    .reader-paper-dark { background: #0f172a; color: #e5e7eb; border-color: #233044 !important; }
+    .matan-meta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+      font-size: 0.72rem;
+      opacity: 0.84;
+    }
+    .matan-meta-book { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .matan-meta-pills { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+    .matan-meta-pill { padding: 2px 8px; border-radius: 999px; background: rgba(15, 118, 110, 0.11); color: var(--accent); font-weight: 700; font-size: 0.68rem; }
+    .reader-paper-sepia .matan-meta-pill { background: rgba(180, 83, 9, 0.11); color: #92400e; }
+    .reader-paper-dark .matan-meta-pill { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
+    .matan-toc-banner {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(15, 118, 110, 0.06);
+      border-inline-start: 4px solid var(--accent);
+    }
+    .reader-paper-dark .matan-toc-banner { background: rgba(20, 184, 166, 0.09); border-inline-start-color: #14b8a6; }
+    .reader-paper-sepia .matan-toc-banner { background: rgba(180, 83, 9, 0.07); border-inline-start-color: #b45309; }
+    .matan-toc-h { font-weight: 800; line-height: 1.5; text-wrap: balance; margin: 0; }
+    .matan-toc-h1 { font-size: 1.28em; }
+    .matan-toc-h2 { font-size: 1.12em; }
+    .matan-toc-h3 { font-size: 1.02em; }
+    .matan-toc-sub { font-size: 0.76rem; opacity: 0.74; margin-top: 4px; line-height: 1.45; }
+    .matan-running-head {
+      text-align: center;
+      font-size: 0.76em;
+      font-weight: 600;
+      opacity: 0.62;
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+      border-bottom: 1px dashed rgba(100, 116, 139, 0.28);
+      letter-spacing: 0.01em;
+    }
+    .matan-body {
+      max-width: 72ch;
+      margin-inline: auto;
+      line-height: calc(var(--urdu-lh) * var(--matan-lh-scale));
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .matan-body.matan-plain { white-space: pre-wrap; max-width: none; }
+    .matan-bismillah {
+      text-align: center;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.38em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.6em auto 0.9em;
+      padding: 0.35em 1em;
+      position: relative;
+      letter-spacing: 0.01em;
+    }
+    .reader-paper-sepia .matan-bismillah { color: #92400e; }
+    .reader-paper-dark .matan-bismillah { color: #5eead4; }
+    .matan-bismillah::after {
+      content: '';
+      display: block;
+      width: 110px;
+      height: 2px;
+      margin: 0.45em auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.45;
+    }
+    .matan-h1 {
+      font-size: 1.42em;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+      margin: 0.95em 0 0.5em;
+      color: var(--accent);
+      text-wrap: balance;
+    }
+    .reader-paper-sepia .matan-h1 { color: #78350f; }
+    .reader-paper-dark .matan-h1 { color: #5eead4; }
+    .matan-h2 {
+      font-size: 1.2em;
+      font-weight: 800;
+      line-height: 1.52;
+      margin: 1.15em 0 0.5em;
+      padding: 0.34em 0.74em;
+      border-inline-start: 4px solid var(--accent);
+      background: rgba(15, 118, 110, 0.07);
+      border-radius: 0 10px 10px 0;
+      text-wrap: balance;
+    }
+    .matan-body[dir="rtl"] .matan-h2 { border-radius: 10px 0 0 10px; }
+    .reader-paper-sepia .matan-h2 { border-inline-start-color: #b45309; background: rgba(180, 83, 9, 0.08); color: #451a03; }
+    .reader-paper-dark .matan-h2 { border-inline-start-color: #14b8a6; background: rgba(20, 184, 166, 0.11); color: #f0fdfa; }
+    .matan-h3 {
+      font-size: 1.07em;
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 0.95em 0 0.35em;
+      color: var(--accent-hover);
+      display: flex;
+      align-items: baseline;
+      gap: 0.45em;
+      text-wrap: balance;
+    }
+    .matan-h3::before { content: '◆'; font-size: 0.62em; color: var(--accent); flex-shrink: 0; }
+    .reader-paper-sepia .matan-h3 { color: #92400e; }
+    .reader-paper-sepia .matan-h3::before { color: #b45309; }
+    .reader-paper-dark .matan-h3 { color: #99f6e4; }
+    .reader-paper-dark .matan-h3::before { color: #2dd4bf; }
+    .matan-p { margin: 0 0 0.88em; text-wrap: pretty; font-size: 1em; }
+    .matan-p-lead { font-weight: 500; }
+    .matan-ayah-block {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.24em;
+      font-weight: 700;
+      line-height: 2.05;
+      text-align: center;
+      margin: 0.95em 0;
+      padding: 0.7em 1.05em;
+      border-radius: 14px;
+      background: rgba(15, 118, 110, 0.07);
+      border: 1px solid rgba(15, 118, 110, 0.24);
+      color: #0b4f4b;
+      direction: rtl;
+    }
+    .reader-paper-sepia .matan-ayah-block { background: rgba(180, 83, 9, 0.08); border-color: rgba(180, 83, 9, 0.25); color: #5c2a07; }
+    .reader-paper-dark .matan-ayah-block { background: rgba(20, 184, 166, 0.12); border-color: rgba(45, 212, 191, 0.28); color: #99f6e4; }
+    .matan-ayah-inline {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.13em;
+      font-weight: 700;
+      color: #0f5d56;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: rgba(15, 118, 110, 0.07);
+    }
+    .reader-paper-sepia .matan-ayah-inline { color: #7c2d12; background: rgba(180, 83, 9, 0.09); }
+    .reader-paper-dark .matan-ayah-inline { color: #5eead4; background: rgba(20, 184, 166, 0.14); }
+    .matan-quote-ar {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-style: italic;
+      font-weight: 600;
+      background: rgba(180, 83, 9, 0.07);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .reader-paper-dark .matan-quote-ar { background: rgba(245, 158, 11, 0.15); color: #fde68a; }
+    .matan-blockquote {
+      margin: 0.9em 0;
+      padding: 0.68em 1em;
+      border-inline-start: 3px solid #b45309;
+      background: rgba(180, 83, 9, 0.06);
+      border-radius: 10px;
+      font-style: italic;
+    }
+    .reader-paper-dark .matan-blockquote { border-inline-start-color: #f59e0b; background: rgba(245, 158, 11, 0.09); }
+    .matan-verse {
+      margin: 0.85em auto;
+      padding: 0.62em 1em;
+      max-width: 92%;
+      text-align: center;
+      font-style: italic;
+      border-top: 1px solid rgba(100, 116, 139, 0.22);
+      border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+      border-radius: 4px;
+      line-height: 2.05;
+      opacity: 0.92;
+    }
+    .matan-verse-line { margin: 0.14em 0; }
+    .matan-cite { font-size: 0.86em; font-style: italic; opacity: 0.72; font-weight: 500; }
+    .matan-honorific { font-weight: 600; color: var(--accent-hover); }
+    .reader-paper-sepia .matan-honorific { color: #92400e; }
+    .reader-paper-dark .matan-honorific { color: #5eead4; }
+    .matan-salutation {
+      font-style: italic;
+      font-weight: 600;
+      text-align: end;
+      margin: 0.9em 0 0.2em;
+      padding-top: 0.6em;
+      border-top: 1px dashed rgba(100, 116, 139, 0.26);
+      opacity: 0.86;
+    }
+    .matan-meta-card {
+      text-align: center;
+      padding: 1.25em 1em;
+      margin: 0.75em 0;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      background: rgba(15, 118, 110, 0.045);
+    }
+    .reader-paper-sepia .matan-meta-card { border-color: rgba(180, 83, 9, 0.25); background: rgba(180, 83, 9, 0.05); }
+    .reader-paper-dark .matan-meta-card { border-color: rgba(45, 212, 191, 0.28); background: rgba(20, 184, 166, 0.08); }
+    .matan-meta-title { font-size: 1.52em; font-weight: 800; color: var(--accent); line-height: 1.45; margin: 0.25em 0; text-wrap: balance; }
+    .reader-paper-sepia .matan-meta-title { color: #78350f; }
+    .reader-paper-dark .matan-meta-title { color: #5eead4; }
+    .matan-meta-subtitle { font-size: 1.04em; font-style: italic; opacity: 0.82; margin: 0.2em 0 0.6em; }
+    .matan-meta-author { font-size: 1.08em; font-weight: 700; margin: 0.35em 0; }
+    .matan-meta-footer {
+      font-size: 0.84em;
+      opacity: 0.74;
+      margin-top: 0.8em;
+      padding-top: 0.6em;
+      border-top: 1px solid rgba(100, 116, 139, 0.2);
+      line-height: 1.65;
+    }
+    .matan-toc-list {
+      margin: 0.6em 0;
+      border: 1px solid rgba(100, 116, 139, 0.2);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .matan-toc-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px dashed rgba(100, 116, 139, 0.2);
+      transition: background-color 0.14s ease;
+    }
+    .matan-toc-item:last-child { border-bottom: 0; }
+    .matan-toc-item:hover { background: rgba(15, 118, 110, 0.06); }
+    .matan-toc-item-title { flex: 1; min-width: 0; font-weight: 600; line-height: 1.55; }
+    .matan-toc-item-dots { flex: 0 1 28px; border-bottom: 1px dotted rgba(100, 116, 139, 0.4); margin-bottom: 4px; display: none; }
+    @media (min-width: 560px) { .matan-toc-item-dots { display: block; } }
+    .matan-toc-item-pg {
+      flex-shrink: 0;
+      font-size: 0.8em;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    .reader-paper-sepia .matan-toc-item-pg { background: rgba(180, 83, 9, 0.12); color: #92400e; }
+    .reader-paper-dark .matan-toc-item-pg { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+    .matan-qa-label { font-weight: 800; color: var(--accent); margin-inline-end: 6px; }
+    .reader-paper-dark .matan-qa-label { color: #5eead4; }
+    .matan-foot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(100, 116, 139, 0.2);
+      font-size: 0.72rem;
+      opacity: 0.74;
+    }
+    .matan-preview-notice {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+    .inline-prog-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .inline-prog-track { height: 6px; border-radius: 999px; background: rgba(15, 118, 110, 0.18); overflow: hidden; }
+    .inline-prog-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.16s linear; }
+    .inline-prog-fill.ind { width: 34%; animation: bs-slide 1.05s ease-in-out infinite; }
+    .dl-cancel-btn { color: #dc2626; border-color: rgba(248, 113, 113, 0.55); }
+    .dl-cancel-btn:hover { background: rgba(239, 68, 68, 0.1); }
+    .reader-opts-select { min-height: 32px; }
+    .toc-row-btn:focus-visible, .book-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .book-card { cursor: pointer; }
   </style>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
@@ -540,7 +919,7 @@
     <div class="bs-spin"></div>
   </div>
   <div id="gprogTop" aria-hidden="true"><div class="gprog-track"><div id="gprogTopBar" class="gprog-bar"></div></div></div>
-  <div id="gprogChip" aria-hidden="true"><span id="gprogLabel" class="gp-label" dir="auto"></span><span class="gp-barwrap"><span id="gprogChipBar" class="gp-bar"></span></span><span id="gprogPct" class="gp-pct"></span><span id="gprogMeta" class="gp-meta"></span></div>
+  <div id="gprogChip" role="status" aria-live="polite"><span id="gprogLabel" class="gp-label" dir="auto"></span><span class="gp-barwrap"><span id="gprogChipBar" class="gp-bar"></span></span><span id="gprogPct" class="gp-pct"></span><button id="gprogCancel" type="button" class="gp-cancel" aria-label="Cancel" title="Cancel">✕</button><span id="gprogMeta" class="gp-meta"></span></div>
   <div id="app" class="app-shell">
     <!-- Tablet Material 3 Navigation Rail & Desktop Collapsible Drawer -->
     <aside id="desktopSidebar" class="hidden lg:flex flex-col surface border-r sidebar-rail shrink-0 z-20">
@@ -685,6 +1064,7 @@
                 <button id="btnDlArchiveSelected" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold accent-soft border">Download Selected (.zip)</button>
                 <button id="btnDlArchiveAll" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border surface ink-primary hover-row">Download All (.zip)</button>
                 <button id="btnDlRemoveOffline" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10">Remove Offline Copies</button>
+                <button id="btnDlCancelBatch" type="button" class="hidden h-9 px-3.5 rounded-xl text-xs font-semibold border dl-cancel-btn">Cancel</button>
                 <button id="btnDlToggleList" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-secondary hover-row ms-auto">Show Books</button>
               </div>
               <div id="dlBookChecklist" class="hidden max-h-60 overflow-y-auto rounded-xl border divide-subtle" style="border-color:var(--border-subtle)"></div>
@@ -762,6 +1142,7 @@
             <div id="searchMeta" class="text-xs ink-muted flex items-center justify-between flex-wrap gap-2"></div>
           </div>
 
+          <div id="searchProgressBox" class="hidden"></div>
           <div id="searchResults" class="search-results-grid"></div>
         </section>
 
@@ -898,8 +1279,8 @@
               <div id="offlineCacheCard" class="hidden rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div class="min-w-0 flex-1">
-                    <h2 class="text-base font-bold ink-primary">Keep the Whole Library Offline</h2>
-                    <p class="text-xs ink-secondary mt-1">Download every page scan and book file once, so the complete library keeps working with no internet at all. About 285 MB of free storage is needed. Pages you open are always saved automatically.</p>
+                    <h2 id="offlineCacheTitle" class="text-base font-bold ink-primary" data-i18n="settings_offline_all_title">Keep the Whole Library Offline</h2>
+                    <p id="offlineCacheDesc" class="text-xs ink-secondary mt-1" data-i18n="settings_offline_all_sub">Download every page scan and book file once, so the complete library keeps working with no internet at all. About 1.44 GB of free storage is needed. Pages you open are always saved automatically.</p>
                   </div>
                   <span id="offlineCacheStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full elevated ink-muted shrink-0">Idle</span>
                 </div>
@@ -1045,6 +1426,12 @@
           <button id="btnZoomIn" type="button" aria-label="Zoom in" class="w-8 h-8 rounded-md border surface font-bold flex items-center justify-center">+</button>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <button id="btnToggleMatanRich" type="button" class="h-8 px-2.5 rounded-md border surface ink-primary font-semibold">Rich Text: On</button>
+          <select id="selectMatanSpacing" aria-label="Line spacing" class="reader-opts-select h-8 px-2 rounded-md border surface ink-primary text-xs font-semibold focus:outline-none">
+            <option value="compact">Compact</option>
+            <option value="normal">Normal</option>
+            <option value="spacious">Spacious</option>
+          </select>
           <button id="btnToggleNightInvert" type="button" class="h-8 px-2.5 rounded-md border surface ink-primary font-semibold">Night Scan Invert: Off</button>
           <select id="selectUrduFontReader" aria-label="Urdu Font" class="h-8 px-2 rounded-md border surface ink-primary text-xs font-semibold focus:outline-none max-w-[180px]">
             <option value="calibri">Calibri (Default)</option>
@@ -1121,7 +1508,7 @@
     </div>
 
     <!-- In-Reader TOC Drawer -->
-    <div id="tocDrawer" data-modal-backdrop class="hidden fixed inset-0 z-50 flex justify-end sheet-backdrop">
+    <div id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="tocDrawerTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 flex justify-end sheet-backdrop">
       <div class="w-[88vw] max-w-md surface h-full flex flex-col shadow-2xl safe-top safe-bottom">
         <div class="h-14 px-4 border-b flex items-center justify-between gap-2 shrink-0" style="border-color:var(--border-subtle)">
           <div id="tocDrawerTitle" class="font-bold text-sm ink-primary truncate">Table of Contents (4 Languages)</div>
@@ -1137,7 +1524,7 @@
     </div>
 
     <!-- Study Note Modal -->
-    <div id="noteModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-md max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="noteModalTitle" class="text-sm font-bold ink-primary truncate">Study Note</h3>
@@ -1157,7 +1544,7 @@
     </div>
 
     <!-- Citation & Share Modal -->
-    <div id="citeModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="citeModal" role="dialog" aria-modal="true" aria-labelledby="citeModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-md max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="citeModalTitle" class="text-sm font-bold ink-primary">Scholarly Citation</h3>
@@ -1170,7 +1557,7 @@
     </div>
 
     <!-- Direct Page Jump Modal -->
-    <div id="jumpModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="jumpModal" role="dialog" aria-modal="true" aria-labelledby="jumpModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-xs max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <h3 id="jumpModalTitle" class="text-sm font-bold ink-primary">Jump to Page</h3>
         <div class="flex gap-1 p-1 rounded-xl elevated text-xs font-semibold">
@@ -1187,7 +1574,7 @@
     </div>
 
     <!-- Keyboard Shortcuts Modal -->
-    <div id="shortcutsModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-sm max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="shortcutsModalTitle" class="text-sm font-bold ink-primary">Keyboard Shortcuts</h3>
@@ -1206,7 +1593,7 @@
       </div>
     </div>
 
-    <div id="betaDisclaimerModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="betaDisclaimerModal" role="dialog" aria-modal="true" aria-labelledby="betaDisclaimerTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-sm surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="betaDisclaimerTitle" class="text-sm font-bold ink-primary">Beta Disclaimer</h3>
@@ -1223,10 +1610,10 @@
     </div>
 
     <!-- In-Page Confirmation Modal -->
-    <div id="confirmModal" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
+    <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
       <div class="m3-dialog-card sm:max-w-sm max-h-[90dvh] overflow-y-auto surface border space-y-4">
-        <h3 class="text-base font-bold ink-primary">Clear Saved Bookmarks, Notes &amp; History?</h3>
-        <p class="text-xs ink-secondary">This removes all bookmarked books, bookmarked pages, study notes, and reading progress stored in this browser.</p>
+        <h3 id="confirmModalTitle" class="text-base font-bold ink-primary">Clear Saved Bookmarks, Notes &amp; History?</h3>
+        <p id="confirmModalBody" class="text-xs ink-secondary">This removes all bookmarked books, bookmarked pages, study notes, and reading progress stored in this browser.</p>
         <div class="flex justify-end gap-2">
           <button id="btnCancelClear" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-secondary">Cancel</button>
           <button id="btnConfirmClear" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold bg-red-600 text-white hover:bg-red-700">Clear All</button>
@@ -1267,9 +1654,44 @@
 
       const IDB_NAME = 'khutbaat_faqeer_offline_v1';
       const IDB_STORE = 'files';
+      const MAX_MEM_OFFLINE = 24;
+      const MAX_OFFLINE_URLS = 16;
       const memOfflineFiles = new Map();
       const offlineUrls = {};
+      const offlineUrlOrder = [];
       let offlineDbPromise = null;
+
+      function memOfflineSet(key, blob) {
+        if (memOfflineFiles.has(key)) memOfflineFiles.delete(key);
+        memOfflineFiles.set(key, blob);
+        while (memOfflineFiles.size > MAX_MEM_OFFLINE) {
+          const oldest = memOfflineFiles.keys().next().value;
+          if (oldest === undefined) break;
+          memOfflineFiles.delete(oldest);
+        }
+      }
+
+      function offlineUrlSet(key, url) {
+        const idx = offlineUrlOrder.indexOf(key);
+        if (idx >= 0) offlineUrlOrder.splice(idx, 1);
+        offlineUrls[key] = url;
+        offlineUrlOrder.push(key);
+        while (offlineUrlOrder.length > MAX_OFFLINE_URLS) {
+          const dropKey = offlineUrlOrder.shift();
+          const dropUrl = offlineUrls[dropKey];
+          if (dropUrl) {
+            try { URL.revokeObjectURL(dropUrl); } catch (e) {}
+            delete offlineUrls[dropKey];
+          }
+        }
+      }
+
+      function yieldToMain() {
+        if (window.scheduler && typeof window.scheduler.yield === 'function') {
+          return window.scheduler.yield();
+        }
+        return new Promise(resolve => setTimeout(resolve, 0));
+      }
 
       function openOfflineDb() {
         if (offlineDbPromise) return offlineDbPromise;
@@ -1292,7 +1714,7 @@
       }
 
       async function offlinePut(key, blob) {
-        memOfflineFiles.set(key, blob);
+        if (key !== '__matan_bundle_v1' && blob && blob.size < 2500000) memOfflineSet(key, blob);
         const db = await openOfflineDb();
         if (!db) return;
         await new Promise((resolve, reject) => {
@@ -1309,7 +1731,11 @@
       }
 
       async function offlineGet(key) {
-        if (memOfflineFiles.has(key)) return memOfflineFiles.get(key);
+        if (memOfflineFiles.has(key)) {
+          const cached = memOfflineFiles.get(key);
+          memOfflineSet(key, cached);
+          return cached;
+        }
         const db = await openOfflineDb();
         if (!db) return null;
         return await new Promise(resolve => {
@@ -1318,7 +1744,7 @@
             const req = tx.objectStore(IDB_STORE).get(key);
             req.onsuccess = () => {
               const v = req.result || null;
-              if (v) memOfflineFiles.set(key, v);
+              if (v && key !== '__matan_bundle_v1' && v.size < 2500000) memOfflineSet(key, v);
               resolve(v);
             };
             req.onerror = () => resolve(null);
@@ -1419,7 +1845,19 @@
         const chipLabel = document.getElementById('gprogLabel');
         const chipPct = document.getElementById('gprogPct');
         const chipMeta = document.getElementById('gprogMeta');
+        const chipCancelBtn = document.getElementById('gprogCancel');
         let chipHideTimer = null;
+        let cancelFn = null;
+        if (chipCancelBtn) {
+          chipCancelBtn.addEventListener('click', () => {
+            if (typeof cancelFn === 'function') {
+              const fn = cancelFn;
+              cancelFn = null;
+              chip.classList.remove('cancellable');
+              fn();
+            }
+          });
+        }
         function showTop(indeterminate) {
           if (!top) return;
           top.classList.add('on');
@@ -1428,57 +1866,102 @@
         }
         function setTop(pct) {
           if (!top) return;
+          top.classList.add('on');
           top.classList.remove('ind');
           topBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
         }
         function hideTop() { if (top) top.classList.remove('on'); }
-        function chipShow(label, pct, meta) {
+        function chipShow(label, pct, meta, onCancel) {
           if (!chip) return;
           if (chipHideTimer) { clearTimeout(chipHideTimer); chipHideTimer = null; }
+          if (onCancel !== undefined) {
+            cancelFn = typeof onCancel === 'function' ? onCancel : null;
+          }
+          chip.classList.toggle('cancellable', typeof cancelFn === 'function');
           chipLabel.textContent = label || '';
           if (pct === null || pct === undefined) {
             chipBar.classList.add('gp-ind');
             chipBar.style.width = '';
             chipPct.textContent = '···';
+            showTop(true);
           } else {
             chipBar.classList.remove('gp-ind');
-            chipBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
-            chipPct.textContent = Math.round(pct) + '%';
+            const clamped = Math.max(0, Math.min(100, pct));
+            chipBar.style.width = clamped + '%';
+            chipPct.textContent = Math.round(clamped) + '%';
+            setTop(clamped);
           }
           chipMeta.textContent = meta || '';
           chip.classList.add('on');
         }
         function chipDone(label) {
           if (!chip) return;
+          cancelFn = null;
+          chip.classList.remove('cancellable');
           chipBar.classList.remove('gp-ind');
           chipBar.style.width = '100%';
           chipPct.textContent = '100%';
           chipMeta.textContent = '✓';
           if (label) chipLabel.textContent = label;
+          setTop(100);
           if (chipHideTimer) clearTimeout(chipHideTimer);
-          chipHideTimer = setTimeout(() => chip.classList.remove('on'), 1100);
+          chipHideTimer = setTimeout(() => { chip.classList.remove('on'); hideTop(); }, 1100);
         }
         function chipHide() {
           if (!chip) return;
+          cancelFn = null;
+          chip.classList.remove('cancellable');
           if (chipHideTimer) { clearTimeout(chipHideTimer); chipHideTimer = null; }
           chip.classList.remove('on');
+          hideTop();
         }
         return { showTop, setTop, hideTop, chipShow, chipDone, chipHide };
       })();
 
-      async function readResponseWithProgress(res, onProgress) {
-        if (!res.body || !res.body.getReader) return res.blob();
+      async function readResponseWithProgress(res, onProgress, signal) {
+        if (!res.body || !res.body.getReader) {
+          const b = await res.blob();
+          if (onProgress) onProgress(b.size);
+          return b;
+        }
         const reader = res.body.getReader();
         const chunks = [];
         let received = 0;
+        let lastEmit = 0;
         for (;;) {
+          if (signal && signal.aborted) {
+            try { await reader.cancel(); } catch (e) {}
+            const abortErr = new Error('Cancelled');
+            abortErr.name = 'AbortError';
+            throw abortErr;
+          }
           const r = await reader.read();
           if (r.done) break;
           chunks.push(r.value);
           received += r.value.length;
-          if (onProgress) onProgress(received);
+          const now = Date.now();
+          if (onProgress && (now - lastEmit >= 90)) {
+            lastEmit = now;
+            onProgress(received);
+          }
         }
+        if (onProgress) onProgress(received);
         return new Blob(chunks);
+      }
+
+      let activeConfirmHandler = null;
+      function openConfirmModal(opts) {
+        const ur = isUrUi();
+        const titleEl = document.getElementById('confirmModalTitle');
+        const bodyEl = document.getElementById('confirmModalBody');
+        const okBtn = document.getElementById('btnConfirmClear');
+        const cancelBtn = document.getElementById('btnCancelClear');
+        if (titleEl) titleEl.textContent = opts.title || '';
+        if (bodyEl) bodyEl.textContent = opts.body || '';
+        if (okBtn) okBtn.textContent = opts.confirmText || (ur ? 'تصدیق کریں' : 'Confirm');
+        if (cancelBtn) cancelBtn.textContent = opts.cancelText || (ur ? 'منسوخ' : 'Cancel');
+        activeConfirmHandler = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+        document.getElementById('confirmModal').classList.remove('hidden');
       }
 
       function fmtEta(sec) {
@@ -1624,9 +2107,14 @@
       // Pre-index books & 17,184 4-language TOC entries
       const booksBySlug = {};
       const tocByBook = {};
+      const uniqueCategories = new Set();
+      const uniqueLanguages = new Set();
       APP_DATA.books.forEach(b => {
+        b._nSearch = normText(`${b.title_urdu} ${b.title_english} ${b.title_arabic} ${b.title_roman_urdu} ${b.category} ${b.description_english} ${b.description_urdu}`);
         booksBySlug[b.slug] = b;
         tocByBook[b.slug] = [];
+        if (b.category) uniqueCategories.add(b.category);
+        if (b.language) uniqueLanguages.add(b.language);
       });
 
       const tocEntries = APP_DATA.toc.map(row => {
@@ -1727,6 +2215,10 @@
         readerZoom: storage.get('readerZoom', 100),
         readerNightInvert: storage.get('readerNightInvert', false),
         readerTextFont: storage.get('readerTextFont', 'calibri'),
+        readerMatanRich: storage.get('readerMatanRich', true),
+        readerMatanSpacing: storage.get('readerMatanSpacing', 'normal'),
+        readerRotation: 0,
+        readerFitMode: 'width',
         readerImmersive: false,
         jumpType: 'pdf',
         bookmarkedBooks: storage.get('bookmarkedBooks', []),
@@ -1740,15 +2232,53 @@
       const dlSelected = new Set();
       const offlineBusy = {};
       let dlBatchRunning = false;
+      let dlBatchCancel = false;
+      let dlActiveAbort = null;
       let dlListOpen = false;
       let dlPanelOpen = false;
       let searchResultLimit = 60;
+      let searchRunId = 0;
+      let searchCancelFlag = false;
+      let fullTextAbort = null;
+      let fullTextCancelFlag = false;
+      let detailTocLimit = 80;
+      let drawerTocLimit = 80;
       let readerRenderSeq = 0;
       let lastRenderedReaderSlug = null;
       let lastRenderedReaderPage = null;
+      let lastRenderedReaderMode = null;
       let scrubberTimer = null;
+      let historySaveTimer = null;
       let fullTextLoading = false;
       let isPopstateNav = false;
+      let libSearchDebounce = null;
+      let detailTocDebounce = null;
+      let drawerTocDebounce = null;
+      let lastFocusBeforeModal = null;
+      let currentPageTextCache = '';
+      let currentPageMetaCache = null;
+
+      function scheduleSaveHistory() {
+        if (historySaveTimer) clearTimeout(historySaveTimer);
+        historySaveTimer = setTimeout(() => {
+          historySaveTimer = null;
+          storage.set('history', state.history);
+        }, 400);
+      }
+
+      function applyMatanSpacing() {
+        const sp = state.readerMatanSpacing;
+        const scale = sp === 'compact' ? '0.88' : sp === 'spacious' ? '1.22' : '1';
+        document.documentElement.style.setProperty('--matan-lh-scale', scale);
+        const sel = document.getElementById('selectMatanSpacing');
+        if (sel) sel.value = ['compact', 'normal', 'spacious'].includes(sp) ? sp : 'normal';
+        const btn = document.getElementById('btnToggleMatanRich');
+        if (btn) {
+          const ur = isUrUi();
+          btn.textContent = (ur ? 'خوبصورت متن: ' : 'Rich Text: ') + (state.readerMatanRich ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off'));
+          btn.classList.toggle('accent-soft', !!state.readerMatanRich);
+        }
+      }
 
       function pushAppHistory(tag) {
         if (isPopstateNav) return;
@@ -1869,7 +2399,7 @@
           tocSearchBtn: 'فہرست تلاش',
           globalSearchPh: '17,184 عنوانات اور مکمل کتابوں میں تلاش کریں (اردو، انگریزی، عربی، رومن)...',
           includeFullText: 'صفحات کا متن شامل کریں',
-          all19Books: 'تمام 90 جلدیں',
+          allBooksOpt: 'تمام 90 جلدیں',
           tabBooks: 'پسندیدہ کتابیں',
           tabPages: 'محفوظ صفحات',
           tabNotes: 'ذاتی نوٹس',
@@ -1925,7 +2455,9 @@
             settings_reset: 'محفوظ ڈیٹا صاف کریں',
             settings_reset_sub: 'تمام بک مارکس، نوٹس اور ریکارڈ حذف کریں',
             settings_about: 'ویب ایپ اور ریپوزٹری',
-            settings_about_sub: 'گٹ ہب پیجز پر مکمل اسکینز، یونیکوڈ متن اور 4-لسانی تلاش کے ساتھ لائیو دستیاب ہے۔'
+            settings_about_sub: 'گٹ ہب پیجز پر مکمل اسکینز، یونیکوڈ متن اور 4-لسانی تلاش کے ساتھ لائیو دستیاب ہے۔',
+            settings_offline_all_title: 'پوری لائبریری آف لائن محفوظ کریں',
+            settings_offline_all_sub: 'تمام صفحات کے اسکینز اور کتب ایک بار ڈاؤن لوڈ کریں تاکہ مکمل مکتبہ بغیر انٹرنیٹ کے بھی چلے۔ تقریباً 1.44 GB خالی اسٹوریج درکار ہے۔ کھولے جانے والے صفحات خودکار محفوظ ہوتے رہتے ہیں۔'
           }
         },
         en: {
@@ -1951,7 +2483,7 @@
           tocSearchBtn: 'TOC Search',
           globalSearchPh: 'Search 17,184 TOC headings in Urdu, English, Arabic or Roman Urdu...',
           includeFullText: 'Include Page Text',
-          all19Books: 'All 90 Books',
+          allBooksOpt: 'All 90 Books',
           tabBooks: 'Bookmarked Books',
           tabPages: 'Saved Pages',
           tabNotes: 'Study Notes',
@@ -2007,7 +2539,9 @@
             settings_reset: 'Reset Saved Data',
             settings_reset_sub: 'Clear bookmarks, notes, and reading history',
             settings_about: 'Live Web App & Repository',
-            settings_about_sub: 'Hosted live on GitHub Pages with full WebP scans, Unicode text, and 4-language TOC search.'
+            settings_about_sub: 'Hosted live on GitHub Pages with full WebP scans, Unicode text, and 4-language TOC search.',
+            settings_offline_all_title: 'Keep the Whole Library Offline',
+            settings_offline_all_sub: 'Download every page scan and book file once, so the complete library keeps working with no internet at all. About 1.44 GB of free storage is needed. Pages you open are always saved automatically.'
           }
         }
       };
@@ -2148,6 +2682,16 @@
           });
         }
         applyUrduFont();
+        applyMatanSpacing();
+        const spSel = document.getElementById('selectMatanSpacing');
+        if (spSel) {
+          Array.from(spSel.options).forEach(opt => {
+            if (opt.value === 'compact') opt.textContent = isUr ? 'تنگ سطریں' : 'Compact';
+            else if (opt.value === 'normal') opt.textContent = isUr ? 'معیاری' : 'Normal';
+            else if (opt.value === 'spacious') opt.textContent = isUr ? 'کشادہ سطریں' : 'Spacious';
+          });
+        }
+        if (typeof window.__syncOfflineCacheCopy === 'function') window.__syncOfflineCacheCopy();
         if (mobileChrome) mobileChrome.measure();
       }
 
@@ -2288,33 +2832,52 @@
           'Dua & Azkar': 'دعا و اذکار',
           'Islamic Political Thought': 'اسلامی سیاسی فکر'
         };
-        const cats = ['All', ...Array.from(new Set(APP_DATA.books.map(b => b.category)))];
         const pillsEl = document.getElementById('categoryPills');
-        pillsEl.innerHTML = cats.map(c => `
-          <button type="button" data-cat="${escHtml(c)}" class="tab-pill ${state.selectedCategory === c ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">${escHtml(ur ? (CAT_UR[c] || c) : c)}</button>
-        `).join('');
-        pillsEl.querySelectorAll('[data-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            state.selectedCategory = btn.dataset.cat;
-            renderLibrary();
-          });
-        });
+        if (uniqueCategories.size > 1) {
+          pillsEl.classList.remove('hidden');
+          const cats = ['All', ...Array.from(uniqueCategories)];
+          pillsEl.innerHTML = cats.map(c => `
+            <button type="button" data-cat="${escHtml(c)}" class="tab-pill ${state.selectedCategory === c ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">${escHtml(ur ? (CAT_UR[c] || c) : c)}</button>
+          `).join('');
+        } else {
+          pillsEl.classList.add('hidden');
+          pillsEl.innerHTML = '';
+        }
 
+        const langFilterEl = document.getElementById('libLangFilter');
+        if (langFilterEl) {
+          langFilterEl.classList.toggle('hidden', uniqueLanguages.size <= 1);
+          langFilterEl.value = state.libLangFilter;
+        }
+        renderLibraryBooks();
+      }
+
+      function renderLibraryBooks() {
+        const ur = isUrUi();
+        const CAT_UR = {
+          'All': 'سب کتب',
+          'Aqeedah': 'عقیدہ',
+          'Dawah & Apologetics': 'دعوت و مناظرہ',
+          'Fiqh': 'فقہ',
+          'Tasawwuf & Islah': 'تصوف و اصلاح',
+          'Dua & Azkar': 'دعا و اذکار',
+          'Islamic Political Thought': 'اسلامی سیاسی فکر'
+        };
         document.getElementById('iconLayoutGrid').classList.toggle('hidden', state.libLayout === 'grid');
         document.getElementById('iconLayoutList').classList.toggle('hidden', state.libLayout === 'list');
         document.getElementById('libSortSelect').value = state.libSort;
-        document.getElementById('libLangFilter').value = state.libLangFilter;
 
         const q = normText(state.libQuery);
+        const qToks = q ? q.split(' ') : [];
         let filtered = APP_DATA.books.filter(b => {
           if (state.selectedCategory !== 'All' && b.category !== state.selectedCategory) return false;
-          if (state.libLangFilter === 'ur' && !(b.language === 'ur' || b.language === 'ur-ar')) return false;
-          if (state.libLangFilter === 'en' && !(b.language === 'en' || b.language === 'en-ar')) return false;
-          if (state.libLangFilter === 'bilingual' && !String(b.language).includes('-')) return false;
-          if (!q) return true;
-          const hay = normText(`${b.title_urdu} ${b.title_english} ${b.title_arabic} ${b.title_roman_urdu} ${b.category} ${b.description_english} ${b.description_urdu}`);
-          return q.split(' ').every(tok => hay.includes(tok));
+          if (uniqueLanguages.size > 1) {
+            if (state.libLangFilter === 'ur' && !(b.language === 'ur' || b.language === 'ur-ar')) return false;
+            if (state.libLangFilter === 'en' && !(b.language === 'en' || b.language === 'en-ar')) return false;
+            if (state.libLangFilter === 'bilingual' && !String(b.language).includes('-')) return false;
+          }
+          if (!qToks.length) return true;
+          return qToks.every(tok => b._nSearch.includes(tok));
         });
 
         if (state.libSort === 'title') filtered.sort((a, b) => a.title_english.localeCompare(b.title_english));
@@ -2338,10 +2901,8 @@
           grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface space-y-3">
             <div class="text-sm font-semibold ink-primary">${ur ? 'کوئی کتاب نہیں ملی' : 'No matching books found'}</div>
             <p class="text-xs ink-muted">${ur ? 'آپ 17,184 چار لسانی عنوانات اور ابواب میں تلاش کر سکتے ہیں۔' : 'Try searching inside all 17,184 4-language TOC headings.'}</p>
-            ${state.libQuery.trim() ? `<button id="btnJumpEmptySearch" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold accent-bg">${ur ? 'فہرست میں تلاش کریں' : 'Search in 4-Lang TOC'}: "${escHtml(state.libQuery.trim())}"</button>` : ''}
+            ${state.libQuery.trim() ? `<button data-jump-empty-search="1" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold accent-bg">${ur ? 'فہرست میں تلاش کریں' : 'Search in 4-Lang TOC'}: "${escHtml(state.libQuery.trim())}"</button>` : ''}
           </div>`;
-          const jumpBtn = document.getElementById('btnJumpEmptySearch');
-          if (jumpBtn) jumpBtn.addEventListener('click', () => { state.searchQuery = state.libQuery; document.getElementById('globalSearchInput').value = state.searchQuery; setView('search'); });
           return;
         }
 
@@ -2352,9 +2913,9 @@
             const h = state.history[b.slug];
             const pct = h ? Math.min(100, Math.round((h.page / b.page_count) * 100)) : 0;
             return `
-              <article class="book-card rounded-2xl p-3 flex items-center gap-3 cursor-pointer" data-open-book="${b.slug}">
+              <article class="book-card rounded-2xl p-3 flex items-center gap-3" data-open-book="${b.slug}" tabindex="0" role="button" aria-label="${escHtml(getBookTitle(b))}">
                 <div class="relative w-16 h-[86px] rounded-xl overflow-hidden border shrink-0 elevated" style="border-color:var(--border-subtle)">
-                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" loading="lazy" />
+                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
                   ${pct > 0 ? `<div class="absolute bottom-0 inset-x-0 h-1 bg-black/30"><div class="h-full accent-bg" style="width:${pct}%"></div></div>` : ''}
                 </div>
                 <div class="flex-1 min-w-0 space-y-1">
@@ -2368,10 +2929,10 @@
                   <h3 class="text-sm font-bold leading-snug truncate ink-primary ${fontClassForLang(state.displayLang)}" dir="${dir}">${escHtml(getBookTitle(b))}</h3>
                   <div class="text-xs ink-muted truncate">${escHtml(getBookSecondaryTitle(b))}</div>
                   <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] ink-muted pt-0.5">
-                    <span>${b.page_count} ${ur ? 'صفحات' : 'pages'}</span>
+                    <span><span class="bidi-iso">${b.page_count}</span> ${ur ? 'صفحات' : 'pages'}</span>
                     <span>&bull;</span>
-                    <span>${b.toc_count} ${ur ? 'عنوانات' : 'TOC'}</span>
-                    ${pct > 0 ? `<span style="color:var(--accent)" class="font-bold">${pct}%</span>` : ''}
+                    <span><span class="bidi-iso">${b.toc_count}</span> ${ur ? 'عنوانات' : 'TOC'}</span>
+                    ${pct > 0 ? `<span style="color:var(--accent)" class="font-bold bidi-iso">${pct}%</span>` : ''}
                   </div>
                 </div>
                 <div class="flex flex-col gap-1.5 shrink-0">
@@ -2386,16 +2947,17 @@
             `;
           }).join('');
         } else {
-          grid.innerHTML = filtered.map(b => {
+          grid.innerHTML = filtered.map((b, idx) => {
             const isBm = state.bookmarkedBooks.includes(b.slug);
             const h = state.history[b.slug];
             const pct = h ? Math.min(100, Math.round((h.page / b.page_count) * 100)) : 0;
+            const loadAttr = idx < 6 ? 'loading="eager"' : 'loading="lazy" decoding="async"';
             return `
-              <article class="book-card rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-open-book="${b.slug}">
+              <article class="book-card rounded-2xl overflow-hidden flex flex-col" data-open-book="${b.slug}" tabindex="0" role="button" aria-label="${escHtml(getBookTitle(b))}">
                 <div class="relative aspect-[3/4] elevated overflow-hidden">
-                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" loading="lazy" />
+                  <img src="${APP_DATA.covers[b.slug]}" alt="${escHtml(b.title_english)}" class="w-full h-full object-cover" ${loadAttr} />
                   <div class="book-cover-badges">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/75 text-white uppercase backdrop-blur-sm">${getLangBadge(b.language)}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/75 text-white uppercase">${getLangBadge(b.language)}</span>
                     ${state.offlineBooks[b.slug] ? `<span class="offline-chip text-[10px] font-bold px-1.5 py-0.5 rounded-md">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
                   </div>
                   <button type="button" data-bm-book="${b.slug}" aria-label="Bookmark book" class="card-bm-btn absolute top-1.5 w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style="inset-inline-end:6px">
@@ -2413,26 +2975,14 @@
                     <div class="text-[11px] ink-muted truncate">${escHtml(getBookSecondaryTitle(b))}</div>
                   </div>
                   <div class="flex items-center justify-between text-[11px] ink-muted pt-2 border-t" style="border-color:var(--border-subtle)">
-                    <span>${b.page_count} ${ur ? 'صفحات' : 'pages'}</span>
-                    <span class="font-medium">${pct > 0 ? pct + '%' : b.toc_count + ' ' + (ur ? 'عنوانات' : 'TOC')}</span>
+                    <span><span class="bidi-iso">${b.page_count}</span> ${ur ? 'صفحات' : 'pages'}</span>
+                    <span class="font-medium bidi-iso">${pct > 0 ? pct + '%' : b.toc_count + ' ' + (ur ? 'عنوانات' : 'TOC')}</span>
                   </div>
                 </div>
               </article>
             `;
           }).join('');
         }
-
-        grid.querySelectorAll('[data-open-book]').forEach(card => {
-          card.addEventListener('click', e => {
-            const bmBtn = e.target.closest('[data-bm-book]');
-            if (bmBtn) { e.stopPropagation(); toggleBookBookmark(bmBtn.dataset.bmBook); return; }
-            const dlBtn = e.target.closest('[data-dl-archive]');
-            if (dlBtn) { e.stopPropagation(); playSfx('click'); downloadBookArchive(dlBtn.dataset.dlArchive); return; }
-            playSfx('click');
-            state.activeBookSlug = card.dataset.openBook;
-            setView('bookDetail');
-          });
-        });
       }
 
       // VIEW 2: 4-LANGUAGE INTELLIGENT SEARCH
@@ -2443,50 +2993,69 @@
         storage.set('recentSearches', state.recentSearches);
       }
 
-      async function hydrateMatanPayload(payload) {
+      async function hydrateMatanPayload(payload, startTs, cancelFn) {
         const books = (payload && payload.books) || {};
         const slugs = Object.keys(books);
+        const total = slugs.length || 1;
+        const ur = isUrUi();
         for (let i = 0; i < slugs.length; i++) {
+          if (fullTextCancelFlag) return false;
           const slug = slugs[i];
           const rows = books[slug];
           const arr = new Array(rows.length);
           for (let j = 0; j < rows.length; j++) {
             const r = rows[j];
-            const txt = r[2] || '';
-            arr[j] = { page_number: r[0], printed_page: r[1], text: txt };
+            arr[j] = { page_number: r[0], printed_page: r[1], text: r[2] || '' };
           }
           matanIndex[slug] = arr;
-          if (i % 10 === 9) await new Promise(r => setTimeout(r, 0));
+          if (i % 5 === 4 || i === slugs.length - 1) {
+            const done = i + 1;
+            const pct = Math.round((done / total) * 100);
+            const secs = Math.max(0.25, (Date.now() - startTs) / 1000);
+            const eta = done > 0 && done < total ? fmtEta((total - done) / (done / secs)) : '';
+            gprog.chipShow(ur ? 'مکمل متن تیار ہو رہا ہے' : 'Preparing full-text index', pct, `${done}/${total}${eta ? ' • ' + eta : ''}`, cancelFn);
+            await yieldToMain();
+          }
         }
         matanBookCount = Object.keys(matanIndex).length;
         matanReady = matanBookCount >= APP_DATA.books.length;
+        return true;
       }
 
       async function loadMatanBundle(opts) {
         if (matanReady || matanLoading) return matanReady;
         const silent = !!(opts && opts.silent);
         matanLoading = true;
+        fullTextCancelFlag = false;
+        const ac = typeof AbortController === 'function' ? new AbortController() : null;
+        fullTextAbort = ac;
+        const cancelBundle = () => {
+          fullTextCancelFlag = true;
+          if (ac) { try { ac.abort(); } catch (e) {} }
+        };
         if (!silent && state.view === 'search') renderSearch();
         const bundleUr = isUrUi();
         const bundleStartTs = Date.now();
-        gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', null, '');
+        gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', null, '', cancelBundle);
         try {
           let gzBlob = await offlineGet('__matan_bundle_v1');
           let bundleDownloaded = false;
           if (!gzBlob) {
             const base = maktabaBaseUrl();
-            if (!base) { matanLoading = false; gprog.chipHide(); return false; }
-            const res = await fetch(base + '/matan_index.json.gz');
+            if (!base) { matanLoading = false; fullTextAbort = null; gprog.chipHide(); return false; }
+            const res = await fetch(base + '/matan_index.json.gz', ac ? { signal: ac.signal } : undefined);
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            const gzTotal = res.headers.get('Content-Encoding') ? 0 : (parseInt(res.headers.get('Content-Length') || '0', 10) || 0);
+            const gzTotal = res.headers.get('Content-Encoding') ? 0 : (parseInt(res.headers.get('Content-Length') || '0', 10) || 11478078);
             gzBlob = await readResponseWithProgress(res, received => {
-              const pct = gzTotal ? Math.min(99, received * 100 / gzTotal) : null;
-              gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', pct, progressMeta(received, gzTotal, bundleStartTs));
-            });
+              const denom = Math.max(gzTotal, received);
+              const pct = denom ? Math.min(99, received * 100 / denom) : null;
+              gprog.chipShow(bundleUr ? 'مکمل متن لوڈ ہو رہا ہے' : 'Loading full-text index', pct, progressMeta(received, denom, bundleStartTs), cancelBundle);
+            }, ac ? ac.signal : null);
             try { await offlinePut('__matan_bundle_v1', gzBlob); } catch (e) {}
             bundleDownloaded = true;
           }
-          gprog.chipShow(bundleUr ? 'مکمل متن تیار ہو رہا ہے' : 'Preparing full-text index', null, '');
+          if (fullTextCancelFlag) throw new Error('Cancelled');
+          gprog.chipShow(bundleUr ? 'فائل کھولی جا رہی ہے…' : 'Decompressing index…', null, fmtMB(gzBlob.size), cancelBundle);
           let jsonText = '';
           if (typeof DecompressionStream === 'function') {
             const ds = new DecompressionStream('gzip');
@@ -2495,9 +3064,11 @@
           } else {
             throw new Error('DecompressionStream unavailable');
           }
+          if (fullTextCancelFlag) throw new Error('Cancelled');
           const payload = JSON.parse(jsonText);
-          await hydrateMatanPayload(payload);
+          await hydrateMatanPayload(payload, Date.now(), cancelBundle);
           matanLoading = false;
+          fullTextAbort = null;
           warmMatanNorms();
           if (bundleDownloaded) {
             gprog.chipDone(bundleUr ? 'مکمل متن تیار' : 'Full text ready');
@@ -2509,8 +3080,15 @@
           }
           return true;
         } catch (e) {
+          const wasCancelled = fullTextCancelFlag || (e && e.name === 'AbortError');
           matanLoading = false;
+          fullTextAbort = null;
           gprog.chipHide();
+          if (wasCancelled) {
+            showToast(bundleUr ? 'لوڈنگ روک دی گئی' : 'Loading cancelled');
+            if (state.view === 'search') renderSearch();
+            return false;
+          }
           if (!silent) await indexAllBooksForFullText();
           return false;
         }
@@ -2565,79 +3143,96 @@
           if (ok) return;
         }
         fullTextLoading = true;
+        fullTextCancelFlag = false;
+        const ur = isUrUi();
+        const startTs = Date.now();
+        const cancelIdx = () => { fullTextCancelFlag = true; };
         renderSearch();
         const slugs = Object.keys(booksBySlug).filter(s => !localFiles.loadedBooks[s] && !matanIndex[s]);
+        const totalAll = APP_DATA.books.length;
         let idx = 0;
+        const report = () => {
+          const lc = Math.max(matanBookCount, Object.keys(localFiles.loadedBooks).length);
+          const doneNow = Math.max(0, totalAll - slugs.length + idx);
+          const pct = Math.min(100, Math.round((doneNow / Math.max(1, totalAll)) * 100));
+          const secs = Math.max(0.35, (Date.now() - startTs) / 1000);
+          const eta = idx > 0 && doneNow < totalAll ? fmtEta((totalAll - doneNow) / (idx / secs)) : '';
+          gprog.chipShow(ur ? 'مکمل متن لوڈ ہو رہا ہے' : 'Indexing full text', pct, `${lc}/${totalAll}${eta ? ' • ' + eta : ''}`, cancelIdx);
+          showInlineSearchProgress(ur ? `مکمل متن انڈیکس ہو رہا ہے (${lc}/${totalAll})` : `Indexing full text (${lc}/${totalAll})`, pct, eta ? (ur ? `باقی وقت ${eta}` : `ETA ${eta}`) : '', cancelIdx);
+        };
+        report();
         async function worker() {
-          while (idx < slugs.length) {
+          while (!fullTextCancelFlag && idx < slugs.length) {
             const slug = slugs[idx++];
-            await ensureLocalBookLoaded(slug);
+            await ensureLocalBookLoaded(slug, { silentProgress: true });
             const loaded = localFiles.loadedBooks[slug];
             if (loaded && Array.isArray(loaded.pages) && !matanIndex[slug]) {
               matanIndex[slug] = loaded.pages.filter(p => p.text);
               matanBookCount = Object.keys(matanIndex).length;
             }
-            const meta = document.getElementById('searchMeta');
-            if (meta && state.view === 'search') {
-              const lc = Math.max(matanBookCount, Object.keys(localFiles.loadedBooks).length);
-              meta.innerHTML = `<span class="font-semibold" style="color:var(--accent)">${isUrUi() ? `مکمل متن لوڈ ہو رہا ہے (${lc}/${APP_DATA.books.length})...` : `Indexing full text (${lc}/${APP_DATA.books.length})...`}</span>`;
-            }
+            report();
           }
         }
         await Promise.all([worker(), worker(), worker(), worker()]);
         fullTextLoading = false;
+        hideInlineSearchProgress();
         matanReady = matanBookCount >= APP_DATA.books.length;
         warmMatanNorms();
-        showToast(isUrUi() ? `تمام ${APP_DATA.books.length} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `Full text indexed for all ${APP_DATA.books.length} books`);
+        if (fullTextCancelFlag) {
+          gprog.chipHide();
+          showToast(ur ? 'انڈیکسنگ روک دی گئی' : 'Indexing paused');
+        } else {
+          gprog.chipDone(ur ? 'مکمل متن تیار' : 'Full text ready');
+          showToast(ur ? `تمام ${APP_DATA.books.length} کتابوں کا مکمل متن تلاش کے لیے تیار ہے` : `Full text indexed for all ${APP_DATA.books.length} books`);
+        }
         if (state.view === 'search') renderSearch();
       }
 
-      function renderSearch() {
-        gprog.showTop(true);
-        const runSearchRender = () => {
-          renderSearchNow();
-          if (state.view === 'search') gprog.hideTop();
-        };
-        if (window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(runSearchRender));
-        else setTimeout(runSearchRender, 30);
+      let lastSearchJumpSyns = [];
+      let lastSearchQueryRaw = '';
+      let inlineProgCancelFn = null;
+
+      function showInlineSearchProgress(label, pct, meta, onCancel) {
+        const box = document.getElementById('searchProgressBox');
+        if (!box) return;
+        inlineProgCancelFn = typeof onCancel === 'function' ? onCancel : null;
+        box.classList.remove('hidden');
+        const ind = pct === null || pct === undefined;
+        const pctTxt = ind ? '···' : (Math.round(pct) + '%');
+        box.innerHTML = `
+          <div class="inline-prog-card">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold ink-primary truncate">${escHtml(label || '')}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-bold bidi-iso" style="color:var(--accent)">${pctTxt}</span>
+                ${inlineProgCancelFn ? `<button type="button" data-cancel-inline-search="1" class="h-7 px-2.5 rounded-lg text-[11px] font-semibold border dl-cancel-btn surface">${isUrUi() ? 'روکیں' : 'Cancel'}</button>` : ''}
+              </div>
+            </div>
+            <div class="inline-prog-track"><div class="inline-prog-fill ${ind ? 'ind' : ''}" style="${ind ? '' : 'width:' + Math.max(0, Math.min(100, pct)) + '%'}"></div></div>
+            ${meta ? `<div class="text-[11px] ink-muted bidi-iso">${escHtml(meta)}</div>` : ''}
+          </div>
+        `;
       }
 
-      function renderSearchNow() {
+      function hideInlineSearchProgress() {
+        inlineProgCancelFn = null;
+        const box = document.getElementById('searchProgressBox');
+        if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+      }
+
+      function renderSearchControls() {
         const ur = isUrUi();
         const qtWrap = document.getElementById('quickTopicsWrap');
         qtWrap.innerHTML = `<span class="text-xs font-semibold ink-muted shrink-0">${ur ? 'موضوعات:' : 'Topics:'}</span>` + QUICK_TOPICS.map(t => `
           <button type="button" data-qtopic="${escHtml(t.q)}" class="h-8 px-3 rounded-full text-xs font-medium border surface ink-secondary hover:border-teal-400 shrink-0">${escHtml(t.label)}</button>
         `).join('');
-        qtWrap.querySelectorAll('[data-qtopic]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            state.searchQuery = btn.dataset.qtopic;
-            searchResultLimit = 60;
-            document.getElementById('globalSearchInput').value = state.searchQuery;
-            saveRecentSearch(state.searchQuery);
-            renderSearch();
-          });
-        });
 
         const rsWrap = document.getElementById('recentSearchesWrap');
         if (state.recentSearches.length) {
           rsWrap.classList.remove('hidden');
           rsWrap.innerHTML = `<span class="text-xs font-semibold ink-muted shrink-0">${ur ? 'حالیہ:' : 'Recent:'}</span>` + state.recentSearches.map(r => `
             <button type="button" data-qrecent="${escHtml(r)}" class="h-7 px-2.5 rounded-full text-xs elevated ink-secondary shrink-0">${escHtml(r)}</button>
-          `).join('') + `<button id="btnClearRecent" type="button" class="text-xs ink-muted underline ms-1 shrink-0">${ur ? 'صاف کریں' : 'Clear'}</button>`;
-          rsWrap.querySelectorAll('[data-qrecent]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              state.searchQuery = btn.dataset.qrecent;
-              searchResultLimit = 60;
-              document.getElementById('globalSearchInput').value = state.searchQuery;
-              renderSearch();
-            });
-          });
-          document.getElementById('btnClearRecent').addEventListener('click', () => {
-            state.recentSearches = [];
-            storage.set('recentSearches', []);
-            renderSearch();
-          });
+          `).join('') + `<button data-clear-recent="1" type="button" class="text-xs ink-muted underline ms-1 shrink-0">${ur ? 'صاف کریں' : 'Clear'}</button>`;
         } else {
           rsWrap.classList.add('hidden');
         }
@@ -2653,53 +3248,88 @@
         pillsEl.innerHTML = langOptions.map(o => `
           <button type="button" data-slang="${o.id}" class="tab-pill ${state.searchLang === o.id ? 'active' : ''} px-3 py-1 rounded-full text-xs font-semibold shrink-0">${o.label}</button>
         `).join('');
-        pillsEl.querySelectorAll('[data-slang]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            state.searchLang = btn.dataset.slang;
-            searchResultLimit = 60;
-            renderSearch();
-          });
-        });
+      }
 
+      function renderSearch() {
+        renderSearchControls();
+        runSearchAsync();
+      }
+
+      async function runSearchAsync() {
+        const myRunId = ++searchRunId;
+        searchCancelFlag = false;
+        const ur = isUrUi();
         const qRaw = state.searchQuery.trim();
+        lastSearchQueryRaw = qRaw;
         document.getElementById('btnClearSearch').classList.toggle('hidden', !qRaw);
         const qNorm = normText(qRaw);
         const tokens = qNorm ? qNorm.split(' ') : [];
-
         const expandedGroups = expandTokens(tokens);
+        const synHighlightTerms = [];
+        expandedGroups.forEach(g => { for (let i = 1; i < g.length; i++) synHighlightTerms.push(g[i]); });
+        lastSearchJumpSyns = synHighlightTerms;
+        const hasSyns = expandedGroups.some(g => g.length > 1);
+        const searchStartTs = Date.now();
+        const cancelMySearch = () => { searchCancelFlag = true; };
+
         const scored = [];
-        for (const t of searchEntries) {
+        const totalToc = searchEntries.length;
+        const sliceStart = { t: performance.now() };
+        for (let i = 0; i < totalToc; i++) {
+          if (myRunId !== searchRunId || searchCancelFlag) {
+            hideInlineSearchProgress();
+            gprog.hideTop();
+            return;
+          }
+          const t = searchEntries[i];
           if (state.searchBook !== 'all' && t.slug !== state.searchBook) continue;
-          if (!tokens.length) { if (!t.extra) scored.push({ t, score: 1 }); continue; }
-          const field = state.searchLang === 'ur' ? t.nUr
-            : state.searchLang === 'en' ? t.nEn
-            : state.searchLang === 'ar' ? t.nAr
-            : state.searchLang === 'ru' ? t.nRu
-            : t.nAll;
-          if (!field) continue;
-          if (tokens.every(tok => field.includes(tok))) {
-            let score = t.extra ? 24 : 30;
-            if (field.includes(qNorm)) score += 40;
-            if (field.startsWith(qNorm)) score += 30;
-            if (t.level === 1) score += 4;
-            scored.push({ t, score });
-          } else if (expandedGroups.some(g => g.length > 1) && expandedGroups.every(g => g.some(alt => field.includes(alt)))) {
-            let score = t.extra ? 6 : 10;
-            if (t.level === 1) score += 2;
-            scored.push({ t, score });
+          if (!tokens.length) {
+            if (!t.extra) scored.push({ t, score: 1 });
+          } else {
+            const field = state.searchLang === 'ur' ? t.nUr
+              : state.searchLang === 'en' ? t.nEn
+              : state.searchLang === 'ar' ? t.nAr
+              : state.searchLang === 'ru' ? t.nRu
+              : t.nAll;
+            if (field) {
+              if (tokens.every(tok => field.includes(tok))) {
+                let score = t.extra ? 24 : 30;
+                if (field.includes(qNorm)) score += 40;
+                if (field.startsWith(qNorm)) score += 30;
+                if (t.level === 1) score += 4;
+                scored.push({ t, score });
+              } else if (hasSyns && expandedGroups.every(g => g.some(alt => field.includes(alt)))) {
+                let score = t.extra ? 6 : 10;
+                if (t.level === 1) score += 2;
+                scored.push({ t, score });
+              }
+            }
+          }
+          if (tokens.length && (i & 1023) === 1023 && performance.now() - sliceStart.t > 12) {
+            const pct = Math.round((i / Math.max(1, totalToc)) * (state.searchFullText ? 25 : 100));
+            gprog.setTop(pct);
+            showInlineSearchProgress(ur ? 'فہرست میں تلاش جاری ہے…' : 'Searching TOC headings…', pct, `${i.toLocaleString()} / ${totalToc.toLocaleString()}`, cancelMySearch);
+            await yieldToMain();
+            sliceStart.t = performance.now();
           }
         }
+        if (myRunId !== searchRunId) return;
         if (tokens.length) scored.sort((a, b) => b.score - a.score);
         const matches = scored.map(x => x.t);
 
         const fullTextScored = [];
-        const synHighlightTerms = [];
-        expandedGroups.forEach(g => { for (let i = 1; i < g.length; i++) synHighlightTerms.push(g[i]); });
         const loadedBookCount = Math.max(matanBookCount, Object.keys(localFiles.loadedBooks).length);
         if (state.searchFullText && tokens.length > 0) {
           const slugsToCheck = state.searchBook === 'all' ? Object.keys(booksBySlug) : [state.searchBook];
-          for (const slug of slugsToCheck) {
+          const totalSlugs = slugsToCheck.length;
+          let tSlice = performance.now();
+          for (let si = 0; si < totalSlugs; si++) {
+            if (myRunId !== searchRunId || searchCancelFlag) {
+              hideInlineSearchProgress();
+              gprog.hideTop();
+              return;
+            }
+            const slug = slugsToCheck[si];
             let pages = matanIndex[slug];
             if (!pages) {
               const loaded = localFiles.loadedBooks[slug];
@@ -2761,16 +3391,37 @@
                   }
                   score += Math.min(cnt * 4, 40);
                 }
-              } else if (expandedGroups.some(g => g.length > 1) && expandedGroups.every(g => g.some(alt => n.includes(alt)))) {
+              } else if (hasSyns && expandedGroups.every(g => g.some(alt => n.includes(alt)))) {
                 score = 12;
               } else {
                 continue;
               }
               fullTextScored.push({ slug, page: p.page_number, printed: p.printed_page, text: p.text, score });
             }
+            if (performance.now() - tSlice > 10 || si === totalSlugs - 1) {
+              const done = si + 1;
+              const pct = Math.min(99, 25 + Math.round((done / Math.max(1, totalSlugs)) * 74));
+              const secs = Math.max(0.25, (Date.now() - searchStartTs) / 1000);
+              const eta = done > 0 && done < totalSlugs ? fmtEta((totalSlugs - done) / (done / secs)) : '';
+              gprog.setTop(pct);
+              showInlineSearchProgress(
+                ur ? `کتابوں کے متن میں تلاش (${done}/${totalSlugs})` : `Searching page text (${done}/${totalSlugs} books)`,
+                pct,
+                `${fullTextScored.length} ${ur ? 'نتائج' : 'hits'}${eta ? ' • ' + eta : ''}`,
+                cancelMySearch
+              );
+              await yieldToMain();
+              tSlice = performance.now();
+            }
           }
+          if (myRunId !== searchRunId) return;
           fullTextScored.sort((a, b) => b.score - a.score);
         }
+
+        if (!fullTextLoading) hideInlineSearchProgress();
+        gprog.hideTop();
+
+        const elapsedMs = Date.now() - searchStartTs;
         const fullTextTotal = fullTextScored.length;
         const fullTextMatches = fullTextScored.slice(0, matanResultLimit).map(m => ({
           slug: m.slug,
@@ -2787,18 +3438,17 @@
         if (state.searchFullText && loadedBookCount < totalBooks) {
           if (canFetchOnline) {
             ftHint = (fullTextLoading || matanLoading)
-              ? `<span class="font-semibold" style="color:var(--accent)">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ ہو رہا ہے...` : `Downloading all ${totalBooks} books' text...`}</span>`
-              : `<button id="btnIndexFullTextOnline" type="button" class="px-2.5 py-1 rounded-lg accent-soft border font-semibold">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ کریں (${loadedBookCount}/${totalBooks})` : `Index All ${totalBooks} Books (${loadedBookCount}/${totalBooks})`}</button>`;
+              ? `<span class="font-semibold" style="color:var(--accent)">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ ہو رہا ہے…` : `Downloading all ${totalBooks} books' text…`}</span>`
+              : `<button data-index-fulltext="1" type="button" class="px-2.5 py-1 rounded-lg accent-soft border font-semibold">${ur ? `تمام ${totalBooks} کتابوں کا متن لوڈ کریں (${loadedBookCount}/${totalBooks})` : `Index All ${totalBooks} Books (${loadedBookCount}/${totalBooks})`}</button>`;
           } else if (!localFiles.connected) {
             ftHint = `<span class="text-amber-600 font-medium">${ur ? `مکمل ${totalPagesFmt} صفحات کے متن کے لیے مکتبہ فولڈر جوڑیں` : `Mount local folder for full ${totalPagesFmt}-page text search`}</span>`;
           }
         }
+        const speedTxt = tokens.length ? ` • ${(elapsedMs / 1000).toFixed(elapsedMs >= 1000 ? 1 : 2)}s` : '';
         document.getElementById('searchMeta').innerHTML = `
-          <span>${ur ? `${matches.length} میں سے ${totalShown} عنوانات` : `Showing ${totalShown} of ${matches.length} TOC headings`}${state.searchFullText && tokens.length ? (ur ? ` + ${fullTextTotal} صفحہ نتائج` : ` + ${fullTextTotal} page text matches`) : ''}</span>
+          <span>${ur ? `${matches.length.toLocaleString()} میں سے ${totalShown.toLocaleString()} عنوانات` : `Showing ${totalShown.toLocaleString()} of ${matches.length.toLocaleString()} TOC headings`}${state.searchFullText && tokens.length ? (ur ? ` + ${fullTextTotal.toLocaleString()} صفحہ نتائج` : ` + ${fullTextTotal.toLocaleString()} page text matches`) : ''}<span class="bidi-iso">${speedTxt}</span></span>
           ${ftHint}
         `;
-        const idxBtn = document.getElementById('btnIndexFullTextOnline');
-        if (idxBtn) idxBtn.addEventListener('click', () => { playSfx('click'); indexAllBooksForFullText(); });
 
         const listEl = document.getElementById('searchResults');
         let html = '';
@@ -2808,34 +3458,34 @@
           html += fullTextMatches.map(m => {
             const b = booksBySlug[m.slug];
             return `
-              <button type="button" data-jump-slug="${m.slug}" data-jump-page="${m.page}" data-jump-mode="text" class="search-hit-text w-full text-start rounded-2xl p-3.5 border surface hover:border-teal-400 transition-colors block shadow-sm">
+              <button type="button" data-jump-slug="${m.slug}" data-jump-page="${m.page}" data-jump-mode="text" class="search-hit-item search-hit-text w-full text-start rounded-2xl p-3.5 border surface hover:border-teal-400 transition-colors block shadow-sm">
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span class="font-semibold truncate" style="color:var(--accent)">${escHtml(getBookTitle(b))}</span>
-                  <span class="px-2 py-0.5 rounded-md elevated ink-muted shrink-0">PDF p. ${m.page}</span>
+                  <span class="px-2 py-0.5 rounded-md elevated ink-muted shrink-0 bidi-iso">PDF p. ${m.page}</span>
                 </div>
                 <p class="text-xs ink-secondary mt-1.5 line-clamp-3 ${b.direction === 'rtl' ? 'font-urdu' : ''}" dir="${b.direction}">${highlightMatch(m.snippet, qRaw, synHighlightTerms)}</p>
               </button>
             `;
           }).join('');
           if (fullTextTotal > matanResultLimit) {
-            html += `<div class="col-span-full flex justify-center pt-1"><button id="btnLoadMoreMatan" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید صفحہ نتائج دکھائیں (${fullTextTotal - matanResultLimit} باقی)` : `Show More Text Matches (${fullTextTotal - matanResultLimit} remaining)`}</button></div>`;
+            html += `<div class="col-span-full flex justify-center pt-1"><button data-more-matan="1" type="button" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید صفحہ نتائج دکھائیں (${fullTextTotal - matanResultLimit} باقی)` : `Show More Text Matches (${fullTextTotal - matanResultLimit} remaining)`}</button></div>`;
           }
         }
 
         if (!matches.length && !fullTextMatches.length) {
           html = `<div class="col-span-full text-center py-12 px-4 rounded-2xl border surface">
             <div class="text-sm font-semibold ink-primary">${ur ? 'کوئی نتیجہ نہیں ملا' : 'No matches found'}</div>
-            <p class="text-xs ink-muted mt-1">${ur ? 'اردو (طلاق)، انگریزی (divorce)، عربی (الطلاق) یا رومن اردو (talaq) میں تلاش کریں۔' : 'Try searching in Urdu (طلاق), English (divorce), Arabic (الطلاق), or Roman Urdu (talaq).'}</p>
+            <p class="text-xs ink-muted mt-1">${ur ? 'اردو (نماز)، انگریزی (prayer)، عربی (الصلاة) یا رومن اردو (namaz) میں تلاش کریں۔' : 'Try searching in Urdu (نماز), English (prayer), Arabic (الصلاة), or Roman Urdu (namaz).'}</p>
           </div>`;
         } else {
           if (fullTextMatches.length > 0) html += `<div class="col-span-full text-xs font-bold uppercase tracking-wider ink-muted pt-3">${ur ? `فہرستِ مضامین میں نتائج (${matches.length})` : `Table of Contents Matches (${matches.length})`}</div>`;
           html += matches.slice(0, searchResultLimit).map(t => {
             const b = booksBySlug[t.slug];
             return `
-              <button type="button" data-jump-slug="${t.slug}" data-jump-page="${t.pdf || 1}" class="w-full text-start rounded-xl p-3.5 border surface hover:border-teal-400 transition-colors block space-y-1.5">
+              <button type="button" data-jump-slug="${t.slug}" data-jump-page="${t.pdf || 1}" class="search-hit-item w-full text-start rounded-xl p-3.5 border surface hover:border-teal-400 transition-colors block space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-semibold truncate" style="color:var(--accent)">${escHtml(b.title_urdu)} &bull; ${escHtml(b.title_english)}</span>
-                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md elevated ink-secondary shrink-0">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md elevated ink-secondary shrink-0 bidi-iso">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
                 </div>
                 <div class="font-urdu text-sm sm:text-base font-bold ink-primary" dir="rtl">${highlightMatch(t.ur, qRaw)}</div>
                 <div class="grid sm:grid-cols-2 gap-1 text-xs" dir="ltr">
@@ -2847,39 +3497,11 @@
             `;
           }).join('');
           if (matches.length > searchResultLimit) {
-            html += `<div class="col-span-full flex justify-center pt-2"><button id="btnLoadMoreSearch" type="button" class="h-10 px-5 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید دکھائیں (${matches.length - searchResultLimit} باقی)` : `Show More (${matches.length - searchResultLimit} remaining)`}</button></div>`;
+            html += `<div class="col-span-full flex justify-center pt-2"><button data-more-toc="1" type="button" class="h-10 px-5 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید دکھائیں (${matches.length - searchResultLimit} باقی)` : `Show More (${matches.length - searchResultLimit} remaining)`}</button></div>`;
           }
         }
 
         listEl.innerHTML = html;
-        listEl.querySelectorAll('[data-jump-slug]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            if (qRaw) saveRecentSearch(qRaw);
-            const jumpSyns = [];
-            expandedGroups.forEach(g => { for (let i = 1; i < g.length; i++) jumpSyns.push(g[i]); });
-            state.activeHighlightQuery = qRaw || '';
-            state.activeHighlightSyns = qRaw ? jumpSyns : [];
-            if (btn.dataset.jumpMode) state.readerMode = btn.dataset.jumpMode;
-            openReader(btn.dataset.jumpSlug, parseInt(btn.dataset.jumpPage, 10) || 1);
-          });
-        });
-        const moreMatanBtn = document.getElementById('btnLoadMoreMatan');
-        if (moreMatanBtn) {
-          moreMatanBtn.addEventListener('click', () => {
-            playSfx('click');
-            matanResultLimit += 60;
-            renderSearch();
-          });
-        }
-        const moreBtn = document.getElementById('btnLoadMoreSearch');
-        if (moreBtn) {
-          moreBtn.addEventListener('click', () => {
-            playSfx('click');
-            searchResultLimit += 60;
-            renderSearch();
-          });
-        }
       }
 
       // VIEW 3: BOOK DETAIL
@@ -2988,6 +3610,7 @@
         document.getElementById('btnDetailBm').addEventListener('click', () => { toggleBookBookmark(b.slug); renderBookDetail(); });
         document.getElementById('btnDetailCite').addEventListener('click', () => openCitationModal(b.slug, lastHist ? lastHist.page : 1));
 
+        detailTocLimit = 80;
         function renderDetailToc(filterStr) {
           const toks = normText(filterStr).split(' ').filter(Boolean);
           const rows = toc.filter(t => !toks.length || toks.every(tok => t.nAll.includes(tok)));
@@ -2996,7 +3619,8 @@
             list.innerHTML = `<div class="p-8 text-center text-xs ink-muted">${ur ? 'کوئی متعلقہ باب نہیں ملا۔' : 'No matching chapters.'}</div>`;
             return;
           }
-          list.innerHTML = rows.map(t => {
+          const slice = rows.slice(0, detailTocLimit);
+          let html = slice.map(t => {
             const indent = t.level >= 3 ? '2.25rem' : t.level === 2 ? '1.5rem' : '1rem';
             const lvlCls = t.level >= 3 ? 'toc-lvl-3' : t.level === 2 ? 'toc-lvl-2' : '';
             return `
@@ -3011,18 +3635,36 @@
                   </div>
                 </div>
                 <div class="text-end shrink-0 pt-0.5">
-                  <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-lg elevated ink-primary">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
-                  ${t.printed != null ? `<div class="text-[11px] ink-muted mt-0.5">${ur ? 'کتاب' : 'Book'} ${t.printed}</div>` : ''}
+                  <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-lg elevated ink-primary bidi-iso">${ur ? 'ص' : 'p.'} ${t.pdf || 1}</span>
+                  ${t.printed != null ? `<div class="text-[11px] ink-muted mt-0.5 bidi-iso">${ur ? 'کتاب' : 'Book'} ${t.printed}</div>` : ''}
                 </div>
               </button>
             `;
           }).join('');
-          list.querySelectorAll('[data-toc-page]').forEach(btn => {
-            btn.addEventListener('click', () => { playSfx('click'); openReader(b.slug, parseInt(btn.dataset.tocPage, 10) || 1); });
-          });
+          if (rows.length > detailTocLimit) {
+            html += `<div class="p-3 text-center"><button type="button" data-detail-toc-more="1" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${ur ? `مزید ابواب دکھائیں (${rows.length - detailTocLimit} باقی)` : `Show More Chapters (${rows.length - detailTocLimit} remaining)`}</button></div>`;
+          }
+          list.innerHTML = html;
         }
+        const dtList = document.getElementById('detailTocList');
+        dtList.addEventListener('click', e => {
+          const more = e.target.closest('[data-detail-toc-more]');
+          if (more) {
+            playSfx('click');
+            detailTocLimit += 100;
+            renderDetailToc(document.getElementById('detailTocFilter').value);
+            return;
+          }
+          const btn = e.target.closest('[data-toc-page]');
+          if (btn) { playSfx('click'); openReader(b.slug, parseInt(btn.dataset.tocPage, 10) || 1); }
+        });
         renderDetailToc('');
-        document.getElementById('detailTocFilter').addEventListener('input', e => renderDetailToc(e.target.value));
+        document.getElementById('detailTocFilter').addEventListener('input', e => {
+          const val = e.target.value;
+          detailTocLimit = 80;
+          if (detailTocDebounce) clearTimeout(detailTocDebounce);
+          detailTocDebounce = setTimeout(() => renderDetailToc(val), 130);
+        });
       }
 
       // VIEW 4: SAVED, NOTES & HISTORY
@@ -3178,9 +3820,9 @@
         }
       }
 
-      // 3-TIER ASSET RESOLVER
-      async function ensureLocalBookLoaded(slug) {
+      async function ensureLocalBookLoaded(slug, opts) {
         if (localFiles.loadedBooks[slug]) return localFiles.loadedBooks[slug];
+        const silent = !!(opts && opts.silentProgress);
         const f = localFiles.bookJsonFiles[slug];
         if (f) {
           try {
@@ -3201,12 +3843,29 @@
         const base = maktabaBaseUrl();
         if (base) {
           try {
+            const startTs = Date.now();
             const resp = await fetch(`${base}/books/${slug}/book.json`);
             if (resp.ok) {
-              localFiles.loadedBooks[slug] = await resp.json();
+              if (!silent) {
+                const total = resp.headers.get('Content-Encoding') ? 0 : (parseInt(resp.headers.get('Content-Length') || '0', 10) || 0);
+                const blob = await readResponseWithProgress(resp, received => {
+                  const pct = total ? Math.min(99, Math.round(received * 100 / total)) : null;
+                  const meta = total ? progressMeta(received, total, startTs) : fmtMB(received);
+                  gprog.chipShow(isUrUi() ? 'کتاب کا متن لوڈ ہو رہا ہے' : 'Loading book text', pct, meta);
+                  const loadLbl = document.getElementById('readerTextLoadMeta');
+                  if (loadLbl) loadLbl.textContent = (pct !== null ? pct + '% • ' : '') + meta;
+                });
+                const txt = await blob.text();
+                localFiles.loadedBooks[slug] = JSON.parse(txt);
+                gprog.chipHide();
+              } else {
+                localFiles.loadedBooks[slug] = await resp.json();
+              }
               return localFiles.loadedBooks[slug];
             }
-          } catch (e) {}
+          } catch (e) {
+            if (!silent) gprog.chipHide();
+          }
         }
         return null;
       }
@@ -3219,12 +3878,15 @@
           return localFiles.pageUrls[key];
         }
         const offlineKey = slug + '/pages/' + fname;
-        if (offlineUrls[offlineKey]) return offlineUrls[offlineKey];
+        if (offlineUrls[offlineKey]) {
+          offlineUrlSet(offlineKey, offlineUrls[offlineKey]);
+          return offlineUrls[offlineKey];
+        }
         if (state.offlineBooks[slug]) {
           const blob = await offlineGet(offlineKey);
           if (blob) {
             const u = URL.createObjectURL(blob);
-            offlineUrls[offlineKey] = u;
+            offlineUrlSet(offlineKey, u);
             return u;
           }
         }
@@ -3284,19 +3946,210 @@
       }
 
       function applyScanZoomDom() {
-        const zoomLbl = document.getElementById('zoomLabel');
-        if (zoomLbl) zoomLbl.textContent = state.readerZoom + '%';
-        if (typeof syncQuickZoomLabel === 'function') syncQuickZoomLabel();
-        const imgEl = document.getElementById('readerPageImg');
-        const wrapEl = document.getElementById('readerScanWrap');
-        if (!imgEl || !wrapEl) return;
-        const widthPct = Math.max(60, Math.min(220, state.readerZoom));
-        const isZoomed = widthPct > 100;
-        wrapEl.classList.toggle('is-zoomed', isZoomed);
-        imgEl.classList.toggle('scan-img-zoomed', isZoomed);
-        imgEl.classList.toggle('scan-img-fit', !isZoomed);
-        imgEl.style.width = widthPct + '%';
-        imgEl.style.maxWidth = isZoomed ? 'none' : '100%';
+        state.readerFitMode = 'width';
+        applyReaderTransform();
+      }
+
+      const MATAN_HEADING_CUE_RE = /^(عرضِ?\s*ناشر|مقدمہ|تمہید|پیش\s*لفظ|انتساب|دیباچہ|فہرست(\s*مضامین)?|فائدہ|تنبیہ|مسئلہ|خلاصہ|نتیجہ|حرفِ?\s*آخر|تقریظ|خطبہ(\s*نمبر)?\s*[\d۰-۹]*|باب\s*[\d۰-۹]*|فصل\s*[\d۰-۹]*|نوٹ|حوالہ|اشاعت|تبصرہ|خاتمہ|تکملہ|تعارف|سوال|جواب)(\s*[:\-–—]|$)/;
+      const MATAN_CLOSING_RE = /^(دعاؤں کا طالب|والسلام|واللہ اعلم|آمین(\s|$)|فقط\s*والسلام|طالبِ?\s*دعا)/;
+      const MATAN_META_CUE_RE = /(دار\s*المطالعہ|مکتبہ|ناشر|مؤلف|مصنف|پبلشر|TEL\.?|فون|اشاعت|طبع|ضلع|بہاولپور|پاکستان|کراچی|لاہور|DAR-UL|MAKTABA|EDITION|ISBN)/i;
+      const MATAN_TOC_LINE_RE = /^(.{3,130}?)(?:\s*(?:\|\s*|[.…۔•·]{2,}\s*))([0-9۰-۹]{1,4})\s*$/;
+
+      function isBismillahLine(line) {
+        const n = normText(line);
+        return n === 'بسم اللہ الرحمن الرحیم' || n === 'بسم اللہ' || (line.length < 48 && n.includes('بسم اللہ الرحمن الرحیم'));
+      }
+
+      function isRunningHeaderLine(line, book) {
+        const t = line.trim();
+        if (t.length < 8 || t.length > 140) return false;
+        if (/[.…]{3,}\s*○\s*[.…]{3,}/.test(t)) return true;
+        if (book && book.title_urdu && t.includes('فہرست مضامین') && /\d|[۰-۹]/.test(t) && t.length < 80) return true;
+        if (/^خطبات\s*فقیر\s+[\d۰-۹]+\s+[\d۰-۹]+/.test(t)) return true;
+        return false;
+      }
+
+      function isMetaPage(lines, pnum) {
+        if (pnum > 5) return false;
+        if (lines.length < 3 || lines.length > 14) return false;
+        if (lines.some(l => l.length > 145)) return false;
+        const avgLen = lines.reduce((s, l) => s + l.length, 0) / lines.length;
+        if (avgLen > 68) return false;
+        const joined = lines.join(' ');
+        let hits = 0;
+        if (MATAN_META_CUE_RE.test(joined)) hits += 2;
+        if (/دامت برکاتہم|رحمۃ اللہ علیہ|نقشبندی|مجددی|پیر\s*ذوالفقار|مولانا/.test(joined)) hits += 1;
+        if (lines.filter(l => /۔/.test(l)).length <= 1) hits += 1;
+        return hits >= 4;
+      }
+
+      function isLikelyHeadingLine(line, detectedSet, tocSet) {
+        const t = line.trim();
+        if (!t || t.length > 96) return 0;
+        const nt = normText(t);
+        if (tocSet && tocSet.has(nt)) return 2;
+        if (detectedSet && detectedSet.has(nt)) return 2;
+        if (MATAN_HEADING_CUE_RE.test(t) && t.length <= 60) return 2;
+        if (t.length <= 52 && /[:：]$/.test(t) && !/[۔.!؟]$/.test(t.slice(0, -1)) && t.split(/\s+/).length <= 8) return 3;
+        return 0;
+      }
+
+      function isLikelyPoetryLine(line) {
+        const t = line.trim();
+        if (t.length < 12 || t.length > 68) return false;
+        if (/[۔:.!?؟]$/.test(t)) return false;
+        if (/﴿|﴾|«|»|"|“|”/.test(t)) return false;
+        if (MATAN_TOC_LINE_RE.test(t)) return false;
+        const words = t.split(/\s+/).length;
+        return words >= 4 && words <= 14;
+      }
+
+      function formatInlineSegment(raw, hlQ, hlSyns) {
+        const hi = s => hlQ ? highlightMatch(s, hlQ, hlSyns) : escHtml(s);
+        const re = /(﴿[^﴾]+﴾|﴾[^﴿]+﴿|["“][^"”\n]{6,220}["”]|\((?:[^()\n]{2,46})\)|(?:صلی اللہ علیہ وسلم|رحمۃ اللہ علیہ|رحمه الله تعالى|رضی اللہ عنہ|رضی اللہ عنہا|رضی اللہ عنہم|علیہ السلام|جل جلالہ|سبحانہ و تعالیٰ|ﷺ))/g;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = re.exec(raw)) !== null) {
+          if (m.index > last) out += hi(raw.slice(last, m.index));
+          const tok = m[0];
+          if (tok.startsWith('﴿') || tok.startsWith('﴾')) {
+            out += `<span class="matan-ayah-inline" dir="rtl">${hi(tok)}</span>`;
+          } else if ((tok.startsWith('"') || tok.startsWith('“')) && /[\u064B-\u065F]/.test(tok)) {
+            out += `<em class="matan-quote-ar">${hi(tok)}</em>`;
+          } else if (tok.startsWith('(') && tok.endsWith(')') && /(ص|صفحہ|مسلم|بخاری|ترمذی|نسائی|ابوداؤد|احمد|قرآن|سورہ|آیت|تمنائے|خطبات|بحوالہ|رواہ|متفق|ایضاً|\d|[۰-۹])/i.test(tok)) {
+            out += `<span class="matan-cite">${hi(tok)}</span>`;
+          } else if (/صلی اللہ|رحمۃ اللہ|رحمه الله|رضی اللہ|علیہ السلام|جل جلالہ|سبحانہ و تعالیٰ|ﷺ/.test(tok)) {
+            out += `<span class="matan-honorific">${hi(tok)}</span>`;
+          } else {
+            out += hi(tok);
+          }
+          last = m.index + tok.length;
+        }
+        if (last < raw.length) out += hi(raw.slice(last));
+        return out;
+      }
+
+      function formatMatanPage(rawText, pageMeta, book, headingsHere, opts) {
+        const hlQ = (opts && opts.hlQ) || '';
+        const hlSyns = (opts && opts.hlSyns) || [];
+        const rich = opts && opts.rich !== false;
+        const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+        if (!text) return '';
+        if (!rich) {
+          return hlQ ? highlightMatch(text, hlQ, hlSyns) : escHtml(text);
+        }
+
+        const rawLines = text.split('\n').map(l => l.replace(/\s+$/g, '')).filter((l, idx, arr) => l.trim().length > 0 || (idx > 0 && idx < arr.length - 1 && arr[idx - 1].trim().length > 0));
+        const nonEmptyLines = rawLines.map(l => l.trim()).filter(Boolean);
+        const tocSet = new Set((headingsHere || []).map(h => normText(h.ur)).filter(Boolean));
+        const detArr = (pageMeta && Array.isArray(pageMeta.detected_headings)) ? pageMeta.detected_headings : [];
+        const detectedSet = new Set(detArr.map(h => normText(h)).filter(Boolean));
+
+        const out = [];
+        let startIdx = 0;
+
+        if (nonEmptyLines.length > 0 && isRunningHeaderLine(nonEmptyLines[0], book)) {
+          out.push(`<div class="matan-running-head">${escHtml(nonEmptyLines[0])}</div>`);
+          startIdx = 1;
+        } else if (nonEmptyLines.length > 1 && /^[0-9۰-۹]{1,4}$/.test(nonEmptyLines[0])) {
+          out.push(`<div class="matan-running-head">${escHtml(isUrUi() ? ('صفحہ ' + nonEmptyLines[0]) : ('Page ' + nonEmptyLines[0]))}</div>`);
+          startIdx = 1;
+        }
+
+        const bodyLines = nonEmptyLines.slice(startIdx);
+        const tocLikeCount = bodyLines.filter(l => MATAN_TOC_LINE_RE.test(l)).length;
+        if (bodyLines.length >= 4 && tocLikeCount >= Math.max(3, Math.floor(bodyLines.length * 0.55))) {
+          const tocHtml = ['<div class="matan-toc-list">'];
+          bodyLines.forEach(line => {
+            const tm = line.match(MATAN_TOC_LINE_RE);
+            if (tm) {
+              tocHtml.push(`<div class="matan-toc-item"><span class="matan-toc-item-title">${formatInlineSegment(tm[1].trim(), hlQ, hlSyns)}</span><span class="matan-toc-item-dots" aria-hidden="true"></span><span class="matan-toc-item-pg">${escHtml(tm[2].trim())}</span></div>`);
+            } else if (isBismillahLine(line)) {
+              out.push(`<div class="matan-bismillah" dir="rtl">${escHtml(line)}</div>`);
+            } else {
+              tocHtml.push(`<div class="matan-h3" style="margin:0.4em 12px">${formatInlineSegment(line, hlQ, hlSyns)}</div>`);
+            }
+          });
+          tocHtml.push('</div>');
+          out.push(tocHtml.join(''));
+          return out.join('');
+        }
+
+        if (isMetaPage(bodyLines, (pageMeta && pageMeta.page_number) || 99)) {
+          const card = ['<div class="matan-meta-card">'];
+          let footerLines = [];
+          bodyLines.forEach((line, i) => {
+            if (isBismillahLine(line) || /^اللہ سبحانہ و تعالیٰ$/.test(line)) {
+              card.push(`<div class="matan-bismillah" style="font-size:1.18em;margin:0.2em auto 0.5em">${escHtml(line)}</div>`);
+            } else if (MATAN_META_CUE_RE.test(line)) {
+              footerLines.push(formatInlineSegment(line, hlQ, hlSyns));
+            } else if (i === 0 || (i === 1 && bodyLines[0].length < 28)) {
+              card.push(`<h2 class="matan-meta-title">${formatInlineSegment(line, hlQ, hlSyns)}</h2>`);
+            } else if (/دامت برکاتہم|رحمۃ اللہ علیہ|پیر ذوالفقار|مولانا/.test(line)) {
+              card.push(`<div class="matan-meta-author">${formatInlineSegment(line, hlQ, hlSyns)}</div>`);
+            } else if (line.length > 48) {
+              card.push(`<p class="matan-meta-subtitle">${formatInlineSegment(line, hlQ, hlSyns)}</p>`);
+            } else {
+              card.push(`<div class="matan-meta-subtitle" style="font-style:normal;font-weight:600">${formatInlineSegment(line, hlQ, hlSyns)}</div>`);
+            }
+          });
+          if (footerLines.length) {
+            card.push(`<div class="matan-meta-footer">${footerLines.join('<br/>')}</div>`);
+          }
+          card.push('</div>');
+          out.push(card.join(''));
+          return out.join('');
+        }
+
+        for (let i = 0; i < bodyLines.length; i++) {
+          const line = bodyLines[i];
+          if (isBismillahLine(line)) {
+            out.push(`<div class="matan-bismillah" dir="rtl">${formatInlineSegment(line, hlQ, hlSyns)}</div>`);
+            continue;
+          }
+          if (/^﴿[^﴾]+﴾$/.test(line) || (line.startsWith('﴿') && line.endsWith('﴾'))) {
+            out.push(`<div class="matan-ayah-block" dir="rtl">${hlQ ? highlightMatch(line, hlQ, hlSyns) : escHtml(line)}</div>`);
+            continue;
+          }
+          const qaMatch = line.match(/^(سوال|جواب|فائدہ|تنبیہ|نوٹ|حوالہ|مسئلہ|ترجمہ|تشریح)(\s*[:：]\s*)(.+)$/);
+          if (qaMatch) {
+            out.push(`<p class="matan-p"><strong class="matan-qa-label">${escHtml(qaMatch[1] + qaMatch[2])}</strong>${formatInlineSegment(qaMatch[3], hlQ, hlSyns)}</p>`);
+            continue;
+          }
+          const hLevel = isLikelyHeadingLine(line, detectedSet, tocSet);
+          if (hLevel > 0) {
+            if (hLevel === 2) out.push(`<h3 class="matan-h2">${formatInlineSegment(line, hlQ, hlSyns)}</h3>`);
+            else out.push(`<h4 class="matan-h3">${formatInlineSegment(line, hlQ, hlSyns)}</h4>`);
+            continue;
+          }
+          if (MATAN_CLOSING_RE.test(line) && line.length < 70) {
+            const grp = [formatInlineSegment(line, hlQ, hlSyns)];
+            while (i + 1 < bodyLines.length && bodyLines[i + 1].length < 65) {
+              i++;
+              grp.push(formatInlineSegment(bodyLines[i], hlQ, hlSyns));
+            }
+            out.push(`<div class="matan-salutation">${grp.join('<br/>')}</div>`);
+            continue;
+          }
+          if (isLikelyPoetryLine(line) && i + 1 < bodyLines.length && isLikelyPoetryLine(bodyLines[i + 1])) {
+            const verse = [];
+            while (i < bodyLines.length && isLikelyPoetryLine(bodyLines[i]) && verse.length < 8) {
+              verse.push(`<div class="matan-verse-line">${formatInlineSegment(bodyLines[i], hlQ, hlSyns)}</div>`);
+              i++;
+            }
+            i--;
+            out.push(`<div class="matan-verse">${verse.join('')}</div>`);
+            continue;
+          }
+          if ((line.startsWith('حدیث') || line.startsWith('فرمایا') || line.startsWith('ارشاد')) && line.length < 320 && /["“«﴿]/.test(line)) {
+            out.push(`<blockquote class="matan-blockquote">${formatInlineSegment(line, hlQ, hlSyns)}</blockquote>`);
+            continue;
+          }
+          out.push(`<p class="matan-p${i === 0 ? ' matan-p-lead' : ''}">${formatInlineSegment(line, hlQ, hlSyns)}</p>`);
+        }
+
+        return out.join('');
       }
 
       function renderScanFallback(stage, isError) {
@@ -3339,6 +4192,40 @@
         if (nextBtn) nextBtn.disabled = pnum >= b.page_count;
       }
 
+      function syncReaderFlagsUi(slug, pnum) {
+        const ur = isUrUi();
+        const isPageBm = state.bookmarkedPages.some(x => x.slug === slug && x.page === pnum);
+        const bmIcon = document.getElementById('readerBmIcon');
+        if (bmIcon) {
+          bmIcon.setAttribute('fill', isPageBm ? 'var(--accent)' : 'none');
+          bmIcon.setAttribute('stroke', isPageBm ? 'var(--accent)' : 'currentColor');
+        }
+        const hasNote = !!state.notes[slug + '::' + pnum];
+        const nd = document.getElementById('readerNoteDot');
+        if (nd) nd.classList.toggle('hidden', !hasNote);
+        const optsDot = document.getElementById('readerOptsNoteDot');
+        if (optsDot) optsDot.classList.toggle('hidden', !hasNote);
+        const mobDot = document.getElementById('readerNoteDotMobile');
+        if (mobDot) mobDot.classList.toggle('hidden', !hasNote);
+        document.querySelectorAll('.paper-opt-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.paper === state.readerPaper);
+        });
+        const niBtn = document.getElementById('btnToggleNightInvert');
+        if (niBtn) niBtn.textContent = (ur ? 'نائٹ اسکین: ' : 'Night Scan Invert: ') + (state.readerNightInvert ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off'));
+        const scanImg = document.getElementById('readerPageImg');
+        if (scanImg) scanImg.classList.toggle('scan-night-invert', !!state.readerNightInvert);
+        const stage = document.getElementById('readerStage');
+        if (stage) stage.style.background = state.readerPaper === 'sepia' ? '#f4ead5' : state.readerPaper === 'dark' ? '#0b1120' : 'var(--bg-app)';
+        const paperCard = stage && stage.querySelector('[data-text-paper]');
+        if (paperCard) {
+          paperCard.classList.remove('reader-paper-white', 'reader-paper-sepia', 'reader-paper-dark');
+          paperCard.classList.add(state.readerPaper === 'sepia' ? 'reader-paper-sepia' : state.readerPaper === 'dark' ? 'reader-paper-dark' : 'reader-paper-white');
+        }
+        applyUrduFont();
+        applyMatanSpacing();
+        syncQuickZoomLabel();
+      }
+
       async function renderReader() {
         const seq = ++readerRenderSeq;
         const slug = state.readerSlug;
@@ -3348,12 +4235,13 @@
         const hideReaderBar = () => gprog.hideTop();
         const ur = isUrUi();
         const pnum = state.readerPage;
-        const pageChanged = lastRenderedReaderSlug !== slug || lastRenderedReaderPage !== pnum;
+        const pageChanged = lastRenderedReaderSlug !== slug || lastRenderedReaderPage !== pnum || lastRenderedReaderMode !== state.readerMode;
         lastRenderedReaderSlug = slug;
         lastRenderedReaderPage = pnum;
+        lastRenderedReaderMode = state.readerMode;
 
         state.history[slug] = { page: pnum, ts: Date.now() };
-        storage.set('history', state.history);
+        scheduleSaveHistory();
 
         document.getElementById('readerTitle').textContent = getBookTitle(b);
         updateReaderChromeMeta(b, pnum);
@@ -3408,7 +4296,7 @@
                 <div id="readerScanLoader" class="scan-loader">
                   <div class="w-8 h-8 rounded-full border-2 border-teal-500/30 border-t-teal-500 animate-spin"></div>
                 </div>
-                <img id="readerPageImg" src="${imgUrl}" alt="Page ${pnum}" draggable="false" class="rounded-xl shadow-md border select-none cursor-pointer transition-opacity duration-150 opacity-0 ${invCls} ${isZoomed ? 'scan-img-zoomed' : 'scan-img-fit'}" style="width:${widthPct}%;max-width:${isZoomed ? 'none' : '100%'};border-color:var(--border-subtle)" />
+                <img id="readerPageImg" src="${imgUrl}" alt="Page ${pnum}" fetchpriority="high" decoding="async" draggable="false" class="rounded-xl shadow-md border select-none cursor-pointer transition-opacity duration-150 opacity-0 ${invCls} ${isZoomed ? 'scan-img-zoomed' : 'scan-img-fit'}" style="width:${widthPct}%;max-width:${isZoomed ? 'none' : '100%'};border-color:var(--border-subtle)" />
               </div>
             `;
             const imgEl = document.getElementById('readerPageImg');
@@ -3457,38 +4345,77 @@
             renderScanFallback(stage, false);
           }
         } else {
-          stage.innerHTML = `<div class="my-auto mx-auto py-12"><div class="w-8 h-8 rounded-full border-2 border-teal-500/30 border-t-teal-500 animate-spin"></div></div>`;
+          stage.innerHTML = `<div class="my-auto mx-auto py-12 flex flex-col items-center gap-3 text-center"><div class="w-8 h-8 rounded-full border-2 border-teal-500/30 border-t-teal-500 animate-spin"></div><div id="readerTextLoadMeta" class="text-xs ink-muted bidi-iso">${ur ? 'صفحہ کا متن لوڈ ہو رہا ہے…' : 'Loading page text…'}</div></div>`;
           const loaded = await ensureLocalBookLoaded(slug);
           if (seq !== readerRenderSeq) return;
           let pageText = '';
+          let pageMeta = null;
           let isFullLoaded = false;
-          if (loaded && loaded.pages && loaded.pages[pnum - 1]) {
-            pageText = loaded.pages[pnum - 1].text || '';
-            isFullLoaded = true;
-          } else if (matanIndex[slug]) {
-            const mp = matanIndex[slug].find(x => x.page_number === pnum);
-            if (mp) { pageText = mp.text || ''; isFullLoaded = true; }
-          } else {
-            const exact = (APP_DATA.samples[slug] || []).find(s => s.page === pnum);
-            if (exact) pageText = exact.text;
+          let isSamplePreview = false;
+          if (loaded && Array.isArray(loaded.pages)) {
+            const pByIdx = loaded.pages[pnum - 1];
+            const found = (pByIdx && pByIdx.page_number === pnum) ? pByIdx : loaded.pages.find(x => x.page_number === pnum);
+            if (found) {
+              pageText = found.text || '';
+              pageMeta = found;
+              isFullLoaded = true;
+            }
           }
+          if (!isFullLoaded && matanIndex[slug]) {
+            const mp = matanIndex[slug].find(x => x.page_number === pnum);
+            if (mp) { pageText = mp.text || ''; pageMeta = mp; isFullLoaded = true; }
+          }
+          if (!isFullLoaded) {
+            const exact = (APP_DATA.samples[slug] || []).find(s => s.page === pnum);
+            if (exact) { pageText = exact.text; pageMeta = { page_number: exact.page, printed_page: exact.printed_page }; isSamplePreview = true; }
+          }
+          currentPageTextCache = pageText;
+          currentPageMetaCache = pageMeta;
 
           const basePx = b.direction === 'rtl' ? 18 : 16;
           const fontSizePx = Math.round(basePx * (state.readerZoom / 100));
           const textFontCls = b.direction === 'rtl' ? 'font-urdu text-right' : 'text-left';
           const headingsHere = bookToc.filter(t => t.pdf === pnum);
+          const wordCount = pageText ? pageText.trim().split(/\s+/).filter(Boolean).length : 0;
+          const readMins = Math.max(1, Math.round(wordCount / 160));
+          const printedDisp = (pageMeta && pageMeta.printed_page != null) ? pageMeta.printed_page : Math.max(0, pnum - (b.page_offset || 0));
+          const authorDisp = ur ? (b.author_urdu || 'حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ') : (b.author_english || 'Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)');
+          const formattedBody = pageText ? formatMatanPage(pageText, pageMeta, b, headingsHere, {
+            rich: !!state.readerMatanRich,
+            hlQ: state.activeHighlightQuery,
+            hlSyns: state.activeHighlightSyns
+          }) : '';
+          applyMatanSpacing();
+
           stage.innerHTML = `
-            <div data-text-paper="1" class="max-w-4xl w-full mx-auto rounded-2xl border p-4 sm:p-8 shadow-sm space-y-4 ${paperCls}" style="border-color:var(--border-subtle)">
+            <article data-text-paper="1" class="reader-paper-card ${paperCls}">
+              <header class="matan-meta-banner">
+                <div class="matan-meta-book min-w-0">
+                  <span class="${fontClassForLang(state.displayLang)} truncate" dir="${isRtlLang(state.displayLang) ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(b))}</span>
+                  <span class="opacity-60 hidden sm:inline">•</span>
+                  <span class="hidden sm:inline opacity-80 truncate">${escHtml(authorDisp)}</span>
+                </div>
+                <div class="matan-meta-pills shrink-0">
+                  <span class="matan-meta-pill bidi-iso">${ur ? 'PDF ' : 'PDF p.'}${pnum}/${b.page_count}</span>
+                  ${printedDisp > 0 ? `<span class="matan-meta-pill bidi-iso">${ur ? 'کتاب ' : 'Book p.'}${printedDisp}</span>` : ''}
+                  ${wordCount > 20 ? `<span class="opacity-75 bidi-iso">~${readMins} min</span>` : ''}
+                </div>
+              </header>
               ${headingsHere.length ? `
-                <div class="pb-3 border-b space-y-1" style="border-color:var(--border-subtle)">
-                  ${headingsHere.map(h => `
-                    <div class="font-urdu text-lg font-bold" dir="rtl">${state.activeHighlightQuery ? highlightMatch(h.ur, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ur)}</div>
-                    <div class="text-xs opacity-75" dir="ltr">${state.activeHighlightQuery ? highlightMatch(h.en, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.en)} &bull; ${state.activeHighlightQuery ? highlightMatch(h.ru, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ru)}</div>
-                  `).join('')}
+                <div class="matan-toc-banner space-y-1">
+                  ${headingsHere.map(h => {
+                    const hLvlCls = h.level >= 3 ? 'matan-toc-h3' : h.level === 2 ? 'matan-toc-h2' : 'matan-toc-h1';
+                    return `
+                      <h2 class="matan-toc-h ${hLvlCls} font-urdu" dir="rtl">${state.activeHighlightQuery ? highlightMatch(h.ur, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ur)}</h2>
+                      <div class="matan-toc-sub" dir="ltr">${state.activeHighlightQuery ? highlightMatch(h.en, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.en)}${h.ru ? ' • ' + (state.activeHighlightQuery ? highlightMatch(h.ru, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(h.ru)) : ''}</div>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
+              ${isSamplePreview ? `<div class="matan-preview-notice mb-3">${ur ? 'آف لائن نمونہ متن دکھایا جا رہا ہے۔ مکمل صفحے کے لیے maktaba فولڈر جوڑیں یا کتاب آف لائن محفوظ کریں۔' : 'Showing an offline preview snippet. Connect the maktaba/ folder or save this book offline for the full page text.'}</div>` : ''}
               ${pageText ? `
-                <div class="flex items-center justify-end gap-1">
+                <div class="flex items-center justify-end gap-1 mb-3">
+                  <button id="btnToggleMatanRichInline" type="button" title="${ur ? 'فارمیٹنگ آن / آف' : 'Toggle Rich Formatting'}" class="h-8 px-2.5 rounded-lg border text-[11px] font-bold opacity-85 hover-row ${state.readerMatanRich ? 'accent-soft' : ''}" style="border-color:var(--border-subtle)">${state.readerMatanRich ? 'Aa+' : 'Aa'}</button>
                   ${state.showTextDisclaimer ? `<button id="btnTextBetaInfo" type="button" title="${ur ? 'بیٹا وضاحت' : 'Beta disclaimer'}" aria-label="${ur ? 'بیٹا وضاحت' : 'Beta disclaimer'}" class="w-8 h-8 rounded-lg border flex items-center justify-center opacity-75 hover-row" style="border-color:var(--border-subtle)">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
                   </button>` : ''}
@@ -3499,16 +4426,29 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
                   </button>
                 </div>
-                <div id="readerMatanBody" class="whitespace-pre-wrap leading-loose break-words ${textFontCls}" dir="${b.direction}" style="font-size:${fontSizePx}px">${state.activeHighlightQuery ? highlightMatch(pageText, state.activeHighlightQuery, state.activeHighlightSyns) : escHtml(pageText)}</div>
+                <div id="readerMatanBody" class="matan-body ${state.readerMatanRich ? '' : 'matan-plain'} ${textFontCls}" dir="${b.direction}" style="font-size:${fontSizePx}px">${formattedBody}</div>
+                <footer class="matan-foot-bar">
+                  <span class="bidi-iso">${wordCount.toLocaleString()} ${ur ? 'الفاظ' : 'words'} • ${pageText.length.toLocaleString()} ${ur ? 'حروف' : 'chars'}</span>
+                  <span>${escHtml(ur ? 'اصل کتاب کی تصدیق کے لیے اسکین موڈ دیکھیں' : 'Switch to Scan mode to verify original printed page')}</span>
+                </footer>
               ` : `
                 <div class="py-8 text-center space-y-3">
                   <p class="text-sm font-semibold">${isFullLoaded ? (ur ? 'اس صفحے پر تحریری متن موجود نہیں (سرورق یا خالی صفحہ)۔' : 'This page has no extracted body text (cover or blank page).') : (ur ? 'تمام ' + b.page_count + ' صفحات کا یونیکوڈ متن لوڈ کرنے کے لیے maktaba فولڈر جوڑیں۔' : 'Connect your extracted maktaba/ folder to load full Unicode text for all ' + b.page_count + ' pages.')}</p>
                   ${!isFullLoaded ? `<button id="btnTextMount" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold accent-bg">${ur ? 'maktaba فولڈر جوڑیں' : 'Connect maktaba/ Folder'}</button>` : ''}
                 </div>
               `}
-            </div>
+            </article>
           `;
           hideReaderBar();
+          const richInlineBtn = document.getElementById('btnToggleMatanRichInline');
+          if (richInlineBtn) richInlineBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playSfx('click');
+            state.readerMatanRich = !state.readerMatanRich;
+            storage.set('readerMatanRich', state.readerMatanRich);
+            applyMatanSpacing();
+            renderReader();
+          });
           const copyBtn = document.getElementById('btnCopyPageText');
           if (copyBtn) copyBtn.addEventListener('click', () => copyText(pageText, ur ? 'صفحہ کا متن کاپی ہو گیا' : 'Page text copied'));
           if (state.activeHighlightQuery) {
@@ -3610,7 +4550,11 @@
       }
 
       function handleFullscreenChange() {
-        if (!currentFullscreenElement() && state.readerImmersive) toggleImmersive();
+        if (!currentFullscreenElement() && state.readerImmersive) {
+          state.readerImmersive = false;
+          document.getElementById('readerOverlay').classList.remove('reader-immersive');
+          document.getElementById('btnExitImmersive').classList.add('hidden');
+        }
         syncFullscreenUi();
       }
 
@@ -3727,57 +4671,33 @@
         setTxt('btnDlArchiveAll', ur ? 'تمام .zip ڈاؤن لوڈ کریں' : 'Download All (.zip)');
         setTxt('btnDlRemoveOffline', ur ? 'آف لائن کاپیاں ہٹائیں' : 'Remove Offline Copies');
         setTxt('btnDlToggleList', dlListOpen ? (ur ? 'کتابوں کی فہرست چھپائیں' : 'Hide Books') : (ur ? 'کتابوں کی فہرست دکھائیں' : 'Show Books'));
+        const cancelBtn = document.getElementById('btnDlCancelBatch');
+        if (cancelBtn) {
+          cancelBtn.classList.toggle('hidden', !busy);
+          cancelBtn.textContent = ur ? 'روکیں' : 'Cancel';
+        }
         const list = document.getElementById('dlBookChecklist');
         if (list) {
           list.classList.toggle('hidden', !dlListOpen);
-          list.innerHTML = books.map(b => {
-            const isOff = !!state.offlineBooks[b.slug];
-            const isBusy = !!offlineBusy[b.slug];
-            const sizeTxt = b.archive_bytes ? fmtMB(b.archive_bytes) : '';
-            return `
-              <div class="dl-row flex items-center gap-2.5 px-3 py-2" data-dl-row="${b.slug}">
-                <input type="checkbox" data-dl-check="${b.slug}" aria-label="Select ${escHtml(b.title_english)}" class="accent-teal-600 w-4 h-4 shrink-0 cursor-pointer" ${dlSelected.has(b.slug) ? 'checked' : ''} />
-                <div class="flex-1 min-w-0 cursor-pointer" data-dl-toggle="${b.slug}">
-                  <div class="text-xs font-semibold ink-primary truncate ${b.direction === 'rtl' ? 'font-urdu' : ''}" dir="${b.direction === 'rtl' ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(b))}</div>
-                  <div class="text-[11px] ink-muted truncate">${b.page_count} ${ur ? 'صفحات' : 'pages'}${sizeTxt ? ' • ' + sizeTxt + ' .zip' : ''}${isBusy ? ' • ' + (ur ? 'محفوظ ہو رہا ہے...' : 'saving...') : ''}</div>
+          if (dlListOpen) {
+            list.innerHTML = books.map(b => {
+              const isOff = !!state.offlineBooks[b.slug];
+              const isBusy = !!offlineBusy[b.slug];
+              const sizeTxt = b.archive_bytes ? fmtMB(b.archive_bytes) : '';
+              return `
+                <div class="dl-row flex items-center gap-2.5 px-3 py-2" data-dl-row="${b.slug}">
+                  <input type="checkbox" data-dl-check="${b.slug}" aria-label="Select ${escHtml(b.title_english)}" class="accent-teal-600 w-4 h-4 shrink-0 cursor-pointer" ${dlSelected.has(b.slug) ? 'checked' : ''} />
+                  <div class="flex-1 min-w-0 cursor-pointer" data-dl-toggle="${b.slug}">
+                    <div class="text-xs font-semibold ink-primary truncate ${b.direction === 'rtl' ? 'font-urdu' : ''}" dir="${b.direction === 'rtl' ? 'rtl' : 'ltr'}">${escHtml(getBookTitle(b))}</div>
+                    <div class="text-[11px] ink-muted truncate">${b.page_count} ${ur ? 'صفحات' : 'pages'}${sizeTxt ? ' • ' + sizeTxt + ' .zip' : ''}${isBusy ? ' • ' + (ur ? 'محفوظ ہو رہا ہے…' : 'saving…') : ''}</div>
+                  </div>
+                  ${isOff ? `<span class="offline-chip text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
+                  <button type="button" data-dl-offline-one="${b.slug}" class="h-8 px-2.5 rounded-lg text-[11px] font-semibold ${isOff ? 'border border-red-400/50 text-red-500' : 'accent-bg'} shrink-0">${isOff ? (ur ? 'ہٹائیں' : 'Remove') : (ur ? 'محفوظ' : 'Save')}</button>
+                  <button type="button" data-dl-archive-one="${b.slug}" class="h-8 px-2.5 rounded-lg text-[11px] font-semibold accent-soft border shrink-0">.zip</button>
                 </div>
-                ${isOff ? `<span class="offline-chip text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0">${ur ? 'آف لائن' : 'Offline'}</span>` : ''}
-                <button type="button" data-dl-offline-one="${b.slug}" class="h-8 px-2.5 rounded-lg text-[11px] font-semibold ${isOff ? 'border border-red-400/50 text-red-500' : 'accent-bg'} shrink-0">${isOff ? (ur ? 'ہٹائیں' : 'Remove') : (ur ? 'محفوظ' : 'Save')}</button>
-                <button type="button" data-dl-archive-one="${b.slug}" class="h-8 px-2.5 rounded-lg text-[11px] font-semibold accent-soft border shrink-0">.zip</button>
-              </div>
-            `;
-          }).join('');
-          list.querySelectorAll('[data-dl-check]').forEach(cb => {
-            cb.addEventListener('change', () => {
-              const slug = cb.dataset.dlCheck;
-              if (cb.checked) dlSelected.add(slug); else dlSelected.delete(slug);
-              renderDownloadManager();
-            });
-          });
-          list.querySelectorAll('[data-dl-toggle]').forEach(el => {
-            el.addEventListener('click', () => {
-              const slug = el.dataset.dlToggle;
-              if (dlSelected.has(slug)) dlSelected.delete(slug); else dlSelected.add(slug);
-              renderDownloadManager();
-            });
-          });
-          list.querySelectorAll('[data-dl-archive-one]').forEach(btn => {
-            btn.addEventListener('click', () => { playSfx('click'); downloadBookArchive(btn.dataset.dlArchiveOne); });
-          });
-          list.querySelectorAll('[data-dl-offline-one]').forEach(btn => {
-            btn.addEventListener('click', async () => {
-              playSfx('click');
-              const slug = btn.dataset.dlOfflineOne;
-              if (state.offlineBooks[slug]) {
-                await removeBookOffline(slug);
-                showToast(ur ? 'آف لائن کاپی ہٹا دی گئی' : 'Offline copy removed');
-              } else {
-                await saveBookOffline(slug, { silent: false });
-              }
-              renderDownloadManager();
-              if (state.view === 'library') renderLibrary();
-            });
-          });
+              `;
+            }).join('');
+          }
         }
       }
 
@@ -3801,21 +4721,37 @@
         let done = 0;
         let bytes = 0;
         const dlStartTs = Date.now();
+        const ac = typeof AbortController === 'function' ? new AbortController() : null;
+        dlActiveAbort = ac;
+        let cancelled = false;
+        const cancelOne = () => {
+          cancelled = true;
+          dlBatchCancel = true;
+          if (ac) { try { ac.abort(); } catch (e) {} }
+        };
         const update = () => {
           const pct = Math.round(done / total * 100);
-          setManagerProgress(pct, `${ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline'}: ${getBookTitle(b)} (${done}/${total})`);
           const secs = Math.max(0.4, (Date.now() - dlStartTs) / 1000);
-          const eta = done > 0 ? fmtEta((total - done) / (done / secs)) : '';
-          gprog.chipShow(ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline', pct, getBookTitle(b) + ' • ' + done + '/' + total + ' • ' + fmtMB(bytes) + (eta ? ' • ' + eta : ''));
+          const eta = done > 0 && done < total ? fmtEta((total - done) / (done / secs)) : '';
+          const spd = bytes > 0 ? ((bytes / secs) / 1048576).toFixed(1) + ' MB/s' : '';
+          const batchPrefix = options.batchLabel ? options.batchLabel + ' • ' : '';
+          setManagerProgress(pct, `${batchPrefix}${ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline'}: ${getBookTitle(b)} (${done}/${total})${eta ? ' • ' + eta : ''}`);
+          gprog.chipShow(options.batchLabel || (ur ? 'آف لائن محفوظ ہو رہا ہے' : 'Saving offline'), pct, `${done}/${total} • ${fmtMB(bytes)}${spd ? ' • ' + spd : ''}${eta ? ' • ' + eta : ''}`, cancelOne);
         };
         const fetchBlob = async url => {
           let lastErr = null;
           for (let attempt = 0; attempt < 2; attempt++) {
+            if (cancelled || dlBatchCancel) {
+              const ae = new Error('Cancelled');
+              ae.name = 'AbortError';
+              throw ae;
+            }
             try {
-              const r = await fetch(url);
+              const r = await fetch(url, ac ? { signal: ac.signal } : undefined);
               if (!r.ok) throw new Error('HTTP ' + r.status);
               return await r.blob();
             } catch (e) {
+              if (e && e.name === 'AbortError') throw e;
               lastErr = e;
             }
           }
@@ -3854,6 +4790,7 @@
           };
           await Promise.all([worker(), worker(), worker(), worker()]);
           if (pageError) throw pageError;
+          if (cancelled || dlBatchCancel) throw new Error('Cancelled');
           state.offlineBooks[slug] = {
             downloadedAt: Date.now(),
             pages: b.page_count,
@@ -3862,20 +4799,23 @@
             title: getBookTitle(b)
           };
           storage.set('offlineBooks', state.offlineBooks);
-          localStorage.setItem('khutbaat_faqeer_default_offline_slug', slug);
+          if (options.auto) localStorage.setItem('khutbaat_faqeer_default_offline_slug', slug);
           delete offlineBusy[slug];
-          gprog.chipDone(ur ? 'محفوظ ہو گیا' : 'Saved offline');
+          dlActiveAbort = null;
+          if (!options.batchLabel) gprog.chipDone(ur ? 'محفوظ ہو گیا' : 'Saved offline');
           renderDownloadManager();
-          if (state.view === 'library') renderLibrary();
+          if (state.view === 'library') renderLibraryBooks();
           else if (state.view === 'bookDetail' && state.activeBookSlug === slug) renderBookDetail();
           if (!options.silent) showToast(ur ? `آف لائن محفوظ ہو گئی: ${getBookTitle(b)}` : `Saved offline: ${getBookTitle(b)}`);
           return true;
         } catch (e) {
           try { await offlineDeleteBook(slug); } catch (e2) {}
           delete offlineBusy[slug];
-          gprog.chipHide();
+          dlActiveAbort = null;
+          if (!options.batchLabel) gprog.chipHide();
           renderDownloadManager();
-          if (!options.silent) showToast(ur ? 'آف لائن محفوظ کرنا ناکام ہو گیا' : 'Could not save book offline');
+          const wasCancelled = cancelled || dlBatchCancel || (e && e.name === 'AbortError');
+          if (!options.silent) showToast(wasCancelled ? (ur ? 'ڈاؤن لوڈ روک دیا گیا' : 'Download cancelled') : (ur ? 'آف لائن محفوظ کرنا ناکام ہو گیا' : 'Could not save book offline'));
           return false;
         }
       }
@@ -4013,8 +4953,18 @@
         await add('cover.webp', 'cover.webp', false);
         await add('full_text.txt', 'full_text.txt', false);
         const total = b.page_count;
+        const packStart = Date.now();
         for (let i = 1; i <= total; i++) {
-          setManagerProgress(Math.round((i - 1) / Math.max(1, total) * 100), `${isUrUi() ? 'آرکائیو بن رہی ہے' : 'Packing archive'}: ${getBookTitle(b)} (${i}/${total})`);
+          if (dlBatchCancel) {
+            const ae = new Error('Cancelled');
+            ae.name = 'AbortError';
+            throw ae;
+          }
+          const pct = Math.round(((i - 1) / Math.max(1, total)) * 100);
+          const secs = Math.max(0.35, (Date.now() - packStart) / 1000);
+          const eta = i > 1 ? fmtEta((total - i) / ((i - 1) / secs)) : '';
+          setManagerProgress(pct, `${isUrUi() ? 'آرکائیو بن رہی ہے' : 'Packing archive'}: ${getBookTitle(b)} (${i}/${total})${eta ? ' • ' + eta : ''}`);
+          gprog.chipShow(isUrUi() ? 'آرکائیو بن رہی ہے' : 'Packing archive', pct, `${i}/${total}${eta ? ' • ' + eta : ''}`, () => { dlBatchCancel = true; });
           const name = 'page-' + String(i).padStart(4, '0') + '.webp';
           await add('pages/' + name, 'pages/' + name, true);
         }
@@ -4028,26 +4978,55 @@
         const filename = slug + '.zip';
         const rel = (b && b.archive) || ('downloads/' + slug + '.zip');
         const base = maktabaBaseUrl();
+        const dlStart = Date.now();
+        const ac = typeof AbortController === 'function' ? new AbortController() : null;
+        dlActiveAbort = ac;
+        let cancelled = false;
+        const cancelZip = () => {
+          cancelled = true;
+          dlBatchCancel = true;
+          if (ac) { try { ac.abort(); } catch (e) {} }
+        };
         try {
           if (base) {
-            const resp = await fetch(`${base}/${rel}`);
+            const resp = await fetch(`${base}/${rel}`, ac ? { signal: ac.signal } : undefined);
             if (resp.ok) {
-              const blob = await resp.blob();
+              const total = resp.headers.get('Content-Encoding') ? 0 : (parseInt(resp.headers.get('Content-Length') || '0', 10) || (b && b.archive_bytes) || 0);
+              const blob = await readResponseWithProgress(resp, received => {
+                const denom = Math.max(total, received);
+                const pct = denom ? Math.min(99, Math.round(received * 100 / denom)) : null;
+                const meta = progressMeta(received, denom, dlStart);
+                setManagerProgress(pct || 0, `${options.batchLabel ? options.batchLabel + ' • ' : ''}${filename} • ${meta}`);
+                gprog.chipShow(options.batchLabel || (ur ? 'ڈاؤن لوڈ .zip' : 'Downloading .zip'), pct, meta, cancelZip);
+              }, ac ? ac.signal : null);
+              dlActiveAbort = null;
               await downloadBlob(filename, blob, 'application/zip');
-              if (!options.silent) showToast(ur ? `ڈاؤن لوڈ مکمل: ${filename}` : `Downloaded ${filename}`);
+              if (!options.batchLabel) gprog.chipDone(filename);
+              if (!options.silent) showToast(ur ? `ڈاؤن لوڈ مکمل: ${filename} (${fmtMB(blob.size)})` : `Downloaded ${filename} (${fmtMB(blob.size)})`);
               return true;
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          if (cancelled || (e && e.name === 'AbortError')) {
+            dlActiveAbort = null;
+            if (!options.batchLabel) gprog.chipHide();
+            if (!options.silent) showToast(ur ? 'ڈاؤن لوڈ روک دیا گیا' : 'Download cancelled');
+            return false;
+          }
+        }
         try {
           const blob = await buildBookArchiveBlob(slug);
+          dlActiveAbort = null;
           await downloadBlob(filename, blob, 'application/zip');
+          if (!options.batchLabel) gprog.chipDone(filename);
           renderDownloadManager();
           if (!options.silent) showToast(ur ? `ڈاؤن لوڈ مکمل: ${filename} (${fmtMB(blob.size)})` : `Downloaded ${filename} (${fmtMB(blob.size)})`);
           return true;
         } catch (e2) {
+          dlActiveAbort = null;
+          if (!options.batchLabel) gprog.chipHide();
           renderDownloadManager();
-          if (!options.silent) showToast(ur ? 'ڈاؤن لوڈ ناکام ہو گیا' : 'Download failed');
+          if (!options.silent) showToast(dlBatchCancel ? (ur ? 'ڈاؤن لوڈ روک دیا گیا' : 'Download cancelled') : (ur ? 'ڈاؤن لوڈ ناکام ہو گیا' : 'Download failed'));
           return false;
         }
       }
@@ -4055,41 +5034,63 @@
       async function runArchiveBatch(slugs) {
         if (dlBatchRunning || !slugs.length) return;
         dlBatchRunning = true;
+        dlBatchCancel = false;
+        renderDownloadManager();
         const ur = isUrUi();
         let ok = 0;
         let fail = 0;
+        const t0 = Date.now();
         for (let i = 0; i < slugs.length; i++) {
+          if (dlBatchCancel) break;
           const slug = slugs[i];
           const b = booksBySlug[slug];
           const pct = Math.round((i / slugs.length) * 100);
-          setManagerProgress(pct, `${ur ? 'ڈاؤن لوڈ' : 'Downloading'} ${i + 1}/${slugs.length}: ${b ? getBookTitle(b) : slug}`);
-          const res = await downloadBookArchive(slug, { silent: slugs.length > 1 });
+          const secs = Math.max(0.4, (Date.now() - t0) / 1000);
+          const eta = i > 0 ? fmtEta((slugs.length - i) / (i / secs)) : '';
+          const bLabel = `${ur ? 'ڈاؤن لوڈ' : 'ZIP'} ${i + 1}/${slugs.length}`;
+          setManagerProgress(pct, `${bLabel}: ${b ? getBookTitle(b) : slug}${eta ? ' • ' + eta : ''}`);
+          const res = await downloadBookArchive(slug, { silent: slugs.length > 1, batchLabel: bLabel });
           if (res) ok++; else fail++;
-          await new Promise(r => setTimeout(r, 250));
+          if (!dlBatchCancel && i + 1 < slugs.length) await new Promise(r => setTimeout(r, 200));
         }
+        const wasCancelled = dlBatchCancel;
         dlBatchRunning = false;
+        dlBatchCancel = false;
+        if (wasCancelled) gprog.chipHide();
+        else gprog.chipDone(ur ? `${ok} آرکائیو مکمل` : `${ok} archive(s) done`);
         renderDownloadManager();
-        showToast(ur ? `${ok} آرکائیو ڈاؤن لوڈ ہو گئے${fail ? '، ' + fail + ' ناکام' : ''}` : `${ok} archive(s) downloaded${fail ? ', ' + fail + ' failed' : ''}`);
+        showToast(wasCancelled ? (ur ? `ڈاؤن لوڈ روک دیا گیا (${ok} مکمل)` : `Download stopped (${ok} done)`) : (ur ? `${ok} آرکائیو ڈاؤن لوڈ ہو گئے${fail ? '، ' + fail + ' ناکام' : ''}` : `${ok} archive(s) downloaded${fail ? ', ' + fail + ' failed' : ''}`));
       }
 
       async function runOfflineBatch(slugs) {
         if (dlBatchRunning || !slugs.length) return;
         dlBatchRunning = true;
+        dlBatchCancel = false;
+        renderDownloadManager();
         const ur = isUrUi();
         let ok = 0;
         let fail = 0;
+        const t0 = Date.now();
         for (let i = 0; i < slugs.length; i++) {
+          if (dlBatchCancel) break;
           const slug = slugs[i];
           const b = booksBySlug[slug];
           const pct = Math.round((i / slugs.length) * 100);
-          setManagerProgress(pct, `${ur ? 'آف لائن محفوظ' : 'Saving offline'} ${i + 1}/${slugs.length}: ${b ? getBookTitle(b) : slug}`);
-          const res = await saveBookOffline(slug, { silent: slugs.length > 1 });
+          const secs = Math.max(0.4, (Date.now() - t0) / 1000);
+          const eta = i > 0 ? fmtEta((slugs.length - i) / (i / secs)) : '';
+          const bLabel = `${ur ? 'محفوظ' : 'Save'} ${i + 1}/${slugs.length}`;
+          setManagerProgress(pct, `${bLabel}: ${b ? getBookTitle(b) : slug}${eta ? ' • ' + eta : ''}`);
+          const res = await saveBookOffline(slug, { silent: slugs.length > 1, batchLabel: bLabel });
           if (res) ok++; else fail++;
         }
+        const wasCancelled = dlBatchCancel;
         dlBatchRunning = false;
+        dlBatchCancel = false;
+        if (wasCancelled) gprog.chipHide();
+        else gprog.chipDone(ur ? `${ok} کتابیں محفوظ` : `${ok} book(s) saved`);
         renderDownloadManager();
-        if (state.view === 'library') renderLibrary();
-        showToast(ur ? `${ok} کتابیں آف لائن محفوظ ہو گئیں${fail ? '، ' + fail + ' ناکام' : ''}` : `${ok} book(s) saved offline${fail ? ', ' + fail + ' failed' : ''}`);
+        if (state.view === 'library') renderLibraryBooks();
+        showToast(wasCancelled ? (ur ? `محفوظ کرنا روک دیا گیا (${ok} مکمل)` : `Stopped (${ok} saved)`) : (ur ? `${ok} کتابیں آف لائن محفوظ ہو گئیں${fail ? '، ' + fail + ' ناکام' : ''}` : `${ok} book(s) saved offline${fail ? ', ' + fail + ' failed' : ''}`));
       }
 
       function scheduleAutoDownloadDefaultBook() {
@@ -4103,7 +5104,7 @@
           return;
         }
         setTimeout(async () => {
-          if (state.offlineBooks[slug] || offlineBusy[slug]) return;
+          if (state.offlineBooks[slug] || offlineBusy[slug] || dlBatchRunning) return;
           const ok = await saveBookOffline(slug, { auto: true, silent: true });
           if (ok) {
             state.autoDownloadDone = true;
@@ -4138,7 +5139,7 @@
           showToast(ur ? 'صفحہ ' + page + ' محفوظ کر لیا گیا' : 'Page ' + page + ' bookmarked');
         }
         storage.set('bookmarkedPages', state.bookmarkedPages);
-        renderReader();
+        syncReaderFlagsUi(slug, page);
       }
 
       // Study Note Modal
@@ -4238,16 +5239,21 @@
         const filterEl = document.getElementById('drawerTocFilter');
         filterEl.value = '';
         let activeId = null;
-        for (const t of toc) { if (t.pdf && t.pdf <= state.readerPage) activeId = t.id; }
+        let activeIdx = -1;
+        for (let i = 0; i < toc.length; i++) {
+          if (toc[i].pdf && toc[i].pdf <= state.readerPage) { activeId = toc[i].id; activeIdx = i; }
+        }
+        drawerTocLimit = Math.max(80, activeIdx + 25);
+        const list = document.getElementById('drawerTocList');
         function draw(q) {
           const toks = normText(q).split(' ').filter(Boolean);
           const rows = toc.filter(t => !toks.length || toks.every(tok => t.nAll.includes(tok)));
-          const list = document.getElementById('drawerTocList');
           if (!rows.length) {
             list.innerHTML = `<div class="p-6 text-center text-xs ink-muted">${isUrUi() ? 'کوئی باب نہیں ملا' : 'No matching chapters'}</div>`;
             return;
           }
-          list.innerHTML = rows.map(t => {
+          const slice = rows.slice(0, drawerTocLimit);
+          let html = slice.map(t => {
             const isActive = t.id === activeId;
             const indent = t.level >= 3 ? '2rem' : t.level === 2 ? '1.35rem' : '0.75rem';
             return `
@@ -4257,25 +5263,42 @@
                   <div class="text-xs ink-secondary truncate" dir="ltr">${escHtml(t.en)}</div>
                   <div class="text-xs ink-muted truncate" dir="ltr">${escHtml(t.ru)}</div>
                 </div>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md elevated ink-primary shrink-0">${t.pdf || 1}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md elevated ink-primary shrink-0 bidi-iso">${t.pdf || 1}</span>
               </button>
             `;
           }).join('');
-          list.querySelectorAll('[data-dr-page]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              playSfx('page');
-              state.readerPage = parseInt(btn.dataset.drPage, 10) || 1;
-              document.getElementById('tocDrawer').classList.add('hidden');
-              renderReader();
-            });
-          });
+          if (rows.length > drawerTocLimit) {
+            html += `<div class="p-2 text-center"><button type="button" data-dr-more="1" class="h-9 px-4 rounded-xl text-xs font-semibold border surface ink-primary hover-row">${isUrUi() ? `مزید (${rows.length - drawerTocLimit})` : `Show More (${rows.length - drawerTocLimit})`}</button></div>`;
+          }
+          list.innerHTML = html;
           if (!q) {
             const activeBtn = list.querySelector('[data-active-toc="1"]');
             if (activeBtn) activeBtn.scrollIntoView({ block: 'center', behavior: 'instant' });
           }
         }
+        list.onclick = e => {
+          const more = e.target.closest('[data-dr-more]');
+          if (more) {
+            playSfx('click');
+            drawerTocLimit += 100;
+            draw(filterEl.value);
+            return;
+          }
+          const btn = e.target.closest('[data-dr-page]');
+          if (btn) {
+            playSfx('page');
+            state.readerPage = parseInt(btn.dataset.drPage, 10) || 1;
+            document.getElementById('tocDrawer').classList.add('hidden');
+            renderReader();
+          }
+        };
         draw('');
-        filterEl.oninput = e => draw(e.target.value);
+        filterEl.oninput = e => {
+          const val = e.target.value;
+          drawerTocLimit = 80;
+          if (drawerTocDebounce) clearTimeout(drawerTocDebounce);
+          drawerTocDebounce = setTimeout(() => draw(val), 130);
+        };
       }
 
       // Mount Local Folder
@@ -4305,10 +5328,35 @@
         document.getElementById('sidebarFolderLabel').textContent = `Mounted (${pCount.toLocaleString()})`;
         syncTopFolderVisibility();
         showToast(`Connected ${pCount.toLocaleString()} WebP pages & ${jCount} book JSONs`);
-        Promise.all(Object.keys(localFiles.bookJsonFiles).map(s => ensureLocalBookLoaded(s))).then(() => {
-          renderSettings();
-          if (state.view === 'search' && state.searchFullText) renderSearch();
-        });
+        const jsonSlugs = Object.keys(localFiles.bookJsonFiles);
+        if (jsonSlugs.length) {
+          let doneJ = 0;
+          let idxJ = 0;
+          const jStart = Date.now();
+          let stopMount = false;
+          const cancelMount = () => { stopMount = true; };
+          const ur = isUrUi();
+          const tickJ = () => {
+            const pct = Math.round((doneJ / jsonSlugs.length) * 100);
+            const secs = Math.max(0.3, (Date.now() - jStart) / 1000);
+            const eta = doneJ > 0 && doneJ < jsonSlugs.length ? fmtEta((jsonSlugs.length - doneJ) / (doneJ / secs)) : '';
+            gprog.chipShow(ur ? 'کتابیں انڈیکس ہو رہی ہیں' : 'Indexing local books', pct, `${doneJ}/${jsonSlugs.length}${eta ? ' • ' + eta : ''}`, cancelMount);
+          };
+          tickJ();
+          const jWorker = async () => {
+            while (!stopMount && idxJ < jsonSlugs.length) {
+              const s = jsonSlugs[idxJ++];
+              await ensureLocalBookLoaded(s, { silentProgress: true });
+              doneJ++;
+              if (doneJ % 2 === 0 || doneJ === jsonSlugs.length) tickJ();
+            }
+          };
+          Promise.all([jWorker(), jWorker(), jWorker(), jWorker()]).then(() => {
+            gprog.chipDone(ur ? 'مقامی فولڈر تیار' : 'Local folder ready');
+            renderSettings();
+            if (state.view === 'search' && state.searchFullText) renderSearch();
+          });
+        }
         if (state.readerOpen) renderReader();
         renderSettings();
       }
@@ -4377,27 +5425,205 @@
         if (!slugs.length) { showToast(isUrUi() ? 'پہلے کتابیں منتخب کریں' : 'Select one or more books first'); return; }
         runArchiveBatch(slugs);
       });
+      const btnDlCancelBatchEl = document.getElementById('btnDlCancelBatch');
+      if (btnDlCancelBatchEl) {
+        btnDlCancelBatchEl.addEventListener('click', () => {
+          playSfx('click');
+          dlBatchCancel = true;
+          if (dlActiveAbort) { try { dlActiveAbort.abort(); } catch (e) {} }
+        });
+      }
       document.getElementById('btnDlArchiveAll').addEventListener('click', () => {
         playSfx('click');
         const slugs = APP_DATA.books.map(b => b.slug);
         const totalMb = APP_DATA.books.reduce((s, b) => s + (Number(b.archive_bytes) || 0), 0) / 1048576;
-        const msg = isUrUi()
-          ? `تمام ${slugs.length} کتابوں کی آرکائیوز (تقریباً ${totalMb.toFixed(0)} MB) ڈاؤن لوڈ کریں؟`
-          : `Download all ${slugs.length} book archives (about ${totalMb.toFixed(0)} MB)?`;
-        if (typeof window.confirm === 'function' && !window.confirm(msg)) return;
-        runArchiveBatch(slugs);
+        const ur = isUrUi();
+        openConfirmModal({
+          title: ur ? 'تمام آرکائیوز ڈاؤن لوڈ کریں؟' : 'Download All Book Archives?',
+          body: ur
+            ? `تمام ${slugs.length} کتابوں کی آرکائیوز (تقریباً ${(totalMb / 1024).toFixed(2)} GB) ڈاؤن لوڈ کی جائیں گی۔`
+            : `This will download all ${slugs.length} book .zip archives (about ${(totalMb / 1024).toFixed(2)} GB).`,
+          confirmText: ur ? 'ڈاؤن لوڈ شروع کریں' : 'Download All',
+          onConfirm: () => runArchiveBatch(slugs)
+        });
       });
-      document.getElementById('btnDlRemoveOffline').addEventListener('click', async () => {
+      document.getElementById('btnDlRemoveOffline').addEventListener('click', () => {
         playSfx('click');
+        const ur = isUrUi();
         const slugs = Object.keys(state.offlineBooks);
-        if (!slugs.length) { showToast(isUrUi() ? 'کوئی آف لائن کاپی محفوظ نہیں' : 'No offline copies saved'); return; }
-        const msg = isUrUi() ? 'تمام آف لائن محفوظ کتابیں ہٹا دی جائیں؟' : 'Remove all books saved offline in the app?';
-        if (typeof window.confirm === 'function' && !window.confirm(msg)) return;
-        for (const slug of slugs) await removeBookOffline(slug);
-        showToast(isUrUi() ? 'تمام آف لائن کاپیاں ہٹا دی گئیں' : 'All offline copies removed');
+        if (!slugs.length) { showToast(ur ? 'کوئی آف لائن کاپی محفوظ نہیں' : 'No offline copies saved'); return; }
+        openConfirmModal({
+          title: ur ? 'تمام آف لائن کاپیاں ہٹائیں؟' : 'Remove All Offline Copies?',
+          body: ur
+            ? `${slugs.length} محفوظ شدہ آف لائن کتابیں ایپ اسٹوریج سے حذف ہو جائیں گی۔`
+            : `${slugs.length} book(s) saved offline will be removed from app storage.`,
+          confirmText: ur ? 'سب ہٹائیں' : 'Remove All',
+          onConfirm: async () => {
+            const t0 = Date.now();
+            for (let i = 0; i < slugs.length; i++) {
+              const pct = Math.round((i / slugs.length) * 100);
+              const secs = Math.max(0.3, (Date.now() - t0) / 1000);
+              const eta = i > 0 ? fmtEta((slugs.length - i) / (i / secs)) : '';
+              gprog.chipShow(ur ? 'آف لائن کاپیاں ہٹائی جا رہی ہیں' : 'Removing offline copies', pct, `${i + 1}/${slugs.length}${eta ? ' • ' + eta : ''}`);
+              await removeBookOffline(slugs[i]);
+            }
+            gprog.chipDone(ur ? 'صفائی مکمل' : 'All removed');
+            showToast(ur ? 'تمام آف لائن کاپیاں ہٹا دی گئیں' : 'All offline copies removed');
+          }
+        });
       });
 
-      document.getElementById('libSearchInput').addEventListener('input', e => { state.libQuery = e.target.value; renderLibrary(); });
+      document.getElementById('categoryPills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        playSfx('click');
+        state.selectedCategory = btn.dataset.cat;
+        document.querySelectorAll('#categoryPills [data-cat]').forEach(el => el.classList.toggle('active', el.dataset.cat === state.selectedCategory));
+        renderLibraryBooks();
+      });
+
+      document.getElementById('booksGrid').addEventListener('click', e => {
+        const emptyBtn = e.target.closest('[data-jump-empty-search]');
+        if (emptyBtn) {
+          state.searchQuery = state.libQuery;
+          document.getElementById('globalSearchInput').value = state.searchQuery;
+          setView('search');
+          return;
+        }
+        const bmBtn = e.target.closest('[data-bm-book]');
+        if (bmBtn) { e.stopPropagation(); toggleBookBookmark(bmBtn.dataset.bmBook); return; }
+        const dlBtn = e.target.closest('[data-dl-archive]');
+        if (dlBtn) { e.stopPropagation(); playSfx('click'); downloadBookArchive(dlBtn.dataset.dlArchive); return; }
+        const card = e.target.closest('[data-open-book]');
+        if (card) {
+          playSfx('click');
+          state.activeBookSlug = card.dataset.openBook;
+          setView('bookDetail');
+        }
+      });
+
+      document.getElementById('booksGrid').addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('[data-open-book]');
+        if (!card || e.target.closest('button')) return;
+        e.preventDefault();
+        playSfx('click');
+        state.activeBookSlug = card.dataset.openBook;
+        setView('bookDetail');
+      });
+
+      const dlChecklistEl = document.getElementById('dlBookChecklist');
+      if (dlChecklistEl) {
+        dlChecklistEl.addEventListener('change', e => {
+          const cb = e.target.closest('[data-dl-check]');
+          if (!cb) return;
+          const slug = cb.dataset.dlCheck;
+          if (cb.checked) dlSelected.add(slug); else dlSelected.delete(slug);
+          const ur = isUrUi();
+          const books = APP_DATA.books || [];
+          const offlineSlugs = books.filter(b => state.offlineBooks[b.slug]);
+          const offlineBytes = offlineSlugs.reduce((sum, b) => sum + ((state.offlineBooks[b.slug] && state.offlineBooks[b.slug].bytes) || 0), 0);
+          const totalArchiveBytes = books.reduce((sum, b) => sum + (Number(b.archive_bytes) || 0), 0);
+          const summary = document.getElementById('dlManagerSummary');
+          const detail = document.getElementById('dlManagerDetail');
+          if (summary) summary.textContent = ur
+            ? `${fmtMB(offlineBytes)} محفوظ • تمام آرکائیوز ${fmtMB(totalArchiveBytes)}${dlSelected.size ? ' • منتخب ' + dlSelected.size : ''}`
+            : `${fmtMB(offlineBytes)} saved offline • all archives ${fmtMB(totalArchiveBytes)}${dlSelected.size ? ' • ' + dlSelected.size + ' selected' : ''}`;
+          if (detail) detail.textContent = ur
+            ? `${fmtMB(offlineBytes)} آف لائن ایپ میں محفوظ • تمام آرکائیوز ${fmtMB(totalArchiveBytes)} • منتخب ${dlSelected.size} کتابیں`
+            : `${fmtMB(offlineBytes)} saved offline in app • all archives ${fmtMB(totalArchiveBytes)} • ${dlSelected.size} selected`;
+        });
+        dlChecklistEl.addEventListener('click', async e => {
+          const archBtn = e.target.closest('[data-dl-archive-one]');
+          if (archBtn) { playSfx('click'); downloadBookArchive(archBtn.dataset.dlArchiveOne); return; }
+          const offBtn = e.target.closest('[data-dl-offline-one]');
+          if (offBtn) {
+            playSfx('click');
+            const slug = offBtn.dataset.dlOfflineOne;
+            if (state.offlineBooks[slug]) {
+              await removeBookOffline(slug);
+              showToast(isUrUi() ? 'آف لائن کاپی ہٹا دی گئی' : 'Offline copy removed');
+            } else {
+              await saveBookOffline(slug, { silent: false });
+            }
+            renderDownloadManager();
+            return;
+          }
+          const tog = e.target.closest('[data-dl-toggle]');
+          if (tog) {
+            const slug = tog.dataset.dlToggle;
+            const cb = dlChecklistEl.querySelector(`[data-dl-check="${slug}"]`);
+            if (dlSelected.has(slug)) { dlSelected.delete(slug); if (cb) cb.checked = false; }
+            else { dlSelected.add(slug); if (cb) cb.checked = true; }
+            if (cb) cb.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+      }
+
+      document.getElementById('quickTopicsWrap').addEventListener('click', e => {
+        const btn = e.target.closest('[data-qtopic]');
+        if (!btn) return;
+        playSfx('click');
+        state.searchQuery = btn.dataset.qtopic;
+        searchResultLimit = 60;
+        matanResultLimit = 60;
+        document.getElementById('globalSearchInput').value = state.searchQuery;
+        saveRecentSearch(state.searchQuery);
+        renderSearch();
+      });
+      document.getElementById('recentSearchesWrap').addEventListener('click', e => {
+        if (e.target.closest('[data-clear-recent]')) {
+          state.recentSearches = [];
+          storage.set('recentSearches', []);
+          renderSearchControls();
+          return;
+        }
+        const btn = e.target.closest('[data-qrecent]');
+        if (!btn) return;
+        state.searchQuery = btn.dataset.qrecent;
+        searchResultLimit = 60;
+        matanResultLimit = 60;
+        document.getElementById('globalSearchInput').value = state.searchQuery;
+        renderSearch();
+      });
+      document.getElementById('searchLangPills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-slang]');
+        if (!btn) return;
+        playSfx('click');
+        state.searchLang = btn.dataset.slang;
+        searchResultLimit = 60;
+        document.querySelectorAll('#searchLangPills [data-slang]').forEach(el => el.classList.toggle('active', el.dataset.slang === state.searchLang));
+        runSearchAsync();
+      });
+      document.getElementById('searchMeta').addEventListener('click', e => {
+        if (e.target.closest('[data-index-fulltext]')) {
+          playSfx('click');
+          indexAllBooksForFullText();
+        }
+      });
+      document.getElementById('searchProgressBox').addEventListener('click', e => {
+        if (e.target.closest('[data-cancel-inline-search]') && typeof inlineProgCancelFn === 'function') {
+          inlineProgCancelFn();
+        }
+      });
+      document.getElementById('searchResults').addEventListener('click', e => {
+        if (e.target.closest('[data-more-matan]')) { playSfx('click'); matanResultLimit += 60; runSearchAsync(); return; }
+        if (e.target.closest('[data-more-toc]')) { playSfx('click'); searchResultLimit += 60; runSearchAsync(); return; }
+        const btn = e.target.closest('[data-jump-slug]');
+        if (!btn) return;
+        playSfx('click');
+        if (lastSearchQueryRaw) saveRecentSearch(lastSearchQueryRaw);
+        state.activeHighlightQuery = lastSearchQueryRaw || '';
+        state.activeHighlightSyns = lastSearchQueryRaw ? lastSearchJumpSyns : [];
+        if (btn.dataset.jumpMode) state.readerMode = btn.dataset.jumpMode;
+        openReader(btn.dataset.jumpSlug, parseInt(btn.dataset.jumpPage, 10) || 1);
+      });
+
+      document.getElementById('libSearchInput').addEventListener('input', e => {
+        state.libQuery = e.target.value;
+        if (libSearchDebounce) clearTimeout(libSearchDebounce);
+        libSearchDebounce = setTimeout(() => renderLibraryBooks(), 140);
+      });
       document.getElementById('libSearchInput').addEventListener('keydown', e => {
         if (e.key === 'Enter' && state.libQuery.trim()) {
           e.target.blur();
@@ -4427,14 +5653,16 @@
       document.getElementById('globalSearchInput').addEventListener('input', e => {
         state.searchQuery = e.target.value;
         searchResultLimit = 60;
+        matanResultLimit = 60;
         if (searchDebounce) clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => renderSearch(), 120);
+        searchDebounce = setTimeout(() => runSearchAsync(), 180);
       });
       document.getElementById('globalSearchInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') {
-          if (state.searchQuery.trim()) saveRecentSearch(state.searchQuery);
+          if (searchDebounce) { clearTimeout(searchDebounce); searchDebounce = null; }
+          if (state.searchQuery.trim()) { saveRecentSearch(state.searchQuery); renderSearchControls(); }
           e.target.blur();
-          renderSearch();
+          runSearchAsync();
         }
       });
       document.getElementById('btnClearSearch').addEventListener('click', () => { state.searchQuery = ''; searchResultLimit = 60; document.getElementById('globalSearchInput').value = ''; renderSearch(); });
@@ -4481,7 +5709,7 @@
       });
       document.getElementById('sfxVolume').addEventListener('input', e => { state.sfxVolume = parseFloat(e.target.value); storage.set('sfxVolume', state.sfxVolume); });
 
-      const PREF_KEYS = ['uiLang', 'displayLang', 'theme', 'sidebarCollapsed', 'sfxEnabled', 'sfxVolume', 'showTextDisclaimer', 'baseUrl', 'libSort', 'libLayout', 'recentSearches', 'readerPaper', 'readerZoom', 'readerNightInvert', 'readerTextFont'];
+      const PREF_KEYS = ['uiLang', 'displayLang', 'theme', 'sidebarCollapsed', 'sfxEnabled', 'sfxVolume', 'showTextDisclaimer', 'baseUrl', 'libSort', 'libLayout', 'recentSearches', 'readerPaper', 'readerZoom', 'readerNightInvert', 'readerTextFont', 'readerMatanRich', 'readerMatanSpacing'];
 
       function collectBackupPreferences() {
         const prefs = {};
@@ -4540,7 +5768,9 @@
             readerPaper: v => ['white', 'sepia', 'dark'].indexOf(v) >= 0,
             readerZoom: v => typeof v === 'number' && isFinite(v) && v >= 60 && v <= 220,
             readerNightInvert: v => typeof v === 'boolean',
-            readerTextFont: v => typeof v === 'string' && !!URDU_FONTS[v]
+            readerTextFont: v => typeof v === 'string' && !!URDU_FONTS[v],
+            readerMatanRich: v => typeof v === 'boolean',
+            readerMatanSpacing: v => ['compact', 'normal', 'spacious'].indexOf(v) >= 0
           };
           Object.keys(setters).forEach(key => {
             if (prefs[key] !== undefined && setters[key](prefs[key])) {
@@ -4567,7 +5797,7 @@
           renderDownloadManager();
           renderActiveView();
           if (toRedownload.length && maktabaBaseUrl()) {
-            setTimeout(() => { toRedownload.forEach(slug => saveBookOffline(slug, { force: true, silent: true })); }, 600);
+            setTimeout(() => { runOfflineBatch(toRedownload); }, 600);
           }
           const extra = offlineList.length ? (isUrUi() ? ` (${toRedownload.length} آف لائن کتابیں دوبارہ محفوظ ہو رہی ہیں)` : ` (${toRedownload.length} offline book(s) re-downloading)`) : '';
           showToast((isUrUi() ? 'بیک اپ کامیابی سے بحال ہو گیا' : 'Backup restored successfully') + extra);
@@ -4579,20 +5809,35 @@
 
       document.getElementById('btnShowShortcuts').addEventListener('click', () => document.getElementById('shortcutsModal').classList.remove('hidden'));
       document.getElementById('btnCloseShortcuts').addEventListener('click', () => document.getElementById('shortcutsModal').classList.add('hidden'));
-      document.getElementById('btnRequestClearData').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('hidden'));
-      document.getElementById('btnCancelClear').addEventListener('click', () => document.getElementById('confirmModal').classList.add('hidden'));
-      document.getElementById('btnConfirmClear').addEventListener('click', () => {
-        state.bookmarkedBooks = [];
-        state.bookmarkedPages = [];
-        state.notes = {};
-        state.history = {};
-        storage.set('bookmarkedBooks', []);
-        storage.set('bookmarkedPages', []);
-        storage.set('notes', {});
-        storage.set('history', {});
+      document.getElementById('btnRequestClearData').addEventListener('click', () => {
+        const ur = isUrUi();
+        openConfirmModal({
+          title: ur ? 'تمام محفوظ بک مارکس، نوٹس اور ریکارڈ صاف کریں؟' : 'Clear Saved Bookmarks, Notes & History?',
+          body: ur ? 'اس سے اس براؤزر میں محفوظ تمام پسندیدہ کتب، صفحات، ذاتی نوٹس اور مطالعے کا ریکارڈ حذف ہو جائے گا۔' : 'This removes all bookmarked books, bookmarked pages, study notes, and reading progress stored in this browser.',
+          confirmText: ur ? 'سب صاف کریں' : 'Clear All',
+          onConfirm: () => {
+            state.bookmarkedBooks = [];
+            state.bookmarkedPages = [];
+            state.notes = {};
+            state.history = {};
+            storage.set('bookmarkedBooks', []);
+            storage.set('bookmarkedPages', []);
+            storage.set('notes', {});
+            storage.set('history', {});
+            showToast(ur ? 'تمام محفوظ ڈیٹا صاف کر دیا گیا' : 'Cleared all bookmarks, notes, and history');
+            renderActiveView();
+          }
+        });
+      });
+      document.getElementById('btnCancelClear').addEventListener('click', () => {
+        activeConfirmHandler = null;
         document.getElementById('confirmModal').classList.add('hidden');
-        showToast(isUrUi() ? 'تمام محفوظ ڈیٹا صاف کر دیا گیا' : 'Cleared all bookmarks, notes, and history');
-        renderActiveView();
+      });
+      document.getElementById('btnConfirmClear').addEventListener('click', () => {
+        const fn = activeConfirmHandler;
+        activeConfirmHandler = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (fn) fn();
       });
 
       // Backdrop click-outside to close all modals & TOC drawer
@@ -4629,29 +5874,67 @@
         }
         storage.set('notes', state.notes);
         document.getElementById('noteModal').classList.add('hidden');
-        renderReader();
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
       });
       document.getElementById('btnDeleteNote').addEventListener('click', () => {
         delete state.notes[state.readerSlug + '::' + state.readerPage];
         storage.set('notes', state.notes);
         document.getElementById('noteModal').classList.add('hidden');
         showToast(isUrUi() ? 'نوٹ حذف ہو گیا' : 'Study note deleted');
-        renderReader();
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
       });
 
       document.getElementById('btnReaderOpts').addEventListener('click', () => { playSfx('click'); document.getElementById('readerOptsBar').classList.toggle('hidden'); });
-      document.querySelectorAll('.paper-opt-btn').forEach(btn => btn.addEventListener('click', () => { playSfx('click'); state.readerPaper = btn.dataset.paper; storage.set('readerPaper', state.readerPaper); renderReader(); }));
+      document.querySelectorAll('.paper-opt-btn').forEach(btn => btn.addEventListener('click', () => {
+        playSfx('click');
+        state.readerPaper = btn.dataset.paper;
+        storage.set('readerPaper', state.readerPaper);
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
+      }));
+      const btnToggleMatanRichEl = document.getElementById('btnToggleMatanRich');
+      if (btnToggleMatanRichEl) btnToggleMatanRichEl.addEventListener('click', () => {
+        playSfx('click');
+        state.readerMatanRich = !state.readerMatanRich;
+        storage.set('readerMatanRich', state.readerMatanRich);
+        applyMatanSpacing();
+        if (state.readerOpen && state.readerMode === 'text') renderReader();
+      });
+      const selMatanSpacingEl = document.getElementById('selectMatanSpacing');
+      if (selMatanSpacingEl) selMatanSpacingEl.addEventListener('change', e => {
+        playSfx('click');
+        state.readerMatanSpacing = e.target.value;
+        storage.set('readerMatanSpacing', state.readerMatanSpacing);
+        applyMatanSpacing();
+      });
       document.getElementById('btnZoomIn').addEventListener('click', () => {
-        state.readerZoom = Math.min(200, state.readerZoom + 15);
+        state.readerZoom = Math.min(220, state.readerZoom + 15);
         storage.set('readerZoom', state.readerZoom);
         if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyScanZoomDom();
-        else renderReader();
+        else {
+          const mb = document.getElementById('readerMatanBody');
+          const b = booksBySlug[state.readerSlug];
+          if (mb && b) {
+            mb.style.fontSize = Math.round((b.direction === 'rtl' ? 18 : 16) * (state.readerZoom / 100)) + 'px';
+            syncQuickZoomLabel();
+            const zl = document.getElementById('zoomLabel');
+            if (zl) zl.textContent = state.readerZoom + '%';
+          } else renderReader();
+        }
       });
       document.getElementById('btnZoomOut').addEventListener('click', () => {
-        state.readerZoom = Math.max(70, state.readerZoom - 15);
+        state.readerZoom = Math.max(60, state.readerZoom - 15);
         storage.set('readerZoom', state.readerZoom);
         if (state.readerMode === 'scan' && document.getElementById('readerPageImg')) applyScanZoomDom();
-        else renderReader();
+        else {
+          const mb = document.getElementById('readerMatanBody');
+          const b = booksBySlug[state.readerSlug];
+          if (mb && b) {
+            mb.style.fontSize = Math.round((b.direction === 'rtl' ? 18 : 16) * (state.readerZoom / 100)) + 'px';
+            syncQuickZoomLabel();
+            const zl = document.getElementById('zoomLabel');
+            if (zl) zl.textContent = state.readerZoom + '%';
+          } else renderReader();
+        }
       });
       document.getElementById('zoomLabel').addEventListener('click', () => {
         playSfx('click');
@@ -4750,12 +6033,16 @@
       qBind('btnQuickInvert', () => {
         playSfx('click'); state.readerNightInvert = !state.readerNightInvert;
         storage.set('readerNightInvert', state.readerNightInvert);
-        renderReader(); syncQuickZoomLabel();
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
       });
       qBind('btnQuickImmersive', () => {
         playSfx('click'); toggleImmersive();
       });
-      document.getElementById('btnToggleNightInvert').addEventListener('click', () => { playSfx('click'); state.readerNightInvert = !state.readerNightInvert; storage.set('readerNightInvert', state.readerNightInvert); renderReader(); });
+      document.getElementById('btnToggleNightInvert').addEventListener('click', () => {
+        playSfx('click'); state.readerNightInvert = !state.readerNightInvert;
+        storage.set('readerNightInvert', state.readerNightInvert);
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
+      });
       document.getElementById('selectUrduFontReader').addEventListener('change', e => {
         playSfx('click');
         state.readerTextFont = e.target.value;
@@ -4919,7 +6206,7 @@
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           const dist = Math.hypot(dx, dy);
-          const nextZoom = Math.round(Math.max(70, Math.min(200, pinchStartZoom * (dist / pinchStartDist))));
+          const nextZoom = Math.round(Math.max(60, Math.min(220, pinchStartZoom * (dist / pinchStartDist))));
           if (Math.abs(nextZoom - state.readerZoom) >= 3) {
             state.readerZoom = nextZoom;
             applyScanZoomDom();
@@ -5230,12 +6517,16 @@
         var idx = 0;
         var runStart = Date.now();
         function render() {
+          var ur = isUrUi();
           var pct = list.length ? Math.round(done * 100 / list.length) : 100;
           bar.style.width = pct + '%';
           statusEl.textContent = pct + '%';
           var secs = Math.max(0.4, (Date.now() - runStart) / 1000);
-          var eta = done > 0 ? fmtEta((list.length - done) / (done / secs)) : '';
-          detail.textContent = done.toLocaleString() + ' / ' + list.length.toLocaleString() + ' files saved' + (failed ? ' (' + failed + ' failed, will retry next time)' : '') + (eta ? ' • ' + eta : '');
+          var eta = done > 0 && done < list.length ? fmtEta((list.length - done) / (done / secs)) : '';
+          var rate = done > 0 ? (done / secs).toFixed(1) + ' files/s' : '';
+          var metaTxt = done.toLocaleString() + ' / ' + list.length.toLocaleString() + (failed ? ' (' + failed + (ur ? ' ناکام' : ' failed') + ')' : '') + (rate ? ' • ' + rate : '') + (eta ? ' • ' + eta : '');
+          detail.textContent = metaTxt;
+          gprog.chipShow(ur ? 'مکمل لائبریری آف لائن محفوظ' : 'Caching full library', pct, metaTxt, function () { cancelled = true; });
         }
         async function worker() {
           while (!cancelled && idx < list.length) {
@@ -5260,13 +6551,16 @@
         start.classList.remove('hidden');
         stop.classList.add('hidden');
         if (cancelled) {
-          statusEl.textContent = 'Paused';
+          statusEl.textContent = isUrUi() ? 'روکا گیا' : 'Paused';
+          gprog.chipHide();
         } else if (failed) {
-          statusEl.textContent = 'Incomplete';
-          start.textContent = 'Retry Missing Files';
+          statusEl.textContent = isUrUi() ? 'نامکمل' : 'Incomplete';
+          start.textContent = isUrUi() ? 'باقی فائلیں دوبارہ ڈاؤن لوڈ کریں' : 'Retry Missing Files';
+          gprog.chipHide();
         } else {
-          statusEl.textContent = 'Complete';
-          showToast('The whole library is now available offline');
+          statusEl.textContent = isUrUi() ? 'مکمل' : 'Complete';
+          gprog.chipDone(isUrUi() ? 'مکمل لائبریری محفوظ' : 'Library cached offline');
+          showToast(isUrUi() ? 'اب پوری لائبریری آف لائن دستیاب ہے' : 'The whole library is now available offline');
         }
         try {
           var est = await navigator.storage.estimate();
@@ -5274,8 +6568,21 @@
         } catch (e) {}
       }
 
+      window.__syncOfflineCacheCopy = function () {
+        var ur = isUrUi();
+        var gb = ((APP_DATA.meta && APP_DATA.meta.total_webp_mb) ? (APP_DATA.meta.total_webp_mb / 1024).toFixed(2) : '1.44');
+        var desc = document.getElementById('offlineCacheDesc');
+        if (desc) desc.textContent = ur
+          ? 'تمام صفحات کے اسکینز اور کتب ایک بار ڈاؤن لوڈ کریں تاکہ مکمل مکتبہ بغیر انٹرنیٹ کے بھی چلے۔ تقریباً ' + gb + ' GB خالی اسٹوریج درکار ہے۔ کھولے جانے والے صفحات خودکار محفوظ ہوتے رہتے ہیں۔'
+          : 'Download every page scan and book file once, so the complete library keeps working with no internet at all. About ' + gb + ' GB of free storage is needed. Pages you open are always saved automatically.';
+        if (!running) {
+          start.textContent = ur ? 'مکمل لائبریری آف لائن ڈاؤن لوڈ کریں' : 'Download Everything for Offline Use';
+          stop.textContent = ur ? 'روکیں' : 'Stop';
+        }
+      };
+      window.__syncOfflineCacheCopy();
       start.addEventListener('click', run);
-      stop.addEventListener('click', function () { cancelled = true; });
+      stop.addEventListener('click', function () { cancelled = true; gprog.chipHide(); });
     })();
     }
     function tryBoot() {
