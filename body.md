@@ -1,49 +1,35 @@
-## Khutbaat-e-Faqeer v1.0.18
+## Khutbaat-e-Faqeer v1.0.19
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 118  |  **commit:** `b67537e`  |  **built:** 2026-12-29 07:27 UTC
+**versionCode:** 119  |  **commit:** `57b429d`  |  **built:** 2026-12-30 04:13 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.18-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.18/Khutbaat-e-Faqeer-v1.0.18-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.19-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/Khutbaat-e-Faqeer-v1.0.19-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.18/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- feat(search,ui,pwa): Google-standard matan search, 11MB auto-loaded text bundle, highlight & auto-scroll in matan tab, reload flash fix & PWA v1798527517 (b67537e8)
-- chore(crop): finalize catalog, archives & app metadata [skip ci] (122d494a)
-- chore(crop): auto-crop margins batch 6 [skip ci] (69b683bf)
-- chore(crop): auto-crop margins batch 5 [skip ci] (838f6ad4)
-- chore(crop): auto-crop margins batch 4 [skip ci] (1f6e35d1)
-- chore(crop): auto-crop margins batch 3 [skip ci] (07c70020)
-- chore(crop): auto-crop margins batch 2 [skip ci] (12b88c01)
-- chore(crop): auto-crop margins batch 1 [skip ci] (c9eed4f8)
-- feat(crop): upgrade autocrop_webp to v3 (despeckle, side-shadow & watermark/artifact trim) [skip ci] (0dd08cb0)
-- chore(crop): finalize catalog, archives & app metadata [skip ci] (32c587af)
-- chore(crop): auto-crop margins batch 6 [skip ci] (e82b54d6)
-- chore(crop): auto-crop margins batch 5 [skip ci] (0ff66f76)
-- chore(crop): auto-crop margins batch 4 [skip ci] (27958aa8)
-- chore(crop): auto-crop margins batch 3 [skip ci] (0e1f985e)
-- chore(crop): auto-crop margins batch 2 [skip ci] (311b74e4)
-- chore(crop): auto-crop margins batch 1 [skip ci] (403e4313)
-- ci: add safe smart margin auto-crop workflow [skip ci] (064f9e06)
-- chore(pwa): bump cache v1.0.16, fix offline.html title, update .gitignore (9802b1e7)
-- feat(reader): add quick toolbar (zoom, fit width/screen, rotate, invert, first/last, fullscreen) (6205a050)
-- feat(search): add 4,535 Maktaba Jibreel Peer Zulfiqar headings (22,728 total) (509c30cb)
-- feat(search): integrate 0Khutbat Urdu synonyms & 1,009 extra Khutbaat headings (0b1dbfae)
-- fix(ci): pass masked KAGGLE_API_TOKEN and pin kaggle==2.2.5 (8cc20e5a)
-- fix(ci): shorten Kaggle dataset title to <=50 chars (39ea8721)
-- ci(sync): enable Kaggle OAuth credentials.json sync (7194a416)
-- Final Batch 4/4: Complete 90-book library (Wave 3 Acc 2 + app/docs/banner) (ae0cf49f)
-- Final Batch 3/4: Wave 3 Part B (5 books) [skip ci] (6a10c6dd)
-- Final Batch 2/4: Wave 3 Part A (7 books) [skip ci] (801b863c)
-- docs: download links for v1.0.10 (17f2ae9f)
-- Final Batch 1/4: Wave 2 remaining 6 books + tighten release CI trigger [skip ci] (90e60533)
+- fix(release): bundle app_data.js in offline APK and embedded EXE payloads (4d0225ad)
+- chore(downloads): refresh Khutbaat-e-Faqeer Vol 13 archive (17bb5c26)
+- chore(crop): sync cropped page assets, catalog, archives & autocrop tool (81e46914)
+- fix(pwa): keep confirmation dialogs hidden until opened (9d9362b9)
+- fix(pwa): show full-text ready toast only when the matan bundle is actually downloaded (53d77a5b)
+- feat(pwa): Material-style progress with percentage, speed and ETA for every loading job (13eb5538)
+- perf(pwa): instant reloads, visible boot splash, and jank-free full-text indexing (90635a42)
+- docs: add Urdu translation of Surah Al-Baqarah 2:127 (336103d8)
+- docs: add humble Surah Al-Baqarah 2:127 dua for acceptance (7323a30e)
+- docs: download links for v1.0.18 (a4055c11)
+- feat(reader): highlight & auto-scroll search matches in matan tab + PWA v1798527517 (cf71b358)
+- feat(search): Google-standard matan search, 11MB auto-loaded text bundle & diacritic/synonym highlighting (ace98f4d)
+- fix(ui): prevent flash of English body text before Urdu applies on reload (2d08d4fa)
+- chore(pwa): rebuild cache & manifest v1798518845 via PWA Builder .pyw (5165f24b)
+- fix(ui,ci): eliminate English->Urdu reload flash & make release/sync approval-only (078deb65)
 
 ### Which APK should I install?
 

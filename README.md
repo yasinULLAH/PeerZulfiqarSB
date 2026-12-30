@@ -20,15 +20,15 @@
 <!-- DOWNLOADS:START -->
 ## 📥 Download the App / ایپ ڈاؤن لوڈ کریں
 
-Latest release: [v1.0.10](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/tag/v1.0.10)
+Latest release: [v1.0.19](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/tag/v1.0.19)
 
 | Download | Platform | What it is |
 |---|---|---|
-| [**Offline APK (latest release)**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest) | Android | **Offline APK** - the full app and all 90 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept).
+| [**Khutbaat-e-Faqeer-v1.0.19-offline.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/Khutbaat-e-Faqeer-v1.0.19-offline.apk) | Android | **Offline APK** - the full app and all 90 books & volumes are inside the file. Works with no internet, ever. Install the newer APK to update (your data is kept). |
 | [**Khutbaat-e-Faqeer-live.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK** - install once and forget. Needs internet only for the first launch, then updates itself from the web. **Recommended for daily use.** |
 | [**Khutbaat-e-Faqeer-portable.exe**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10 / 11 | **Portable EXE** - a single file, no installer, works offline, runs from a USB stick. |
 | [**Open in browser (PWA)**](https://yasinullah.github.io/PeerZulfiqarSB/) | Any device | Open the live web app, then use *Install app* / *Add to Home screen*. Works offline after the first visit. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.10/SHA256SUMS.txt) | All | SHA-256 checksums to verify your download. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/SHA256SUMS.txt) | All | SHA-256 checksums to verify your download. |
 
 **Which one should I pick?**
 
