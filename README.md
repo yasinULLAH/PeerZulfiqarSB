@@ -10,7 +10,7 @@
 **Production-Ready, Mobile-First, 4-Language Islamic Digital Library & Research Platform**  
 **موبائل فرسٹ، چار زبانوں میں مکمل اسلامی ڈیجیٹل لائبریری اور تحقیقی پلیٹ فارم**
 
-`90 Verified Volumes` · `20,546 WebP Pages` · `20,528 Unicode Text Pages (26.08M+ Chars)` · `17,184 4-Language TOC Headings` · `1491.42 MB WebP Scans`
+`90 Verified Volumes` · `20,546 WebP Pages` · `20,528 Unicode Text Pages (26.08M+ Chars)` · `22,728 Searchable Headings (17,184 4-Lang + 5,544 Urdu)` · `280 Synonym Groups` · `1,439.01 MB WebP Scans` · `10.95 MB Matan Bundle` · `PWA v1.0.20`
 
 🌐 **Live Web App (GitHub Pages):** [https://yasinullah.github.io/PeerZulfiqarSB/](https://yasinullah.github.io/PeerZulfiqarSB/)  
 💻 **GitHub Repository:** [https://github.com/yasinULLAH/PeerZulfiqarSB](https://github.com/yasinULLAH/PeerZulfiqarSB)
@@ -46,7 +46,7 @@ Latest release: [v1.0.20](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/
 ## 1. Overview / تعارف
 
 ### English
-**Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** is a self-contained, single-file HTML5 digital library and research application mirroring the exact architecture and UX of [muftiSB](https://github.com/yasinULLAH/muftiSB). It provides instant access to **90 volumes** of *Khutbaat-e-Faqeer* by **Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** (1953 – 14 December 2025), pairing **20,546 high-speed WebP scanned pages** with **20,528 pages of clean vision-transcribed Unicode text (26,081,893 characters)** and **17,184 Table of Contents entries** translated into **4 languages**: Urdu, English, Arabic, and pure-ASCII Roman Urdu.
+**Maktaba Khutbaat-e-Faqeer — Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** is a fast, offline-first HTML5 digital library and research application built on the architecture of [muftiSB](https://github.com/yasinULLAH/muftiSB) with a lean shell (`index.html`, ~396 KB) and streaming split data payload (`app_data.js`, 6.72 MB). It provides instant access to **90 volumes** (`44/44` complete *Khutbaat-e-Faqeer* + **46** standalone books) by **Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)** (1953 – 14 December 2025), pairing **20,546 smart-cropped WebP scanned pages** (`1,439.01 MB`) with **20,528 pages of clean vision-transcribed Unicode text (26,081,893 characters)**, **17,184 4-language Table of Contents entries** (Urdu, English, Arabic, Roman Urdu), **5,544 supplemental Urdu headings** (`0Khutbat` + `Maktaba Jibreel`), **280 Urdu synonym groups**, and an auto-loaded **10.95 MB full-text matan search bundle** (`matan_index.json.gz`).
 
 The application runs **100% client-side** with zero backend server required:
 1. **Local Folder Mount** (works offline from `file://` or any browser via folder picker),
@@ -54,7 +54,7 @@ The application runs **100% client-side** with zero backend server required:
 3. **Custom Remote Base URL** (GitHub Pages, CDN, Cloudflare R2, or static hosting).
 
 ### اردو تعارف
-**مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** ایک مکمل، جدید، اور موبائل فرسٹ ڈیجیٹل لائبریری ویب ایپلیکیشن ہے جو موبائل پر نیٹو ایپ اور کمپیوٹر پر پیشہ ورانہ ریسرچ پورٹل کی طرح کام کرتی ہے۔ اس میں **حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** کے شہرہ آفاق مجموعہ **خطباتِ فقیر** کی **90 مستند جلدیں**، **20,546 تیز رفتار ویب پی (WebP) اسکین صفحات**، **20,528 یونیکوڈ متن کے صفحات (26.08M+ حروف)**، اور **17,184 چار لسانی عناوین کی فہرست** (اردو، انگریزی، عربی، اور رومن اردو) شامل ہے۔
+**مکتبہ خطباتِ فقیر — حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** ایک مکمل، جدید، اور موبائل فرسٹ ڈیجیٹل لائبریری ویب ایپلیکیشن ہے جو موبائل پر نیٹو ایپ اور کمپیوٹر پر پیشہ ورانہ ریسرچ پورٹل کی طرح کام کرتی ہے۔ اس میں **حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ** کے شہرہ آفاق مجموعہ **خطباتِ فقیر** کی مکمل **44 جلدیں** اور **46 مستقل کتب** (کل **90 کتب و جلدیں**)، **20,546 آٹو کراپڈ ویب پی (WebP) اسکین صفحات** (`1,439.01 MB`)، **20,528 یونیکوڈ متن کے صفحات (26.08M+ حروف)**، **17,184 چار لسانی عناوین کی فہرست** (اردو، انگریزی، عربی، اور رومن اردو)، **5,544 اضافی اردو عناوین** (`0Khutbat` اور `Maktaba Jibreel`)، **280 اردو مترادف الفاظ کے گروپ**، اور خودکار لوڈ ہونے والا **10.95 MB مکمل متن سرچ بنڈل** شامل ہے۔
 
 ---
 
@@ -152,27 +152,59 @@ The application runs **100% client-side** with zero backend server required:
 | 88 | `zaad-e-haram` | زادِ حرم | Zaad-e-Haram: Provisions of the Sacred Sanctuary | 148 | 148 | 154,926 | 158 | 11.60 MB |
 | 89 | `zalzalah-mushahidat-o-waqiat` | زلزلہ: مشاہدات و واقعات | Zalzalah: Mushahidat-o-Waqiat | 65 | 65 | 88,295 | 76 | 6.15 MB |
 | 90 | `zubdat-us-sulook` | زبدۃ السلوک | Zubdat-us-Sulook | 85 | 85 | 231,126 | 140 | 9.01 MB |
-| **TOTAL** | **90 Volumes** | — | — | **20,546** | **20,528** | **26,081,893** | **17,184** | **1491.42 MB** |
+| **TOTAL** | **90 Volumes** | — | — | **20,546** | **20,528** | **26,081,893** | **17,184** | **1,439.01 MB*** |
+
+> *Per-volume WebP sizes above reflect the initial merged snapshot (sum `1491.42 MB`). Subsequent `autocrop_webp.py` v3 margin-trimming passes reduced the verified corpus WebP total in `maktaba/catalog.json` to **`1,439.01 MB`**. Offline per-volume archives in `maktaba/downloads/*.zip` total `1,543.99 MiB` in `catalog.json` (`1,582.61 MiB` on disk across 90 ZIPs).*
 
 ---
 
 ## 3. Features & Architecture
-- **Urdu-default RTL UI** with one-tap **English LTR toggle** and **4-language content switcher** (`اردو`, `English`, `العربية`, `Roman`).
+- **Urdu-default RTL UI** with one-tap **English LTR toggle** and **4-language content switcher** (`اردو`, `English`, `العربية`, `Roman`). Pre-paint inline `<head>` script prevents English→Urdu reload flash.
 - **Light (white) theme by default**, plus Dark and Auto modes, and White/Sepia/Dark reader paper tones.
-- **8 Urdu/Arabic fonts** (`Calibri` default, `Jameel Noori Nastaleeq`, `Noto Nastaliq Urdu`, `Noto Naskh Arabic`, `Amiri`, `Scheherazade New`, `Gulzar`, `Lateef`).
-- **Dual-Mode Book Reader**: WebP Scan Mode (60%–220% zoom, Night Scan Invert) + Unicode Text Mode (Copy Page Text, Download `.txt`, Font selector, PDF/Printed Page jump, slide-over 4-language TOC drawer, Immersive fullscreen mode).
-- **Study Notes, Bookmarks, History, 3-Language Citations & JSON Backup/Restore**.
-- **PWA, Android APK (bundled/live), and Windows Tauri EXE scaffolds** ready to build.
+- **Adaptive Navigation & Mobile Scroll-Linked Chrome**: Phone bottom nav (`<768px`), Tablet Material 3 rail (`768–1023px`), Desktop collapsible drawer (`>=1024px`), plus smooth scroll-linked gradual hide/reveal bars on mobile.
+- **Instant Reloads, Boot Splash & Split Data Architecture**: Lean `index.html` (~396 KB) streams `app_data.js` (6.72 MB) with a visible `#bootSplash` progress bar (`%`, MB, MB/s, ETA) and `<script>` fallback.
+- **Material 3 Global Progress System (`gprog`)**: Unified top linear progress bar, floating pill chip (percentage, speed, ETA, cancel button), and inline progress cards across app boot, matan download, search, offline book saving, ZIP batching, and full-library caching.
+- **Google-Standard Full-Text Matan & Heading Search**:
+  - Searches **22,728 headings** (`17,184` core 4-language + `5,544` extra Urdu from `0Khutbat` & `Maktaba Jibreel`) and all **20,528 text pages**.
+  - **280 Urdu synonym groups (732 terms)** for automatic query expansion (`search_synonyms.json`).
+  - Auto-loads the **10.95 MB `matan_index.json.gz`** bundle in the background via `DecompressionStream('gzip')`, caches it in IndexedDB (`__matan_bundle_v1`), and normalizes pages lazily during idle time.
+  - Relevance ranking with exact phrase, repeated hits, proximity windowing (`<140 chars`), and synonym scoring; diacritic-tolerant regex highlighting, smart snippets, and automatic highlight + auto-scroll inside the Matan reader tab.
+- **Rich-Text Matan Reader Formatter**: Formats raw OCR text into Bismillah banners, Quranic ayah blocks (`﴿...﴾`), inline Arabic quotes, citations, honorific badges, Q&A / Faida / Mas'ala lead-ins, headings, couplet/poetry blocks, Hadith/Irshad blockquotes, running headers, dot-leader TOC pages, front-matter metadata cards, and closing salutations. Includes **Rich Text On/Off** toggle and **3-step line spacing** (`compact` / `normal` / `spacious`).
+- **8 Urdu/Arabic fonts** (`Calibri` default, `Jameel Noori Nastaleeq`, `Noto Nastaliq Urdu`, `Noto Naskh Arabic`, `Amiri`, `Scheherazade New`, `Gulzar`, `Lateef`) stored locally in `fonts/` + local `vendor/tailwind.css`.
+- **Dual-Mode Book Reader & Quick Toolbar**: WebP Scan Mode (60%–220% zoom, Fit Width, Fit Screen, Rotate 90°, Night Scan Invert, First/Last Page, Fullscreen/Immersive) + Unicode Text Mode (Copy Page Text, Download `.txt`, Font selector, Rich Text toggle, Spacing, PDF/Printed Page jump, slide-over 4-language TOC drawer, RTL-aware swipe & two-finger pinch zoom).
+- **Keyboard Shortcuts**: `/` Search, `?` Shortcuts dialog, `←`/`→` RTL-aware page navigation, `T` TOC drawer, `B` Bookmark page, `M` Toggle Scan/Text, `Esc` Close modal/reader.
+- **Offline-First PWA (`v1.0.20`)**: Versioned shell cache (`pwa-cache-1.0.20`) + persistent runtime cache (`pwa-runtime-v1`, 600-entry LRU with font exemption), `pwa-register.js` cooldown protection, bilingual `offline.html`, auto-download of default volume (`khutbaat-e-faqeer-vol-01`), per-book `.zip` downloads, and Settings full-library offline caching (6 concurrent workers with `files/s` & ETA).
+- **Study Notes, Bookmarks, History, 3-Language Citations & Backup/Restore v3.0**: Full JSON backup/restore including all 17 preferences, `autoDownloadDone`, and offline book list (with automatic re-download on restore).
+- **Android APK (bundled offline + live WebView) & Windows Portable EXE (Tauri v2)**: Both workflows explicitly bundle `app_data.js` inside their embedded payloads.
 
 ---
 
-## 4. Rebuild Pipeline (After Adding Missing Volumes)
+## 4. Rebuild Pipeline & Automation
 
 ```powershell
-python tools/merge_accounts.py
+python tools/merge_new_books.py
+python tools/compress_new_webps.py
+python tools/autocrop_webp.py
+python tools/finalize_dataset.py
+python tools/integrate_0khutbat.py
+python tools/build_matan_bundle.py
 python tools/build_app.py
-python tools/generate_docs.py
+python tools/build_branding.py
 ```
+
+> **Note:** `tools/generate_docs.py` is a legacy doc template script that would overwrite manual additions in the `.md` files; update documentation directly or extend `generate_docs.py` before running it.
+
+### GitHub Actions Workflows (Manual / Approval-Only `workflow_dispatch`)
+- **`.github/workflows/release.yml`:** Stamps `sw.js` & `version.json`, builds signed offline + live Android APKs and embedded Windows Tauri EXE (including `app_data.js`), builds `SHA256SUMS.txt`, creates the GitHub Release, and updates `<!-- DOWNLOADS:START..END -->` links via `.github/scripts/update_docs.py`.
+- **`.github/workflows/sync.yml`:** Incremental `rclone` sync to Google Drive (`gdrive:PeerZulfiqarSB`) and Kaggle dataset sync (`peer-zulfiqar-khutbaat-e-faqeer`).
+- **`.github/workflows/auto-crop.yml`:** Smart margin auto-crop v3 pass over all 20,546 WebP scans committing in safe 15-book chunks (`[skip ci]`).
+
+### Documentation Map
+- [`GEMINI.md`](GEMINI.md) — Master project guide, rules, compression/crop specs & playbooks.
+- [`thisprojectcontext.md`](thisprojectcontext.md) — Complete instant-context handover file (architecture, databases, schemas, key logic & tools).
+- [`DATASET-README.md`](DATASET-README.md) & [`maktaba/README.md`](maktaba/README.md) — Dataset layout & JSON/gzip schemas.
+- [`FEATURES-REPORT.md`](FEATURES-REPORT.md) — Full verified feature & module inventory.
+- [`CLIENT-README.md`](CLIENT-README.md) — Simple Urdu user guide.
 
 ---
 
