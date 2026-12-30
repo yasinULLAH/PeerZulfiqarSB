@@ -1,35 +1,23 @@
-## Khutbaat-e-Faqeer v1.0.19
+## Khutbaat-e-Faqeer v1.0.20
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 119  |  **commit:** `57b429d`  |  **built:** 2026-12-30 04:13 UTC
+**versionCode:** 120  |  **commit:** `2ec60b2`  |  **built:** 2026-12-30 05:55 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.19-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/Khutbaat-e-Faqeer-v1.0.19-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.20-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.20/Khutbaat-e-Faqeer-v1.0.20-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.20/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- fix(release): bundle app_data.js in offline APK and embedded EXE payloads (4d0225ad)
-- chore(downloads): refresh Khutbaat-e-Faqeer Vol 13 archive (17bb5c26)
-- chore(crop): sync cropped page assets, catalog, archives & autocrop tool (81e46914)
-- fix(pwa): keep confirmation dialogs hidden until opened (9d9362b9)
-- fix(pwa): show full-text ready toast only when the matan bundle is actually downloaded (53d77a5b)
-- feat(pwa): Material-style progress with percentage, speed and ETA for every loading job (13eb5538)
-- perf(pwa): instant reloads, visible boot splash, and jank-free full-text indexing (90635a42)
-- docs: add Urdu translation of Surah Al-Baqarah 2:127 (336103d8)
-- docs: add humble Surah Al-Baqarah 2:127 dua for acceptance (7323a30e)
-- docs: download links for v1.0.18 (a4055c11)
-- feat(reader): highlight & auto-scroll search matches in matan tab + PWA v1798527517 (cf71b358)
-- feat(search): Google-standard matan search, 11MB auto-loaded text bundle & diacritic/synonym highlighting (ace98f4d)
-- fix(ui): prevent flash of English body text before Urdu applies on reload (2d08d4fa)
-- chore(pwa): rebuild cache & manifest v1798518845 via PWA Builder .pyw (5165f24b)
-- fix(ui,ci): eliminate English->Urdu reload flash & make release/sync approval-only (078deb65)
+- Create prompt for remaining books.txt (2ec60b2c)
+- feat(pwa): v1.0.20 offline shell, M3 progress UI, rich-text matan & runtime cache (f9a75af4)
+- docs: download links for v1.0.19 (c779ba27)
 
 ### Which APK should I install?
 

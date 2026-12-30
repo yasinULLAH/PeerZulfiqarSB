@@ -6,11 +6,11 @@
 <!-- DOWNLOADS:START -->
 ## 📥 ایپ ڈاؤن لوڈ کریں
 
-Latest release: [v1.0.19](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/tag/v1.0.19)
+Latest release: [v1.0.20](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/tag/v1.0.20)
 
 | ڈاؤن لوڈ | پلیٹ فارم | تفصیل |
 |---|---|---|
-| [**Khutbaat-e-Faqeer-v1.0.19-offline.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.19/Khutbaat-e-Faqeer-v1.0.19-offline.apk) | اینڈرائیڈ | **آف لائن APK** - پوری ایپ اور تمام 90 کتابیں و جلدیں فائل کے اندر ہیں۔ انٹرنیٹ کے بغیر ہمیشہ چلتی ہے۔ نیا ورژن اسی کے اوپر انسٹال کریں، آپ کا ڈیٹا محفوظ رہتا ہے۔ |
+| [**Khutbaat-e-Faqeer-v1.0.20-offline.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.20/Khutbaat-e-Faqeer-v1.0.20-offline.apk) | اینڈرائیڈ | **آف لائن APK** - پوری ایپ اور تمام 90 کتابیں و جلدیں فائل کے اندر ہیں۔ انٹرنیٹ کے بغیر ہمیشہ چلتی ہے۔ نیا ورژن اسی کے اوپر انسٹال کریں، آپ کا ڈیٹا محفوظ رہتا ہے۔ |
 | [**Khutbaat-e-Faqeer-live.apk**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | اینڈرائیڈ | **لائیو APK** - ایک بار انسٹال کریں اور بھول جائیں۔ صرف پہلی بار انٹرنیٹ چاہیے، پھر خود اپ ڈیٹ ہوتی رہتی ہے۔ **روزانہ استعمال کے لیے بہترین۔** |
 | [**Khutbaat-e-Faqeer-portable.exe**](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | ونڈوز 10 / 11 | **پورٹیبل EXE** - صرف ایک فائل، انسٹال کی ضرورت نہیں، انٹرنیٹ کے بغیر چلتی ہے، USB سے بھی چلتی ہے۔ |
 | [**براؤزر میں کھولیں (PWA)**](https://yasinullah.github.io/PeerZulfiqarSB/) | ہر ڈیوائس | ویب ایپ کھول کر *Install app* یا *Add to Home screen* دبائیں۔ پہلی وزٹ کے بعد انٹرنیٹ کے بغیر بھی چلتی ہے۔ |
