@@ -208,3 +208,9 @@ python tools/build_branding.py
 4. Verify `catalog.json` `archive_bytes` / `archive_sha256` match all 90 files in `maktaba/downloads/*.zip`.
 5. Confirm `0` leftover `muftiSB`, `Mukhtar`, or `com.yasinullah.maktaba` strings in `index.html`, `android/`, `src-tauri/`, and `.github/`.
 6. Check `sw.js` `APP_VERSION` matches latest deployment target and `.github/social-preview.png` matches current book/page counts.
+
+---
+
+## 9. Twin-App Reference (`C:\phpserver\www\muftiSB`)
+
+This project (`PeerZulfiqarSB`) and **`C:\phpserver\www\muftiSB`** (*Maktaba Hazrat Mufti Syed Mukhtaruddin Shah Sahib Rahmatullahi Alayh*) are **twin apps** sharing the exact same frontend codebase, reader, search engine, M3 progress system, rich-text matan formatter, and PWA runtime-cache architecture while keeping completely separate authors, datasets, storage namespaces (`khutbaat_faqeer_` / `khutbaat_faqeer_offline_v1` vs `maktaba_` / `maktaba_offline_v1`), URLs, App IDs (`com.yasinullah.khutbaatfaqeer` vs `com.yasinullah.maktaba`), branding, `QUICK_TOPICS`, and author-specific matan cues. Whenever upgrading engine features in either repo, port them to the twin app while preserving each app's identity and running cross-brand leakage checks (synced to `muftiSB` on `2026-12-30`, documented in `muftiSB/GEMINI.md`).

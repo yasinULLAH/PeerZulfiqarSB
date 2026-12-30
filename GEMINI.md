@@ -253,3 +253,13 @@ Whenever new ZIPs arrive (e.g., inside `newORmissingBooks/` or the repo root):
   - Auto-crop v3 passes reducing WebP scans from `1,491.42 MB` → `1,439.01 MB`
   - Google-standard matan search, `10.95 MB` auto-loaded `matan_index.json.gz`, split `app_data.js`, boot splash, M3 progress UI, rich-text matan formatter, quick reader toolbar, and PWA `v1.0.20` runtime cache.
 - For future batches of new volumes, commit in manageable groups (e.g., 5–10 volumes per commit) so a dropped connection never loses completed pushes.
+
+---
+
+## 9. Twin-App Reference (`C:\phpserver\www\muftiSB`)
+
+**`PeerZulfiqarSB`** (*Maktaba Khutbaat-e-Faqeer*) and **`C:\phpserver\www\muftiSB`** (*Maktaba Hazrat Mufti Syed Mukhtaruddin Shah Sahib*) are **twin apps sharing the exact same frontend engine, UI shell, dual-mode reader, Google-standard matan search, rich-text formatter, M3 progress system, and PWA v2 runtime-cache architecture** — built for two different authors and corpora.
+
+- **Sync when updating app features:** Layout/CSS, boot splash & streaming `app_data.js` loader, `gprog` progress UI, search scoring/highlighting/snippets, rich-text matan formatter, quick reader toolbar, `sw.js` runtime-cache architecture, `offline.html` template, `pwa-register.js`, Backup v3.0, and `release.yml` `app_data.js` bundling.
+- **ALWAYS keep separate per project:** Author name/honorific context, titles, `localStorage` prefix (`khutbaat_faqeer_` vs `maktaba_`), `IndexedDB` name (`khutbaat_faqeer_offline_v1` vs `maktaba_offline_v1`), backup slug/filename, GitHub URLs, Android/Tauri App ID (`com.yasinullah.khutbaatfaqeer` vs `com.yasinullah.maktaba`), branding icons/social preview, `maktaba/` dataset & `default_book_slug`, `QUICK_TOPICS`, and author/publisher-specific regex cues inside `formatMatanPage()`.
+- **Sync Status (`2026-12-30`):** All `v1.0.20` frontend, search, reader, M3 progress, `app_data.js`, `matan_index.json.gz`, `search_synonyms.json` (280 generic Islamic/Fiqh/Tasawwuf synonym groups), `sw.js` runtime cache (`1.0.17`), bilingual `offline.html`, and `release.yml` `app_data.js` bundling updates have been synced into `C:\phpserver\www\muftiSB` (with `muftiSB/GEMINI.md` created for reference).
