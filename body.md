@@ -1,22 +1,23 @@
-## Khutbaat-e-Faqeer v1.0.23
+## Khutbaat-e-Faqeer v1.0.24
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 123  |  **commit:** `f98db07`  |  **built:** 2026-12-30 07:49 UTC
+**versionCode:** 124  |  **commit:** `3350c08`  |  **built:** 2026-12-31 08:27 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.23-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.23/Khutbaat-e-Faqeer-v1.0.23-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.24-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.24/Khutbaat-e-Faqeer-v1.0.24-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.23/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.24/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- fix(highlight,reader): fix matan-h3 flex split, whole-word Urdu highlight & reliable scroll-to-match (f98db07b)
-- fix(reader): fix mobile matan scroll clipping & default to matan view (5ff22de2)
+- feat(reader): add Matan line, paragraph and page quick copy toolbar (d67dcaa1)
+- fix(pwa): cache-first navigation so the app opens offline (64767b6e)
+- docs: download links for v1.0.23 (bec2acb0)
 
 ### Which APK should I install?
 
