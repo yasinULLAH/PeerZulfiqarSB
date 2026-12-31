@@ -625,6 +625,12 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+    html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
     #readerBottomInner[dir="rtl"] #btnQuickFirst svg,
     #readerBottomInner[dir="rtl"] #btnQuickLast svg { transform: scaleX(-1); }
     .reader-paper-card {
@@ -1276,6 +1282,14 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
                   <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reduce_motion">Reduce Motion</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reduce_motion_sub">Minimize animations and transitions for a calmer display</div>
+                  </div>
+                  <button id="btnToggleReduceMotion" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
                     <div class="text-sm font-semibold ink-primary" data-i18n="settings_sfx">UI Sound Effects (SFX)</div>
                     <div class="text-xs ink-muted" data-i18n="settings_sfx_sub">Subtle tactile click &amp; page-turn audio</div>
                   </div>
@@ -1320,10 +1334,149 @@
                   <button id="btnRequestClearData" type="button" class="h-9 px-3.5 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10 shrink-0">Clear All</button>
                 </div>
               </div>
+
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <h2 class="text-base font-bold ink-primary" data-i18n="settings_reading_title">Reading Defaults</h2>
+                <p class="text-xs ink-secondary" data-i18n="settings_reading_sub">These settings are applied automatically whenever you open a book</p>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_mode">Default Reading Mode</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_mode_sub">Open books in Unicode text or original page scan mode</div>
+                  </div>
+                  <select id="selectSettingReaderMode" aria-label="Default reading mode" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto">
+                    <option value="text" data-i18n="settings_opt_text">Text</option>
+                    <option value="scan" data-i18n="settings_opt_scan">Scan</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_paper">Paper Tone</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_paper_sub">Choose the preferred background for reading text</div>
+                  </div>
+                  <select id="selectSettingReaderPaper" aria-label="Paper tone" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto">
+                    <option value="white" data-i18n="settings_opt_white">White</option>
+                    <option value="sepia" data-i18n="settings_opt_sepia">Sepia</option>
+                    <option value="dark" data-i18n="settings_opt_dark">Dark</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_zoom">Text &amp; Page Size</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_zoom_sub">Default zoom level for text and scanned pages</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <input id="rangeSettingReaderZoom" type="range" min="60" max="220" step="5" value="100" class="w-28 accent-teal-600" aria-label="Default text and page size" />
+                    <span id="lblSettingReaderZoom" class="text-xs font-semibold ink-primary min-w-[42px] text-center">100%</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_rich">Rich Text Formatting</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_rich_sub">Format headings, verses, poetry and Hadith blocks beautifully</div>
+                  </div>
+                  <button id="btnSettingMatanRich" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_spacing">Line Spacing</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_spacing_sub">Choose the spacing between lines of text</div>
+                  </div>
+                  <select id="selectSettingMatanSpacing" aria-label="Line spacing" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto">
+                    <option value="compact" data-i18n="settings_opt_compact">Compact</option>
+                    <option value="normal" data-i18n="settings_opt_normal">Normal</option>
+                    <option value="spacious" data-i18n="settings_opt_spacious">Spacious</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_reader_night">Night Scan Invert</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_reader_night_sub">Invert scanned pages for comfortable night reading</div>
+                  </div>
+                  <button id="btnSettingNightInvert" type="button" class="h-9 px-3 rounded-lg text-xs font-semibold border"></button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <h2 class="text-base font-bold ink-primary" data-i18n="settings_library_title">Library &amp; Search Defaults</h2>
+                <p class="text-xs ink-secondary" data-i18n="settings_library_sub">Configure library layout, sorting and default search behaviour</p>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_display_lang">Book Display Language</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_display_lang_sub">Choose the language used for book titles and indexes</div>
+                  </div>
+                  <select id="selectSettingDisplayLang" aria-label="Book display language" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto">
+                    <option value="ur" data-i18n="settings_opt_lang_ur">Urdu</option>
+                    <option value="en" data-i18n="settings_opt_lang_en">English</option>
+                    <option value="ar" data-i18n="settings_opt_lang_ar">Arabic</option>
+                    <option value="ru" data-i18n="settings_opt_lang_ru">Roman Urdu</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_layout">Library Layout</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_layout_sub">Display books as a grid or a list</div>
+                  </div>
+                  <select id="selectSettingLayout" aria-label="Library layout" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto">
+                    <option value="grid" data-i18n="settings_opt_grid">Grid</option>
+                    <option value="list" data-i18n="settings_opt_list">List</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_sort">Default Sort Order</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_sort_sub">How books are ordered when the library opens</div>
+                  </div>
+                  <select id="selectSettingSort" aria-label="Default sort order" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary focus:outline-none w-full sm:w-auto sm:max-w-[220px]">
+                    <option value="default" data-i18n="settings_sort_default">Default</option>
+                    <option value="title" data-i18n="settings_sort_title">Title (A-Z)</option>
+                    <option value="pages_desc" data-i18n="settings_sort_pages_desc">Longest First</option>
+                    <option value="pages_asc" data-i18n="settings_sort_pages_asc">Shortest First</option>
+                    <option value="toc_desc" data-i18n="settings_sort_toc_desc">Most Chapters</option>
+                    <option value="recent" data-i18n="settings_sort_recent">Recently Read</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style="border-color:var(--border-subtle)">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold ink-primary" data-i18n="settings_fulltext_default">Include Full Page Text</div>
+                    <div class="text-xs ink-muted" data-i18n="settings_fulltext_default_sub">Include full page text in search results by default</div>
+                  </div>
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold ink-secondary cursor-pointer select-none shrink-0">
+                    <input id="chkSettingFullText" type="checkbox" class="rounded accent-teal-600 w-4 h-4" />
+                    <span id="lblSettingFullText" class="ink-secondary">Off</span>
+                  </label>
+                </div>
+              </div>
             </div>
 
             <!-- Column 2: Storage, Local Folder, Offline Cache, CDN & About -->
             <div class="settings-col">
+              <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <h2 class="text-base font-bold ink-primary" data-i18n="settings_storage_title">Storage &amp; Offline Data</h2>
+                    <p class="text-xs ink-secondary mt-1" data-i18n="settings_storage_sub">View storage usage and clear saved data or offline books</p>
+                  </div>
+                </div>
+                <div id="settingsStorageStats" class="text-xs ink-secondary rounded-xl elevated px-3 py-2.5 break-words">...</div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btnSettingsRefreshStorage" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row" data-i18n="settings_storage_refresh">Refresh Usage</button>
+                  <button id="btnSettingsManageDownloads" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold accent-soft border" data-i18n="settings_manage_downloads">Manage Downloads</button>
+                  <button id="btnSettingsClearSearchHistory" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row" data-i18n="settings_clear_search_history">Clear Search History</button>
+                  <button id="btnSettingsClearOffline" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border border-red-400/50 text-red-500 hover:bg-red-500/10" data-i18n="settings_clear_offline">Remove Offline Books</button>
+                  <button id="btnSettingsResetPrefs" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border border-amber-400/60 text-amber-600 hover:bg-amber-500/10" data-i18n="settings_reset_prefs">Reset Preferences</button>
+                </div>
+              </div>
+
               <div class="rounded-2xl p-4 sm:p-5 border surface shadow-sm space-y-3">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div class="min-w-0 flex-1">
@@ -1380,6 +1533,11 @@
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                     <span>GitHub Repository</span>
                   </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color:var(--border-subtle)">
+                  <span class="text-xs font-semibold ink-secondary"><span data-i18n="settings_about_version">App Version</span>: <span id="settingsAppVersion" class="font-mono">v1.0.25</span></span>
+                  <button id="btnCheckUpdates" type="button" class="h-9 px-3 rounded-xl text-xs font-semibold border surface ink-primary hover-row" data-i18n="settings_check_updates">Check for Updates</button>
+                  <button id="btnInstallApp" type="button" class="hidden h-9 px-3 rounded-xl text-xs font-semibold accent-bg" data-i18n="settings_install_app">Install App</button>
                 </div>
                 <div class="text-xs ink-muted pt-1">Developed by Yasin Ullah — Bannu Software Solutions (WhatsApp: 0336-1593533)</div>
               </div>
@@ -1707,11 +1865,18 @@
 
     (function () {
       'use strict';
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__maktabaInstallPrompt = e;
+        try { window.dispatchEvent(new Event('maktaba-install-available')); } catch (err) {}
+      });
       function bootApp() {
         if (window.__appBooted) return;
         if (!window.__APP_DATA__) return;
         window.__appBooted = true;
         const APP_DATA = window.__APP_DATA__;
+        const APP_VERSION = '1.0.25';
+        let deferredInstallPrompt = window.__maktabaInstallPrompt || null;
 
       // Safe localStorage wrapper
       const storage = {
@@ -2278,6 +2443,7 @@
         sfxEnabled: storage.get('sfxEnabled', true),
         sfxVolume: storage.get('sfxVolume', 0.25),
         showTextDisclaimer: storage.get('showTextDisclaimer', true),
+        reduceMotion: storage.get('reduceMotion', false),
         baseUrl: storage.get('baseUrl', ''),
         selectedCategory: 'All',
         libLangFilter: 'all',
@@ -2287,7 +2453,8 @@
         searchQuery: '',
         searchLang: 'all',
         searchBook: 'all',
-        searchFullText: false,
+        searchFullText: storage.get('searchFullText', false),
+        readerDefaultMode: storage.get('readerDefaultMode', 'text'),
         recentSearches: storage.get('recentSearches', []),
         savedTab: 'books',
         activeBookSlug: null,
@@ -2417,12 +2584,17 @@
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
+      function applyMotionPref() {
+        document.documentElement.classList.toggle('reduce-motion', !!state.reduceMotion);
+      }
+
       function applyTheme() {
         let effective = state.theme;
         if (effective === 'auto') {
           effective = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', effective);
+        applyMotionPref();
         const metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) metaTheme.setAttribute('content', effective === 'dark' ? '#111827' : '#ffffff');
         document.getElementById('iconSun').classList.toggle('hidden', effective !== 'dark');
@@ -2543,7 +2715,63 @@
             settings_about: 'ویب ایپ اور ریپوزٹری',
             settings_about_sub: 'گٹ ہب پیجز پر مکمل اسکینز، یونیکوڈ متن اور 4-لسانی تلاش کے ساتھ لائیو دستیاب ہے۔',
             settings_offline_all_title: 'پوری لائبریری آف لائن محفوظ کریں',
-            settings_offline_all_sub: 'تمام صفحات کے اسکینز اور کتب ایک بار ڈاؤن لوڈ کریں تاکہ مکمل مکتبہ بغیر انٹرنیٹ کے بھی چلے۔ تقریباً 1.44 GB خالی اسٹوریج درکار ہے۔ کھولے جانے والے صفحات خودکار محفوظ ہوتے رہتے ہیں۔'
+            settings_offline_all_sub: 'تمام صفحات کے اسکینز اور کتب ایک بار ڈاؤن لوڈ کریں تاکہ مکمل مکتبہ بغیر انٹرنیٹ کے بھی چلے۔ تقریباً 1.44 GB خالی اسٹوریج درکار ہے۔ کھولے جانے والے صفحات خودکار محفوظ ہوتے رہتے ہیں۔',
+            settings_reduce_motion: 'اینیمیشن کم کریں',
+            settings_reduce_motion_sub: 'حرکات اور ٹرانزیشن کم کر کے ڈسپلے آرام دہ بنائیں',
+            settings_reading_title: 'مطالعے کی ڈیفالٹ ترتیبات',
+            settings_reading_sub: 'کوئی بھی کتاب کھولتے وقت یہ ترتیبات خودکار لاگو ہوں گی',
+            settings_reader_mode: 'ڈیفالٹ مطالعہ موڈ',
+            settings_reader_mode_sub: 'کتاب کھولنے پر متن یا اصل اسکین دکھائیں',
+            settings_reader_paper: 'صفحے کا رنگ',
+            settings_reader_paper_sub: 'متن پڑھنے کے لیے پسندیدہ پس منظر منتخب کریں',
+            settings_reader_zoom: 'متن کا سائز',
+            settings_reader_zoom_sub: 'کتابی متن اور اسکین کی ڈیفالٹ زوم سطح',
+            settings_reader_rich: 'خوبصورت متن کی فارمیٹنگ',
+            settings_reader_rich_sub: 'عنوانات، آیات، اشعار اور حدیث کے بلاکس کو فارمیٹ کریں',
+            settings_reader_spacing: 'سطروں کا فاصلہ',
+            settings_reader_spacing_sub: 'متن کی سطروں کے درمیان فاصلہ منتخب کریں',
+            settings_reader_night: 'رات کے لیے اسکین انورٹ',
+            settings_reader_night_sub: 'اسکین صفحات کو رات میں پڑھنے کے لیے رنگ بدلیں',
+            settings_library_title: 'لائبریری اور تلاش کی ترتیبات',
+            settings_library_sub: 'لائبریری کے انداز، ترتیب اور تلاش کے ڈیفالٹ رویے کو ترتیب دیں',
+            settings_display_lang: 'کتابوں کی زبان',
+            settings_display_lang_sub: 'کتب کے عنوانات اور فہرست کے لیے زبان منتخب کریں',
+            settings_layout: 'لائبریری کا انداز',
+            settings_layout_sub: 'کتابوں کو گرڈ یا فہرست کی صورت میں دکھائیں',
+            settings_sort: 'ڈیفالٹ ترتیب',
+            settings_sort_sub: 'لائبریری کھلتے وقت کتابوں کی ترتیب',
+            settings_fulltext_default: 'صفحات کا مکمل متن شامل کریں',
+            settings_fulltext_default_sub: 'تلاش میں بطور ڈیفالٹ تمام صفحات کا متن بھی شامل کریں',
+            settings_storage_title: 'اسٹوریج اور آف لائن ڈیٹا',
+            settings_storage_sub: 'اسٹوریج کا استعمال دیکھیں اور محفوظ ڈیٹا یا آف لائن کتابیں صاف کریں',
+            settings_storage_refresh: 'استعمال تازہ کریں',
+            settings_manage_downloads: 'ڈاؤن لوڈز کا انتظام',
+            settings_clear_search_history: 'تلاش کی تاریخ صاف کریں',
+            settings_clear_offline: 'آف لائن کتب ہٹائیں',
+            settings_reset_prefs: 'ترتیبات ڈیفالٹ کریں',
+            settings_about_version: 'ایپ ورژن',
+            settings_check_updates: 'اپ ڈیٹ چیک کریں',
+            settings_install_app: 'ایپ انسٹال کریں',
+            settings_opt_text: 'متن',
+            settings_opt_scan: 'اسکین',
+            settings_opt_white: 'سفید',
+            settings_opt_sepia: 'سیپیا',
+            settings_opt_dark: 'گہرا',
+            settings_opt_compact: 'تنگ',
+            settings_opt_normal: 'معیاری',
+            settings_opt_spacious: 'کشادہ',
+            settings_opt_grid: 'گرڈ',
+            settings_opt_list: 'فہرست',
+            settings_opt_lang_ur: 'اردو',
+            settings_opt_lang_en: 'انگریزی',
+            settings_opt_lang_ar: 'عربی',
+            settings_opt_lang_ru: 'رومن اردو',
+            settings_sort_default: 'ڈیفالٹ',
+            settings_sort_title: 'نام کے مطابق',
+            settings_sort_pages_desc: 'زیادہ صفحات',
+            settings_sort_pages_asc: 'کم صفحات',
+            settings_sort_toc_desc: 'زیادہ عنوانات',
+            settings_sort_recent: 'حالیہ مطالعہ'
           }
         },
         en: {
@@ -2627,7 +2855,63 @@
             settings_about: 'Live Web App & Repository',
             settings_about_sub: 'Hosted live on GitHub Pages with full WebP scans, Unicode text, and 4-language TOC search.',
             settings_offline_all_title: 'Keep the Whole Library Offline',
-            settings_offline_all_sub: 'Download every page scan and book file once, so the complete library keeps working with no internet at all. About 1.44 GB of free storage is needed. Pages you open are always saved automatically.'
+            settings_offline_all_sub: 'Download every page scan and book file once, so the complete library keeps working with no internet at all. About 1.44 GB of free storage is needed. Pages you open are always saved automatically.',
+            settings_reduce_motion: 'Reduce Motion',
+            settings_reduce_motion_sub: 'Minimize animations and transitions for a calmer display',
+            settings_reading_title: 'Reading Defaults',
+            settings_reading_sub: 'These settings are applied automatically whenever you open a book',
+            settings_reader_mode: 'Default Reading Mode',
+            settings_reader_mode_sub: 'Open books in Unicode text or original page scan mode',
+            settings_reader_paper: 'Paper Tone',
+            settings_reader_paper_sub: 'Choose the preferred background for reading text',
+            settings_reader_zoom: 'Text & Page Size',
+            settings_reader_zoom_sub: 'Default zoom level for text and scanned pages',
+            settings_reader_rich: 'Rich Text Formatting',
+            settings_reader_rich_sub: 'Format headings, verses, poetry and Hadith blocks beautifully',
+            settings_reader_spacing: 'Line Spacing',
+            settings_reader_spacing_sub: 'Choose the spacing between lines of text',
+            settings_reader_night: 'Night Scan Invert',
+            settings_reader_night_sub: 'Invert scanned pages for comfortable night reading',
+            settings_library_title: 'Library & Search Defaults',
+            settings_library_sub: 'Configure library layout, sorting and default search behaviour',
+            settings_display_lang: 'Book Display Language',
+            settings_display_lang_sub: 'Choose the language used for book titles and indexes',
+            settings_layout: 'Library Layout',
+            settings_layout_sub: 'Display books as a grid or a list',
+            settings_sort: 'Default Sort Order',
+            settings_sort_sub: 'How books are ordered when the library opens',
+            settings_fulltext_default: 'Include Full Page Text',
+            settings_fulltext_default_sub: 'Include full page text in search results by default',
+            settings_storage_title: 'Storage & Offline Data',
+            settings_storage_sub: 'View storage usage and clear saved data or offline books',
+            settings_storage_refresh: 'Refresh Usage',
+            settings_manage_downloads: 'Manage Downloads',
+            settings_clear_search_history: 'Clear Search History',
+            settings_clear_offline: 'Remove Offline Books',
+            settings_reset_prefs: 'Reset Preferences',
+            settings_about_version: 'App Version',
+            settings_check_updates: 'Check for Updates',
+            settings_install_app: 'Install App',
+            settings_opt_text: 'Text',
+            settings_opt_scan: 'Scan',
+            settings_opt_white: 'White',
+            settings_opt_sepia: 'Sepia',
+            settings_opt_dark: 'Dark',
+            settings_opt_compact: 'Compact',
+            settings_opt_normal: 'Normal',
+            settings_opt_spacious: 'Spacious',
+            settings_opt_grid: 'Grid',
+            settings_opt_list: 'List',
+            settings_opt_lang_ur: 'Urdu',
+            settings_opt_lang_en: 'English',
+            settings_opt_lang_ar: 'Arabic',
+            settings_opt_lang_ru: 'Roman Urdu',
+            settings_sort_default: 'Default',
+            settings_sort_title: 'Title (A-Z)',
+            settings_sort_pages_desc: 'Longest First',
+            settings_sort_pages_asc: 'Shortest First',
+            settings_sort_toc_desc: 'Most Chapters',
+            settings_sort_recent: 'Recently Read'
           }
         }
       };
@@ -3309,6 +3593,8 @@
 
       function renderSearchControls() {
         const ur = isUrUi();
+        const chkFull = document.getElementById('chkFullTextSearch');
+        if (chkFull) chkFull.checked = !!state.searchFullText;
         const qtWrap = document.getElementById('quickTopicsWrap');
         qtWrap.innerHTML = `<span class="text-xs font-semibold ink-muted shrink-0">${ur ? 'موضوعات:' : 'Topics:'}</span>` + QUICK_TOPICS.map(t => `
           <button type="button" data-qtopic="${escHtml(t.q)}" class="h-8 px-3 rounded-full text-xs font-medium border surface ink-secondary hover:border-teal-400 shrink-0">${escHtml(t.label)}</button>
@@ -3682,8 +3968,8 @@
           </div>
         `;
 
-        document.getElementById('btnDetailRead').addEventListener('click', () => { playSfx('click'); state.readerMode = 'text'; openReader(b.slug, lastHist ? lastHist.page : 1); });
-        document.getElementById('btnDetailReadText').addEventListener('click', () => { playSfx('click'); state.readerMode = 'scan'; openReader(b.slug, lastHist ? lastHist.page : 1); });
+        document.getElementById('btnDetailRead').addEventListener('click', () => { playSfx('click'); openReader(b.slug, lastHist ? lastHist.page : 1, 'text'); });
+        document.getElementById('btnDetailReadText').addEventListener('click', () => { playSfx('click'); openReader(b.slug, lastHist ? lastHist.page : 1, 'scan'); });
         document.getElementById('btnDetailOffline').addEventListener('click', async () => {
           playSfx('click');
           if (state.offlineBooks[b.slug]) {
@@ -3883,14 +4169,43 @@
       function renderSettings() {
         applyTheme();
         const ur = isUrUi();
+        const setSelect = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+        const setToggle = (id, on) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = on ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off');
+          el.className = 'h-9 px-3 rounded-lg text-xs font-semibold border ' + (on ? 'accent-bg' : 'surface ink-muted');
+        };
         document.getElementById('inputBaseUrl').value = state.baseUrl || '';
         document.getElementById('sfxVolume').value = state.sfxVolume;
-        const sfxBtn = document.getElementById('btnToggleSfx');
-        sfxBtn.textContent = state.sfxEnabled ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off');
-        sfxBtn.className = 'h-9 px-3 rounded-lg text-xs font-semibold border ' + (state.sfxEnabled ? 'accent-bg' : 'surface ink-muted');
-        const disclaimerBtn = document.getElementById('btnToggleTextDisclaimer');
-        disclaimerBtn.textContent = state.showTextDisclaimer ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off');
-        disclaimerBtn.className = 'h-9 px-3 rounded-lg text-xs font-semibold border ' + (state.showTextDisclaimer ? 'accent-bg' : 'surface ink-muted');
+        setToggle('btnToggleSfx', state.sfxEnabled);
+        setToggle('btnToggleTextDisclaimer', state.showTextDisclaimer);
+        setToggle('btnToggleReduceMotion', state.reduceMotion);
+        setToggle('btnSettingMatanRich', state.readerMatanRich);
+        setToggle('btnSettingNightInvert', state.readerNightInvert);
+        setSelect('selectSettingReaderMode', state.readerDefaultMode === 'scan' ? 'scan' : 'text');
+        setSelect('selectSettingReaderPaper', state.readerPaper);
+        const rz = document.getElementById('rangeSettingReaderZoom');
+        if (rz) rz.value = state.readerZoom;
+        const rzl = document.getElementById('lblSettingReaderZoom');
+        if (rzl) rzl.textContent = Math.round(state.readerZoom) + '%';
+        setSelect('selectSettingMatanSpacing', state.readerMatanSpacing);
+        setSelect('selectSettingDisplayLang', state.displayLang);
+        setSelect('selectSettingLayout', state.libLayout === 'list' ? 'list' : 'grid');
+        setSelect('selectSettingSort', state.libSort || 'default');
+        setSelect('langSelectTop', state.displayLang);
+        const chkSet = document.getElementById('chkSettingFullText');
+        if (chkSet) chkSet.checked = !!state.searchFullText;
+        const chkSearch = document.getElementById('chkFullTextSearch');
+        if (chkSearch) chkSearch.checked = !!state.searchFullText;
+        const lblFull = document.getElementById('lblSettingFullText');
+        if (lblFull) lblFull.textContent = state.searchFullText ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off');
+        const verEl = document.getElementById('settingsAppVersion');
+        if (verEl) verEl.textContent = 'v' + APP_VERSION;
+        const installBtn = document.getElementById('btnInstallApp');
+        if (installBtn) installBtn.classList.toggle('hidden', !deferredInstallPrompt);
+        const updBtn = document.getElementById('btnCheckUpdates');
+        if (updBtn && updBtn.dataset.updateReady !== '1') updBtn.textContent = ur ? 'اپ ڈیٹ چیک کریں' : 'Check for Updates';
 
         const statusBadge = document.getElementById('settingsFolderStatus');
         const detail = document.getElementById('folderStatsDetail');
@@ -3907,6 +4222,30 @@
           detail.classList.add('hidden');
           discBtn.classList.add('hidden');
         }
+        updateSettingsStorageStats();
+      }
+
+      async function updateSettingsStorageStats() {
+        const el = document.getElementById('settingsStorageStats');
+        if (!el) return;
+        const ur = isUrUi();
+        const slugs = Object.keys(state.offlineBooks || {});
+        let offlineBytes = 0;
+        slugs.forEach(s => { offlineBytes += Number(state.offlineBooks[s] && state.offlineBooks[s].bytes) || 0; });
+        let usage = 0;
+        let quota = 0;
+        try {
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            const est = await navigator.storage.estimate();
+            usage = est.usage || 0;
+            quota = est.quota || 0;
+          }
+        } catch (e) {}
+        const usageTxt = fmtMB(usage);
+        const quotaTxt = quota ? fmtMB(quota) : '—';
+        const offlineTxt = ur ? `${slugs.length} کتابیں (${fmtMB(offlineBytes)})` : `${slugs.length} book(s) (${fmtMB(offlineBytes)})`;
+        const recentCount = (state.recentSearches || []).length;
+        el.innerHTML = `<div class="flex flex-wrap gap-x-4 gap-y-1"><span>${ur ? 'براؤزر اسٹوریج' : 'Browser storage'}: <b>${usageTxt}</b> / ${quotaTxt}</span><span>${ur ? 'آف لائن کتابیں' : 'Offline books'}: <b>${offlineTxt}</b></span><span>${ur ? 'تلاش کی تاریخ' : 'Search history'}: <b>${recentCount}</b></span></div>`;
       }
 
       async function ensureLocalBookLoaded(slug, opts) {
@@ -3989,12 +4328,16 @@
       }
 
       // DUAL-MODE READER
-      function openReader(slug, pageNum) {
+      function openReader(slug, pageNum, mode) {
         const b = booksBySlug[slug];
         if (!b) return;
         const wasOpen = state.readerOpen;
         state.readerOpen = true;
         state.readerSlug = slug;
+        state.readerPaper = storage.get('readerPaper', state.readerPaper);
+        state.readerZoom = storage.get('readerZoom', state.readerZoom);
+        if (mode === 'text' || mode === 'scan') state.readerMode = mode;
+        else state.readerMode = state.readerDefaultMode === 'scan' ? 'scan' : 'text';
         state.readerPage = Math.max(1, Math.min(b.page_count, pageNum || 1));
         state.readerImmersive = false;
         lastRenderedReaderSlug = null;
@@ -5946,8 +6289,7 @@
         if (lastSearchQueryRaw) saveRecentSearch(lastSearchQueryRaw);
         state.activeHighlightQuery = lastSearchQueryRaw || '';
         state.activeHighlightSyns = lastSearchQueryRaw ? lastSearchJumpSyns : [];
-        state.readerMode = btn.dataset.jumpMode || 'text';
-        openReader(btn.dataset.jumpSlug, parseInt(btn.dataset.jumpPage, 10) || 1);
+        openReader(btn.dataset.jumpSlug, parseInt(btn.dataset.jumpPage, 10) || 1, btn.dataset.jumpMode || 'text');
       });
 
       document.getElementById('libSearchInput').addEventListener('input', e => {
@@ -6007,6 +6349,11 @@
       });
       document.getElementById('chkFullTextSearch').addEventListener('change', async e => {
         state.searchFullText = e.target.checked;
+        storage.set('searchFullText', state.searchFullText);
+        const settingChk = document.getElementById('chkSettingFullText');
+        if (settingChk) settingChk.checked = !!state.searchFullText;
+        const settingLbl = document.getElementById('lblSettingFullText');
+        if (settingLbl) settingLbl.textContent = state.searchFullText ? (isUrUi() ? 'آن' : 'On') : (isUrUi() ? 'آف' : 'Off');
         if (state.searchFullText && state.searchBook !== 'all' && !localFiles.loadedBooks[state.searchBook]) {
           await ensureLocalBookLoaded(state.searchBook);
         }
@@ -6040,7 +6387,257 @@
       });
       document.getElementById('sfxVolume').addEventListener('input', e => { state.sfxVolume = parseFloat(e.target.value); storage.set('sfxVolume', state.sfxVolume); });
 
-      const PREF_KEYS = ['uiLang', 'displayLang', 'theme', 'sidebarCollapsed', 'sfxEnabled', 'sfxVolume', 'showTextDisclaimer', 'baseUrl', 'libSort', 'libLayout', 'recentSearches', 'readerPaper', 'readerZoom', 'readerNightInvert', 'readerTextFont', 'readerMatanRich', 'readerMatanSpacing'];
+      document.getElementById('btnToggleReduceMotion').addEventListener('click', () => {
+        state.reduceMotion = !state.reduceMotion;
+        storage.set('reduceMotion', state.reduceMotion);
+        applyMotionPref();
+        playSfx('click');
+        renderSettings();
+      });
+      document.getElementById('selectSettingReaderMode').addEventListener('change', e => {
+        playSfx('click');
+        state.readerDefaultMode = e.target.value === 'scan' ? 'scan' : 'text';
+        storage.set('readerDefaultMode', state.readerDefaultMode);
+        showToast(isUrUi() ? 'ڈیفالٹ مطالعہ موڈ محفوظ ہو گیا' : 'Default reading mode saved');
+      });
+      document.getElementById('selectSettingReaderPaper').addEventListener('change', e => {
+        playSfx('click');
+        state.readerPaper = ['white', 'sepia', 'dark'].includes(e.target.value) ? e.target.value : 'white';
+        storage.set('readerPaper', state.readerPaper);
+        if (state.readerOpen) renderReader();
+        showToast(isUrUi() ? 'صفحے کا رنگ محفوظ ہو گیا' : 'Paper tone saved');
+      });
+      const rangeSettingZoom = document.getElementById('rangeSettingReaderZoom');
+      rangeSettingZoom.addEventListener('input', e => {
+        state.readerZoom = Math.max(60, Math.min(220, parseFloat(e.target.value) || 100));
+        storage.set('readerZoom', state.readerZoom);
+        const lbl = document.getElementById('lblSettingReaderZoom');
+        if (lbl) lbl.textContent = Math.round(state.readerZoom) + '%';
+      });
+      rangeSettingZoom.addEventListener('change', () => {
+        if (state.readerOpen) renderReader();
+      });
+      document.getElementById('btnSettingMatanRich').addEventListener('click', () => {
+        state.readerMatanRich = !state.readerMatanRich;
+        storage.set('readerMatanRich', state.readerMatanRich);
+        applyMatanSpacing();
+        playSfx('click');
+        renderSettings();
+        if (state.readerOpen && state.readerMode === 'text') renderReader();
+      });
+      document.getElementById('selectSettingMatanSpacing').addEventListener('change', e => {
+        playSfx('click');
+        state.readerMatanSpacing = ['compact', 'normal', 'spacious'].includes(e.target.value) ? e.target.value : 'normal';
+        storage.set('readerMatanSpacing', state.readerMatanSpacing);
+        applyMatanSpacing();
+        if (state.readerOpen && state.readerMode === 'text') renderReader();
+      });
+      document.getElementById('btnSettingNightInvert').addEventListener('click', () => {
+        state.readerNightInvert = !state.readerNightInvert;
+        storage.set('readerNightInvert', state.readerNightInvert);
+        playSfx('click');
+        renderSettings();
+        if (state.readerOpen) renderReader();
+      });
+      document.getElementById('selectSettingDisplayLang').addEventListener('change', e => {
+        playSfx('click');
+        state.displayLang = ['ur', 'en', 'ar', 'ru'].includes(e.target.value) ? e.target.value : 'ur';
+        storage.set('displayLang', state.displayLang);
+        const langSel = document.getElementById('langSelectTop');
+        if (langSel) langSel.value = state.displayLang;
+        showToast(isUrUi() ? 'کتابوں کی زبان تبدیل ہو گئی' : 'Book display language updated');
+        renderActiveView();
+      });
+      document.getElementById('selectSettingLayout').addEventListener('change', e => {
+        playSfx('click');
+        state.libLayout = e.target.value === 'list' ? 'list' : 'grid';
+        storage.set('libLayout', state.libLayout);
+        showToast(isUrUi() ? 'لائبریری کا انداز محفوظ ہو گیا' : 'Library layout saved');
+      });
+      document.getElementById('selectSettingSort').addEventListener('change', e => {
+        playSfx('click');
+        state.libSort = e.target.value || 'default';
+        storage.set('libSort', state.libSort);
+        const libSortSel = document.getElementById('libSortSelect');
+        if (libSortSel) libSortSel.value = state.libSort;
+        showToast(isUrUi() ? 'ڈیفالٹ ترتیب محفوظ ہو گئی' : 'Default sort order saved');
+      });
+      document.getElementById('chkSettingFullText').addEventListener('change', async e => {
+        state.searchFullText = !!e.target.checked;
+        storage.set('searchFullText', state.searchFullText);
+        const chk = document.getElementById('chkFullTextSearch');
+        if (chk) chk.checked = !!state.searchFullText;
+        const lbl = document.getElementById('lblSettingFullText');
+        if (lbl) lbl.textContent = state.searchFullText ? (isUrUi() ? 'آن' : 'On') : (isUrUi() ? 'آف' : 'Off');
+        playSfx('click');
+        if (state.searchFullText && state.searchBook !== 'all' && !localFiles.loadedBooks[state.searchBook]) {
+          await ensureLocalBookLoaded(state.searchBook);
+        }
+      });
+      document.getElementById('btnSettingsRefreshStorage').addEventListener('click', () => {
+        playSfx('click');
+        updateSettingsStorageStats();
+        showToast(isUrUi() ? 'اسٹوریج کا استعمال تازہ کر دیا گیا' : 'Storage usage refreshed');
+      });
+      document.getElementById('btnSettingsManageDownloads').addEventListener('click', () => {
+        playSfx('click');
+        dlPanelOpen = true;
+        dlListOpen = true;
+        setView('library');
+        renderDownloadManager();
+        setTimeout(() => {
+          const card = document.getElementById('downloadManagerCard');
+          if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      });
+      document.getElementById('btnSettingsClearSearchHistory').addEventListener('click', () => {
+        playSfx('click');
+        const ur = isUrUi();
+        if (!state.recentSearches.length) {
+          showToast(ur ? 'تلاش کی تاریخ پہلے سے خالی ہے' : 'Search history is already empty');
+          return;
+        }
+        openConfirmModal({
+          title: ur ? 'تلاش کی تاریخ صاف کریں؟' : 'Clear Search History?',
+          body: ur ? 'اس سے حالیہ تلاش کی گئی عبارتیں حذف ہو جائیں گی۔' : 'This removes your recent search queries.',
+          confirmText: ur ? 'تاریخ صاف کریں' : 'Clear History',
+          onConfirm: () => {
+            state.recentSearches = [];
+            storage.set('recentSearches', []);
+            updateSettingsStorageStats();
+            showToast(ur ? 'تلاش کی تاریخ صاف کر دی گئی' : 'Search history cleared');
+          }
+        });
+      });
+      document.getElementById('btnSettingsClearOffline').addEventListener('click', () => {
+        playSfx('click');
+        const ur = isUrUi();
+        const slugs = Object.keys(state.offlineBooks || {});
+        if (!slugs.length) {
+          showToast(ur ? 'کوئی آف لائن کتاب محفوظ نہیں ہے' : 'No offline books are saved');
+          return;
+        }
+        openConfirmModal({
+          title: ur ? 'تمام آف لائن کتابیں ہٹا دیں؟' : 'Remove All Offline Books?',
+          body: ur ? `اس سے ${slugs.length} محفوظ شدہ آف لائن کتابیں ایپ اسٹوریج سے حذف ہو جائیں گی۔ آپ انہیں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔` : `This removes ${slugs.length} saved offline book(s) from app storage. You can download them again later.`,
+          confirmText: ur ? 'سب ہٹا دیں' : 'Remove All',
+          onConfirm: async () => {
+            for (const slug of slugs) {
+              try { await removeBookOffline(slug); } catch (e) {}
+            }
+            state.offlineBooks = {};
+            storage.set('offlineBooks', {});
+            renderDownloadManager();
+            renderSettings();
+            showToast(ur ? 'تمام آف لائن کتابیں ہٹا دی گئیں' : 'All offline books removed');
+          }
+        });
+      });
+      document.getElementById('btnSettingsResetPrefs').addEventListener('click', () => {
+        playSfx('click');
+        const ur = isUrUi();
+        openConfirmModal({
+          title: ur ? 'تمام ترتیبات ڈیفالٹ پر لے جائیں؟' : 'Reset All Preferences to Defaults?',
+          body: ur ? 'اس سے ظاہری شکل، فونٹ، ریڈر اور لائبریری کی تمام ترتیبات ڈیفالٹ ہو جائیں گی۔ بک مارکس، نوٹس اور مطالعے کا ریکارڈ محفوظ رہے گا۔' : 'This restores appearance, font, reader and library preferences to defaults. Bookmarks, notes, and reading history are kept.',
+          confirmText: ur ? 'ڈیفالٹ کریں' : 'Reset Preferences',
+          onConfirm: () => {
+            const defaults = {
+              uiLang: 'ur', displayLang: 'ur', theme: 'light', sidebarCollapsed: false,
+              sfxEnabled: true, sfxVolume: 0.25, showTextDisclaimer: true, reduceMotion: false, baseUrl: '',
+              libSort: 'default', libLayout: 'grid', searchFullText: false, readerDefaultMode: 'text',
+              readerPaper: 'white', readerZoom: 100, readerNightInvert: false, readerTextFont: 'calibri',
+              readerMatanRich: true, readerMatanSpacing: 'normal'
+            };
+            Object.keys(defaults).forEach(k => { state[k] = defaults[k]; storage.set(k, defaults[k]); });
+            const langSel = document.getElementById('langSelectTop');
+            if (langSel) langSel.value = state.displayLang;
+            const chk = document.getElementById('chkFullTextSearch');
+            if (chk) chk.checked = false;
+            applyTheme();
+            applyUiLang();
+            applySidebar();
+            applyUrduFont();
+            applyMatanSpacing();
+            renderActiveView();
+            if (state.readerOpen) renderReader();
+            showToast(isUrUi() ? 'تمام ترتیبات ڈیفالٹ ہو گئیں' : 'All preferences reset to defaults');
+          }
+        });
+      });
+      document.getElementById('btnCheckUpdates').addEventListener('click', async () => {
+        playSfx('click');
+        const btn = document.getElementById('btnCheckUpdates');
+        const ur = isUrUi();
+        if (btn.dataset.updateReady === '1') {
+          window.location.reload();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = ur ? 'چیک ہو رہا ہے...' : 'Checking...';
+        let reloading = false;
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+              await reg.update();
+              if (reg.waiting) {
+                reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                reloading = true;
+                setTimeout(() => window.location.reload(), 900);
+                return;
+              }
+            }
+          }
+          const resp = await fetch('./version.json?ts=' + Date.now(), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('version unavailable');
+          const info = await resp.json();
+          const latest = String(info.version || '');
+          if (latest && latest !== APP_VERSION) {
+            btn.dataset.updateReady = '1';
+            btn.textContent = ur ? `نیا ورژن ${latest} — ری لوڈ کریں` : `Update ${latest} — Reload`;
+            btn.disabled = false;
+            showToast(ur ? `نیا ورژن ${latest} دستیاب ہے — ری لوڈ کریں` : `Version ${latest} is available — reload to update`);
+            return;
+          }
+          showToast(ur ? 'آپ تازہ ترین ورژن استعمال کر رہے ہیں' : 'You are using the latest version');
+        } catch (e) {
+          showToast(ur ? 'اپ ڈیٹ چیک نہیں ہو سکا — انٹرنیٹ دیکھیں' : 'Could not check for updates — check your connection');
+        } finally {
+          if (!reloading) btn.disabled = false;
+        }
+        if (!reloading && btn.dataset.updateReady !== '1') btn.textContent = ur ? 'اپ ڈیٹ چیک کریں' : 'Check for Updates';
+      });
+      const syncInstallButton = () => {
+        deferredInstallPrompt = deferredInstallPrompt || window.__maktabaInstallPrompt || null;
+        const btn = document.getElementById('btnInstallApp');
+        if (btn) btn.classList.toggle('hidden', !deferredInstallPrompt);
+      };
+      window.addEventListener('maktaba-install-available', syncInstallButton);
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        window.__maktabaInstallPrompt = null;
+        const btn = document.getElementById('btnInstallApp');
+        if (btn) btn.classList.add('hidden');
+        showToast(isUrUi() ? 'ایپ انسٹال ہو گئی' : 'App installed');
+      });
+      document.getElementById('btnInstallApp').addEventListener('click', async () => {
+        playSfx('click');
+        const ur = isUrUi();
+        const promptEvent = deferredInstallPrompt || window.__maktabaInstallPrompt;
+        if (!promptEvent) {
+          showToast(ur ? 'براؤزر مینو سے "ایپ انسٹال کریں" منتخب کریں' : 'Use your browser menu → Install app');
+          return;
+        }
+        deferredInstallPrompt = null;
+        window.__maktabaInstallPrompt = null;
+        promptEvent.prompt();
+        try { await promptEvent.userChoice; } catch (e) {}
+        const btn = document.getElementById('btnInstallApp');
+        if (btn) btn.classList.add('hidden');
+      });
+      syncInstallButton();
+
+      const PREF_KEYS = ['uiLang', 'displayLang', 'theme', 'sidebarCollapsed', 'sfxEnabled', 'sfxVolume', 'showTextDisclaimer', 'reduceMotion', 'baseUrl', 'libSort', 'libLayout', 'recentSearches', 'searchFullText', 'readerDefaultMode', 'readerPaper', 'readerZoom', 'readerNightInvert', 'readerTextFont', 'readerMatanRich', 'readerMatanSpacing'];
 
       function collectBackupPreferences() {
         const prefs = {};
@@ -6092,10 +6689,13 @@
             sfxEnabled: v => typeof v === 'boolean',
             sfxVolume: v => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1,
             showTextDisclaimer: v => typeof v === 'boolean',
+            reduceMotion: v => typeof v === 'boolean',
             baseUrl: v => typeof v === 'string',
             libSort: v => typeof v === 'string',
             libLayout: v => v === 'grid' || v === 'list',
             recentSearches: v => Array.isArray(v),
+            searchFullText: v => typeof v === 'boolean',
+            readerDefaultMode: v => v === 'text' || v === 'scan',
             readerPaper: v => ['white', 'sepia', 'dark'].indexOf(v) >= 0,
             readerZoom: v => typeof v === 'number' && isFinite(v) && v >= 60 && v <= 220,
             readerNightInvert: v => typeof v === 'boolean',
@@ -6125,6 +6725,7 @@
           applyUiLang();
           applySidebar();
           applyUrduFont();
+          applyMatanSpacing();
           renderDownloadManager();
           renderActiveView();
           if (toRedownload.length && maktabaBaseUrl()) {
