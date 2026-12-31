@@ -909,6 +909,50 @@
       font-size: 0.74rem;
       line-height: 1.5;
     }
+    #matanCopyBar {
+      position: fixed;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+      transition: opacity 0.14s ease, transform 0.14s var(--ease-m3);
+      pointer-events: none;
+    }
+    #matanCopyBar.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .matan-copy-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    .matan-copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .matan-copy-btn:active { transform: scale(0.92); }
+    .matan-copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .matan-copy-btn svg { width: 18px; height: 18px; }
     .inline-prog-card {
       padding: 12px 14px;
       border-radius: 14px;
@@ -1471,6 +1515,18 @@
 
       <!-- Floating Exit Immersive Button -->
       <button id="btnExitImmersive" type="button" class="hidden fixed safe-exit-immersive z-30 px-3.5 py-2 rounded-full bg-slate-900/85 text-white text-xs font-semibold shadow-lg backdrop-blur-sm">Show Controls</button>
+
+      <div id="matanCopyBar" class="hidden" role="toolbar" aria-label="Copy matan text">
+        <button id="btnMatanCopyLine" type="button" data-matan-copy="line" class="matan-copy-btn" title="Copy this line" aria-label="Copy this line">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="11" rx="2.5"/><path stroke-linecap="round" d="M7.5 12h9"/></svg>
+        </button>
+        <button id="btnMatanCopyPara" type="button" data-matan-copy="para" class="matan-copy-btn" title="Copy this paragraph" aria-label="Copy this paragraph">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4.5 6.5h15M4.5 12h15M4.5 17.5h10"/></svg>
+        </button>
+        <button id="btnMatanCopyPage" type="button" data-matan-copy="page" class="matan-copy-btn" title="Copy current page text" aria-label="Copy current page text">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M7 3.5h6.5L18 8v12.5H7z"/><path stroke-linejoin="round" d="M13.5 3.5V8H18"/><path stroke-linecap="round" d="M9.5 12.5h5.5M9.5 16h4"/></svg>
+        </button>
+      </div>
 
       <!-- Reader Stage -->
       <div id="readerStage" class="flex-1 min-w-0 max-w-full overflow-auto overscroll-contain flex flex-col p-2 sm:p-5 relative"></div>
@@ -3956,6 +4012,7 @@
         state.readerImmersive = false;
         state.activeHighlightQuery = '';
         state.activeHighlightSyns = [];
+        hideMatanCopyBar();
         if (currentFullscreenElement()) {
           try {
             if (document.exitFullscreen) document.exitFullscreen();
@@ -4260,6 +4317,7 @@
       }
 
       async function renderReader() {
+        hideMatanCopyBar();
         const seq = ++readerRenderSeq;
         const slug = state.readerSlug;
         const b = booksBySlug[slug];
@@ -4517,9 +4575,14 @@
           const paperEl = stage.querySelector('[data-text-paper]');
           if (paperEl) {
             paperEl.addEventListener('click', (e) => {
-              if (e.target.closest('button, a, input, select, textarea')) return;
+              if (e.target.closest('button, a, input, select, textarea, #matanCopyBar')) return;
               const sel = window.getSelection ? window.getSelection() : null;
-              if (sel && String(sel).trim().length) return;
+              if (sel && !sel.isCollapsed && String(sel).trim().length) { hideMatanCopyBar(); return; }
+              const bodyEl = document.getElementById('readerMatanBody');
+              if (bodyEl && bodyEl.contains(e.target)) {
+                if (handleMatanBodyClick(e)) return;
+              }
+              hideMatanCopyBar();
               toggleImmersive();
             });
           }
@@ -4536,6 +4599,7 @@
       }
 
       function toggleImmersive() {
+        hideMatanCopyBar();
         state.readerImmersive = !state.readerImmersive;
         if (state.readerImmersive) document.getElementById('readerOptsBar').classList.add('hidden');
         document.getElementById('readerOverlay').classList.toggle('reader-immersive', state.readerImmersive);
@@ -4626,6 +4690,222 @@
         ta.select();
         try { document.execCommand('copy'); showToast(toastMsg || 'Copied'); } catch (e) {}
         document.body.removeChild(ta);
+      }
+
+      let matanCopyState = null;
+
+      function hideMatanCopyBar() {
+        const bar = document.getElementById('matanCopyBar');
+        if (bar) {
+          bar.classList.add('hidden');
+          bar.classList.remove('show');
+          bar.style.left = '';
+          bar.style.top = '';
+          bar.style.visibility = '';
+        }
+        matanCopyState = null;
+      }
+
+      function extractReadableText(node) {
+        let out = '';
+        const blockTags = /^(P|DIV|H[1-6]|BLOCKQUOTE|LI|TR|SECTION|ARTICLE)$/;
+        const walk = n => {
+          if (!n) return;
+          if (n.nodeType === 3) { out += n.nodeValue; return; }
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'BR') { out += '\n'; return; }
+          if (n.classList && n.classList.contains('matan-toc-item')) {
+            const t = n.querySelector('.matan-toc-item-title');
+            const p = n.querySelector('.matan-toc-item-pg');
+            const parts = [];
+            if (t) parts.push(t.textContent.trim());
+            if (p) parts.push(p.textContent.trim());
+            if (out && !out.endsWith('\n')) out += '\n';
+            out += parts.filter(Boolean).join(' — ');
+            if (!out.endsWith('\n')) out += '\n';
+            return;
+          }
+          const isBlock = blockTags.test(n.tagName);
+          if (isBlock && out && !out.endsWith('\n')) out += '\n';
+          Array.from(n.childNodes).forEach(walk);
+          if (isBlock && out && !out.endsWith('\n')) out += '\n';
+        };
+        walk(node);
+        return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      }
+
+      function resolveMatanBlock(target, root) {
+        if (!target || !root) return root;
+        if (root.classList.contains('matan-plain')) return root;
+        const el = target.nodeType === 1 ? target : target.parentElement;
+        if (!el) return root;
+        const sel = '.matan-p, .matan-h1, .matan-h2, .matan-h3, .matan-bismillah, .matan-ayah-block, .matan-blockquote, .matan-verse-line, .matan-toc-item, .matan-toc-h, .matan-toc-sub, .matan-running-head, .matan-salutation, .matan-meta-title, .matan-meta-author, .matan-meta-subtitle, .matan-meta-footer';
+        const found = el.closest(sel);
+        if (found && root.contains(found)) return found;
+        let cur = el;
+        while (cur && cur.parentElement && cur.parentElement !== root) cur = cur.parentElement;
+        return (cur && root.contains(cur)) ? cur : root;
+      }
+
+      function getMatanLineTokens(block) {
+        const tokens = [];
+        if (!block) return tokens;
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const val = node.nodeValue || '';
+          if (!val || !/\S/.test(val)) continue;
+          const re = /\S+/g;
+          let m;
+          while ((m = re.exec(val)) !== null) {
+            const range = document.createRange();
+            range.setStart(node, m.index);
+            range.setEnd(node, m.index + m[0].length);
+            const rect = range.getBoundingClientRect();
+            if (!rect || (rect.width === 0 && rect.height === 0)) continue;
+            tokens.push({ node, start: m.index, end: m.index + m[0].length, rect });
+          }
+        }
+        return tokens;
+      }
+
+      function getMatanLineAtPoint(block, x, y) {
+        const tokens = getMatanLineTokens(block);
+        if (!tokens.length) return null;
+        let best = null;
+        let bestScore = Infinity;
+        for (let i = 0; i < tokens.length; i++) {
+          const r = tokens[i].rect;
+          const dx = x < r.left ? r.left - x : (x > r.right ? x - r.right : 0);
+          const dy = y < r.top ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+          const cy = (r.top + r.bottom) / 2;
+          const score = dy * 1000 + dx + Math.abs(cy - y) * 2;
+          if (score < bestScore) { bestScore = score; best = tokens[i]; }
+        }
+        if (!best) return null;
+        const tr = best.rect;
+        const lineTokens = tokens.filter(t => {
+          const r = t.rect;
+          return r.top < tr.bottom && r.bottom > tr.top;
+        });
+        if (!lineTokens.length) return null;
+        let text = '';
+        if (block.classList && block.classList.contains('matan-toc-item')) {
+          text = lineTokens.map(t => t.node.nodeValue.slice(t.start, t.end)).join(' ').trim();
+        } else {
+          const range = document.createRange();
+          try {
+            range.setStart(lineTokens[0].node, lineTokens[0].start);
+            range.setEnd(lineTokens[lineTokens.length - 1].node, lineTokens[lineTokens.length - 1].end);
+            text = range.toString().replace(/\s+/g, ' ').trim();
+          } catch (err) {
+            text = lineTokens.map(t => t.node.nodeValue.slice(t.start, t.end)).join(' ').trim();
+          }
+        }
+        let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+        lineTokens.forEach(t => {
+          const r = t.rect;
+          if (r.top < top) top = r.top;
+          if (r.bottom > bottom) bottom = r.bottom;
+          if (r.left < left) left = r.left;
+          if (r.right > right) right = r.right;
+        });
+        return { text, rect: { top, bottom, left, right }, token: best };
+      }
+
+      function getMatanPlainParagraph(body, token) {
+        const raw = body.textContent || '';
+        if (!raw) return '';
+        let offset = -1;
+        if (token && token.node) {
+          const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+          let total = 0;
+          let n;
+          while ((n = walker.nextNode())) {
+            if (n === token.node) { offset = total + token.start; break; }
+            total += (n.nodeValue || '').length;
+          }
+        }
+        if (offset < 0) return raw.trim();
+        const lineStart = raw.lastIndexOf('\n', offset - 1) + 1;
+        let lineEnd = raw.indexOf('\n', offset);
+        if (lineEnd < 0) lineEnd = raw.length;
+        return raw.slice(lineStart, lineEnd).trim();
+      }
+
+      function getMatanPageCopyText() {
+        const body = document.getElementById('readerMatanBody');
+        if (body) {
+          const t = extractReadableText(body);
+          if (t) return t;
+        }
+        return String(currentPageTextCache || '').trim();
+      }
+
+      function showMatanCopyBarAt(x, y, anchorRect) {
+        const bar = document.getElementById('matanCopyBar');
+        if (!bar) return;
+        const ur = isUrUi();
+        const lineBtn = document.getElementById('btnMatanCopyLine');
+        const paraBtn = document.getElementById('btnMatanCopyPara');
+        const pageBtn = document.getElementById('btnMatanCopyPage');
+        if (lineBtn) { const t = ur ? 'اس سطر کو کاپی کریں' : 'Copy this line'; lineBtn.title = t; lineBtn.setAttribute('aria-label', t); }
+        if (paraBtn) { const t = ur ? 'اس پیراگراف کو کاپی کریں' : 'Copy this paragraph'; paraBtn.title = t; paraBtn.setAttribute('aria-label', t); }
+        if (pageBtn) { const t = ur ? 'صفحے کا متن کاپی کریں' : 'Copy current page text'; pageBtn.title = t; pageBtn.setAttribute('aria-label', t); }
+        bar.classList.remove('hidden');
+        bar.style.visibility = 'hidden';
+        bar.classList.add('show');
+        const bw = bar.offsetWidth || 132;
+        const bh = bar.offsetHeight || 44;
+        const vw = window.innerWidth || document.documentElement.clientWidth;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const stage = document.getElementById('readerStage');
+        const sr = stage ? stage.getBoundingClientRect() : { top: 0, bottom: vh, left: 0, right: vw };
+        const pad = 8;
+        const minLeft = Math.max(pad, sr.left + pad);
+        const maxLeft = Math.min(vw - pad, sr.right - pad) - bw;
+        let left = x - bw / 2;
+        if (maxLeft >= minLeft) left = Math.max(minLeft, Math.min(maxLeft, left));
+        else left = Math.max(pad, (vw - bw) / 2);
+        const anchor = anchorRect || { top: y - 10, bottom: y + 10 };
+        const minTop = Math.max(pad, sr.top + pad);
+        const maxTop = Math.min(vh - pad, sr.bottom - pad) - bh;
+        let top = anchor.top - bh - 10;
+        if (top < minTop) top = anchor.bottom + 10;
+        if (maxTop >= minTop) top = Math.max(minTop, Math.min(maxTop, top));
+        else top = Math.max(pad, Math.min(vh - bh - pad, top));
+        bar.style.left = Math.round(left) + 'px';
+        bar.style.top = Math.round(top) + 'px';
+        bar.style.visibility = 'visible';
+      }
+
+      function handleMatanBodyClick(e) {
+        const body = document.getElementById('readerMatanBody');
+        if (!body || !body.contains(e.target)) return false;
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && !sel.isCollapsed && String(sel).trim().length) {
+          hideMatanCopyBar();
+          return true;
+        }
+        const x = e.clientX;
+        const y = e.clientY;
+        const block = resolveMatanBlock(e.target, body);
+        const lineInfo = getMatanLineAtPoint(block, x, y);
+        const isPlain = body.classList.contains('matan-plain');
+        const paraText = isPlain
+          ? getMatanPlainParagraph(body, lineInfo && lineInfo.token)
+          : extractReadableText(block);
+        const lineText = lineInfo && lineInfo.text ? lineInfo.text : '';
+        if (!lineText && !paraText) {
+          hideMatanCopyBar();
+          return true;
+        }
+        matanCopyState = {
+          lineText: lineText || paraText,
+          paraText: paraText || lineText
+        };
+        showMatanCopyBarAt(x, y, lineInfo && lineInfo.rect);
+        return true;
       }
 
       function blobToBase64(blob) {
@@ -6236,6 +6516,48 @@
       let pinchStartDist = 0;
       let pinchStartZoom = 100;
       const stageEl = document.getElementById('readerStage');
+      const matanCopyBarEl = document.getElementById('matanCopyBar');
+      if (matanCopyBarEl) {
+        matanCopyBarEl.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-matan-copy]');
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (!matanCopyState) return;
+          const kind = btn.dataset.matanCopy;
+          const ur = isUrUi();
+          if (kind === 'line') copyText(matanCopyState.lineText, ur ? 'سطر کاپی ہو گئی' : 'Line copied');
+          else if (kind === 'para') copyText(matanCopyState.paraText, ur ? 'پیراگراف کاپی ہو گیا' : 'Paragraph copied');
+          else copyText(getMatanPageCopyText(), ur ? 'صفحہ کا متن کاپی ہو گیا' : 'Page text copied');
+          playSfx('click');
+          hideMatanCopyBar();
+        });
+        matanCopyBarEl.addEventListener('mousedown', e => e.stopPropagation());
+        matanCopyBarEl.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+      }
+      document.addEventListener('pointerdown', e => {
+        if (!matanCopyState) return;
+        const bar = document.getElementById('matanCopyBar');
+        if (bar && bar.contains(e.target)) return;
+        hideMatanCopyBar();
+      }, { passive: true });
+      document.addEventListener('selectionchange', () => {
+        if (!matanCopyState) return;
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed || !String(sel).trim().length) return;
+        const body = document.getElementById('readerMatanBody');
+        if (!body) { hideMatanCopyBar(); return; }
+        const a = sel.anchorNode;
+        const f = sel.focusNode;
+        if ((a && body.contains(a)) || (f && body.contains(f))) hideMatanCopyBar();
+      });
+      stageEl.addEventListener('scroll', () => { if (matanCopyState) hideMatanCopyBar(); }, { passive: true });
+      stageEl.addEventListener('contextmenu', e => {
+        const body = document.getElementById('readerMatanBody');
+        if (body && body.contains(e.target)) hideMatanCopyBar();
+      });
+      window.addEventListener('resize', () => { if (matanCopyState) hideMatanCopyBar(); }, { passive: true });
+      window.addEventListener('orientationchange', () => { if (matanCopyState) hideMatanCopyBar(); }, { passive: true });
       stageEl.addEventListener('touchstart', e => {
         if (e.touches.length === 2 && state.readerMode === 'scan') {
           touchMulti = true;
