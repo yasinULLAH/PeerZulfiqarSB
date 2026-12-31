@@ -1811,21 +1811,15 @@
 
     <!-- Keyboard Shortcuts Modal -->
     <div id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" data-modal-backdrop class="hidden fixed inset-0 z-50 m3-dialog-backdrop sheet-backdrop">
-      <div class="m3-dialog-card sm:max-w-sm max-h-[90dvh] overflow-y-auto surface border space-y-3">
+      <div class="m3-dialog-card sm:max-w-lg max-h-[90dvh] overflow-y-auto surface border space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="shortcutsModalTitle" class="text-sm font-bold ink-primary">Keyboard Shortcuts</h3>
           <button id="btnCloseShortcuts" type="button" class="w-8 h-8 rounded-lg elevated ink-muted flex items-center justify-center shrink-0" aria-label="Close shortcuts">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="space-y-2 text-xs ink-secondary">
-          <div class="flex justify-between gap-2"><span>Global 4-Language Search</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">/</kbd></div>
-          <div class="flex justify-between gap-2"><span>Next / Previous Page (RTL-aware)</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">Left / Right</kbd></div>
-          <div class="flex justify-between gap-2"><span>Toggle Table of Contents</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">T</kbd></div>
-          <div class="flex justify-between gap-2"><span>Bookmark Current Page</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">B</kbd></div>
-          <div class="flex justify-between gap-2"><span>Toggle Scan / Unicode Text</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">M</kbd></div>
-          <div class="flex justify-between gap-2"><span>Close Reader / Modal</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0">Esc</kbd></div>
-        </div>
+        <div id="shortcutsModalBody" class="space-y-4 text-xs ink-secondary"></div>
+        <p id="shortcutsModalHint" class="text-[11px] ink-muted border-t pt-2" style="border-color:var(--border-subtle)"></p>
       </div>
     </div>
 
@@ -1875,7 +1869,7 @@
         if (!window.__APP_DATA__) return;
         window.__appBooted = true;
         const APP_DATA = window.__APP_DATA__;
-        const APP_VERSION = '1.0.25';
+        const APP_VERSION = '1.0.26';
         let deferredInstallPrompt = window.__maktabaInstallPrompt || null;
 
       // Safe localStorage wrapper
@@ -3022,6 +3016,7 @@
         setTxt('btnSaveNote', c.saveNote);
         setTxt('btnDeleteNote', c.delete);
         setTxt('shortcutsModalTitle', c.shortcutsTitle);
+        renderShortcutsModal();
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
@@ -4376,6 +4371,16 @@
       }
       function goPrevPage() {
         if (state.readerPage > 1) { playSfx('page'); state.readerPage--; renderReader(); }
+      }
+      function jumpReaderPages(delta) {
+        const b = booksBySlug[state.readerSlug];
+        if (!b) return;
+        const target = Math.max(1, Math.min(b.page_count, state.readerPage + delta));
+        if (target !== state.readerPage) {
+          playSfx('page');
+          state.readerPage = target;
+          renderReader();
+        }
       }
 
       function applyScanZoomDom() {
@@ -6739,7 +6744,7 @@
         e.target.value = '';
       });
 
-      document.getElementById('btnShowShortcuts').addEventListener('click', () => document.getElementById('shortcutsModal').classList.remove('hidden'));
+      document.getElementById('btnShowShortcuts').addEventListener('click', () => { renderShortcutsModal(); document.getElementById('shortcutsModal').classList.remove('hidden'); });
       document.getElementById('btnCloseShortcuts').addEventListener('click', () => document.getElementById('shortcutsModal').classList.add('hidden'));
       document.getElementById('btnRequestClearData').addEventListener('click', () => {
         const ur = isUrUi();
@@ -7053,6 +7058,79 @@
         renderReader();
       });
 
+      function renderShortcutsModal() {
+        const body = document.getElementById('shortcutsModalBody');
+        const hint = document.getElementById('shortcutsModalHint');
+        if (!body) return;
+        const ur = isUrUi();
+        const groups = [
+          {
+            title: ur ? 'عام' : 'General',
+            items: [
+              [ur ? 'عالمی 4-لسانی تلاش' : 'Global 4-Language Search', '/  or  Ctrl+K'],
+              [ur ? 'شارٹ کٹس کی فہرست' : 'Toggle Shortcuts Help', '?'],
+              [ur ? 'لائبریری' : 'Library', '1'],
+              [ur ? 'تلاش' : 'Search', '2'],
+              [ur ? 'محفوظ و ریکارڈ' : 'Saved & History', '3'],
+              [ur ? 'سیٹنگز' : 'Settings', '4'],
+              [ur ? 'لائٹ / ڈارک تھیم' : 'Toggle Light / Dark Theme', 'D'],
+              [ur ? 'انٹرفیس زبان (اردو/English)' : 'Toggle Interface Language', 'U'],
+              [ur ? 'سائیڈبار کھولیں / بند کریں' : 'Toggle Sidebar', 'Shift+L'],
+              [ur ? 'ریڈر یا ڈائیلاگ بند کریں' : 'Close Reader / Modal', 'Esc'],
+              [ur ? 'نوٹ محفوظ کریں (نوٹ ڈائیلاگ میں)' : 'Save Note (Note dialog)', 'Ctrl+Enter']
+            ]
+          },
+          {
+            title: ur ? 'لائبریری' : 'Library',
+            items: [
+              [ur ? 'لائبریری فلٹر پر جائیں' : 'Focus Library Filter', 'F'],
+              [ur ? 'گرڈ / فہرست کا انداز' : 'Toggle Grid / List View', 'G'],
+              [ur ? 'ترتیب کا مینو کھولیں' : 'Focus Sort Menu', 'S'],
+              [ur ? 'منتخب کتاب کھولیں' : 'Open Focused Book', 'Enter']
+            ]
+          },
+          {
+            title: ur ? 'مطالعہ (ریڈر)' : 'Reader',
+            items: [
+              [ur ? 'اگلا / پچھلا صفحہ (RTL کے مطابق)' : 'Next / Previous Page (RTL-aware)', '← / →'],
+              [ur ? 'اگلا / پچھلا صفحہ' : 'Next / Previous Page', 'PgDn / PgUp'],
+              [ur ? 'اگلا / پچھلا صفحہ' : 'Next / Previous Page', 'Space / Shift+Space'],
+              [ur ? 'پہلا / آخری صفحہ' : 'First / Last Page', 'Home / End'],
+              [ur ? '10 صفحات آگے / پیچھے' : 'Jump 10 Pages (RTL-aware)', 'Shift+→ / Shift+←'],
+              [ur ? 'متن / اسکین موڈ' : 'Toggle Text / Scan Mode', 'M'],
+              [ur ? 'فہرست مضامین کھولیں / بند کریں' : 'Toggle Table of Contents', 'T'],
+              [ur ? 'موجودہ صفحہ بک مارک کریں' : 'Bookmark Current Page', 'B'],
+              [ur ? 'ذاتی نوٹ کھولیں' : 'Open Study Note', 'N'],
+              [ur ? 'علمی حوالہ کھولیں' : 'Open Scholarly Citation', 'C'],
+              [ur ? 'صفحہ پر جائیں' : 'Go to Page', 'J'],
+              [ur ? 'زوم بڑھائیں / کم کریں' : 'Zoom In / Out', '+ / -'],
+              [ur ? 'زوم اور گردش ری سیٹ' : 'Reset Zoom & Rotation', '0'],
+              [ur ? 'فل اسکرین / امیزیو موڈ' : 'Toggle Fullscreen / Immersive', 'F'],
+              [ur ? 'امیزیو موڈ' : 'Toggle Immersive Mode', 'V'],
+              [ur ? 'مکمل چوڑائی / اسکرین فٹ' : 'Cycle Fit Width / Fit Screen (Scan)', 'Shift+F'],
+              [ur ? 'اسکین 90 ڈگری موڑیں' : 'Rotate Scan 90°', 'R'],
+              [ur ? 'رات کے لیے اسکین انورٹ' : 'Toggle Night Scan Invert', 'I'],
+              [ur ? 'صفحے کا رنگ بدلیں' : 'Cycle Paper Tone (White / Sepia / Dark)', 'P'],
+              [ur ? 'خوبصورت متن فارمیٹنگ' : 'Toggle Rich Text Formatting (Text)', 'A'],
+              [ur ? 'سطروں کا فاصلہ بدلیں' : 'Cycle Line Spacing (Text)', 'S'],
+              [ur ? 'ریڈر آپشنز بار دکھائیں / چھپائیں' : 'Toggle Reader Tools Bar', 'O'],
+              [ur ? 'موجودہ صفحے کا متن کاپی کریں' : 'Copy Current Page Text', 'Y']
+            ]
+          }
+        ];
+        body.innerHTML = groups.map(g => `
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent)">${g.title}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+              ${g.items.map(([label, key]) => `<div class="flex items-center justify-between gap-2 min-w-0"><span class="min-w-0 break-words">${label}</span><kbd class="px-2 py-0.5 rounded elevated font-mono shrink-0 whitespace-nowrap text-[11px]">${key}</kbd></div>`).join('')}
+            </div>
+          </div>
+        `).join('');
+        if (hint) hint.textContent = ur
+          ? 'ٹپ: لکھتے وقت شارٹ کٹس بند رہتے ہیں۔ ? دبانے سے یہ فہرست کبھی بھی کھلتی ہے۔'
+          : 'Tip: shortcuts are paused while typing. Press ? anytime to open this list.';
+      }
+
       // Native Hardware Back Button / Browser Back Handler
       const MODAL_IDS = ['noteModal', 'citeModal', 'jumpModal', 'shortcutsModal', 'betaDisclaimerModal', 'confirmModal', 'tocDrawer'];
       function closeAnyOpenModal() {
@@ -7079,13 +7157,94 @@
         }
       });
 
+      function cycleReaderPaperTone() {
+        const order = ['white', 'sepia', 'dark'];
+        const next = order[(order.indexOf(state.readerPaper) + 1) % order.length] || 'white';
+        state.readerPaper = next;
+        storage.set('readerPaper', state.readerPaper);
+        syncReaderFlagsUi(state.readerSlug, state.readerPage);
+        const ur = isUrUi();
+        const label = next === 'sepia' ? (ur ? 'سیپیا' : 'Sepia') : next === 'dark' ? (ur ? 'ڈارک' : 'Dark') : (ur ? 'سفید' : 'White');
+        showToast((ur ? 'صفحے کا رنگ: ' : 'Paper tone: ') + label);
+        playSfx('click');
+      }
+
+      function cycleReaderLineSpacing() {
+        const order = ['compact', 'normal', 'spacious'];
+        const next = order[(order.indexOf(state.readerMatanSpacing) + 1) % order.length] || 'normal';
+        state.readerMatanSpacing = next;
+        storage.set('readerMatanSpacing', state.readerMatanSpacing);
+        applyMatanSpacing();
+        const sel = document.getElementById('selectSettingMatanSpacing');
+        if (sel) sel.value = state.readerMatanSpacing;
+        if (state.readerOpen && state.readerMode === 'text') renderReader();
+        const ur = isUrUi();
+        const label = next === 'compact' ? (ur ? 'تنگ' : 'Compact') : next === 'spacious' ? (ur ? 'کشادہ' : 'Spacious') : (ur ? 'معیاری' : 'Normal');
+        showToast((ur ? 'سطروں کا فاصلہ: ' : 'Line spacing: ') + label);
+        playSfx('click');
+      }
+
+      function toggleReaderRichFormatting() {
+        state.readerMatanRich = !state.readerMatanRich;
+        storage.set('readerMatanRich', state.readerMatanRich);
+        applyMatanSpacing();
+        const btn = document.getElementById('btnSettingMatanRich');
+        if (btn) {
+          const ur = isUrUi();
+          btn.textContent = state.readerMatanRich ? (ur ? 'آن' : 'On') : (ur ? 'آف' : 'Off');
+          btn.className = 'h-9 px-3 rounded-lg text-xs font-semibold border ' + (state.readerMatanRich ? 'accent-bg' : 'surface ink-muted');
+        }
+        if (state.readerOpen && state.readerMode === 'text') renderReader();
+        const ur = isUrUi();
+        showToast(ur ? ('خوبصورت متن: ' + (state.readerMatanRich ? 'آن' : 'آف')) : ('Rich formatting: ' + (state.readerMatanRich ? 'On' : 'Off')));
+        playSfx('click');
+      }
+
+      function readerStepOrScroll(direction) {
+        const stage = document.getElementById('readerStage');
+        if (state.readerMode === 'text' && stage && stage.scrollHeight > stage.clientHeight + 4) {
+          if (direction > 0 && stage.scrollTop + stage.clientHeight < stage.scrollHeight - 4) {
+            stage.scrollBy({ top: Math.max(120, stage.clientHeight * 0.85), behavior: state.reduceMotion ? 'auto' : 'smooth' });
+            return;
+          }
+          if (direction < 0 && stage.scrollTop > 4) {
+            stage.scrollBy({ top: -Math.max(120, stage.clientHeight * 0.85), behavior: state.reduceMotion ? 'auto' : 'smooth' });
+            return;
+          }
+        }
+        if (direction > 0) goNextPage();
+        else goPrevPage();
+      }
+
       // Global & RTL-Aware Reader Keyboard Shortcuts
       document.addEventListener('keydown', e => {
-        const tag = (e.target && e.target.tagName) || '';
-        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        const tag = ((e.target && e.target.tagName) || '').toUpperCase();
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(e.target && e.target.isContentEditable);
+        const isButtonLike = tag === 'BUTTON' || tag === 'A';
         if (e.key === 'Escape') {
           if (closeAnyOpenModal()) return;
           if (state.readerOpen) closeReader();
+          return;
+        }
+        const noteModalEl = document.getElementById('noteModal');
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && noteModalEl && !noteModalEl.classList.contains('hidden')) {
+          e.preventDefault();
+          const saveBtn = document.getElementById('btnSaveNote');
+          if (saveBtn) saveBtn.click();
+          return;
+        }
+        const anyModalOpen = MODAL_IDS.some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        if (anyModalOpen) return;
+        const keyLower = String(e.key || '').toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && keyLower === 'k') {
+          e.preventDefault();
+          if (state.readerOpen) closeReader();
+          setView('search');
+          const gi = document.getElementById('globalSearchInput');
+          if (gi) { gi.focus(); if (gi.select) gi.select(); }
           return;
         }
         if (isTyping) return;
@@ -7093,21 +7252,175 @@
           e.preventDefault();
           if (state.readerOpen) closeReader();
           setView('search');
-          document.getElementById('globalSearchInput').focus();
+          const gi = document.getElementById('globalSearchInput');
+          if (gi) { gi.focus(); if (gi.select) gi.select(); }
           return;
         }
         if (e.key === '?') {
+          e.preventDefault();
+          renderShortcutsModal();
           document.getElementById('shortcutsModal').classList.remove('hidden');
           return;
         }
-        if (!state.readerOpen) return;
-        const b = booksBySlug[state.readerSlug];
-        const isRtl = b && b.direction === 'rtl';
-        if (e.key === 'ArrowRight') { isRtl ? goPrevPage() : goNextPage(); }
-        else if (e.key === 'ArrowLeft') { isRtl ? goNextPage() : goPrevPage(); }
-        else if (e.key.toLowerCase() === 't') { openTocDrawer(); }
-        else if (e.key.toLowerCase() === 'b') { togglePageBookmark(); }
-        else if (e.key.toLowerCase() === 'm') { state.readerMode = state.readerMode === 'scan' ? 'text' : 'scan'; renderReader(); }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key >= '1' && e.key <= '4') {
+          const viewMap = { '1': 'library', '2': 'search', '3': 'saved', '4': 'settings' };
+          const target = viewMap[e.key];
+          if (state.readerOpen) closeReader();
+          playSfx('click');
+          setView(target);
+          return;
+        }
+        if (keyLower === 'd') {
+          const themeBtn = document.getElementById('btnThemeToggle');
+          if (themeBtn) themeBtn.click();
+          return;
+        }
+        if (keyLower === 'u') {
+          const langBtn = document.getElementById('btnUiLangToggle');
+          if (langBtn) langBtn.click();
+          return;
+        }
+        if (e.shiftKey && keyLower === 'l') {
+          const sbBtn = document.getElementById('btnCollapseSidebar');
+          if (sbBtn) sbBtn.click();
+          return;
+        }
+        if (state.readerOpen) {
+          const b = booksBySlug[state.readerSlug];
+          if (!b) return;
+          const isRtl = b.direction === 'rtl';
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (e.shiftKey) jumpReaderPages(isRtl ? -10 : 10);
+            else if (isRtl) goPrevPage();
+            else goNextPage();
+            return;
+          }
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (e.shiftKey) jumpReaderPages(isRtl ? 10 : -10);
+            else if (isRtl) goNextPage();
+            else goPrevPage();
+            return;
+          }
+          if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+            if (e.key === ' ' && isButtonLike) return;
+            e.preventDefault();
+            readerStepOrScroll(1);
+            return;
+          }
+          if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+            if (e.key === ' ' && isButtonLike) return;
+            e.preventDefault();
+            readerStepOrScroll(-1);
+            return;
+          }
+          if (e.key === 'Home') {
+            e.preventDefault();
+            if (state.readerPage !== 1) { playSfx('page'); state.readerPage = 1; renderReader(); }
+            return;
+          }
+          if (e.key === 'End') {
+            e.preventDefault();
+            if (state.readerPage !== b.page_count) { playSfx('page'); state.readerPage = b.page_count; renderReader(); }
+            return;
+          }
+          if (e.key === '+' || e.key === '=') {
+            e.preventDefault();
+            const zi = document.getElementById('btnQuickZoomIn');
+            if (zi) zi.click();
+            return;
+          }
+          if (e.key === '-' || e.key === '_') {
+            e.preventDefault();
+            const zo = document.getElementById('btnQuickZoomOut');
+            if (zo) zo.click();
+            return;
+          }
+          if (e.key === '0') {
+            const zr = document.getElementById('btnQuickZoomReset');
+            if (zr) zr.click();
+            return;
+          }
+          if (e.shiftKey && keyLower === 'f') {
+            if (state.readerMode !== 'scan') return;
+            const fit = state.readerFitMode === 'screen' ? document.getElementById('btnQuickFitWidth') : document.getElementById('btnQuickFitScreen');
+            if (fit) fit.click();
+            return;
+          }
+          if (keyLower === 't') { openTocDrawer(); return; }
+          if (keyLower === 'b') { togglePageBookmark(); return; }
+          if (keyLower === 'm') { state.readerMode = state.readerMode === 'scan' ? 'text' : 'scan'; renderReader(); return; }
+          if (keyLower === 'n') { openNoteModal(); return; }
+          if (keyLower === 'c') { openCitationModal(state.readerSlug, state.readerPage); return; }
+          if (keyLower === 'j') { openJumpModal(); return; }
+          if (keyLower === 'f') {
+            if (browserFullscreenSupported()) toggleBrowserFullscreen();
+            else toggleImmersive();
+            return;
+          }
+          if (keyLower === 'v') { toggleImmersive(); return; }
+          if (keyLower === 'r') {
+            if (state.readerMode !== 'scan') return;
+            const rot = document.getElementById('btnQuickRotate');
+            if (rot) rot.click();
+            return;
+          }
+          if (keyLower === 'i') {
+            if (state.readerMode !== 'scan') return;
+            const inv = document.getElementById('btnQuickInvert');
+            if (inv) inv.click();
+            return;
+          }
+          if (keyLower === 'p') { cycleReaderPaperTone(); return; }
+          if (keyLower === 'a') {
+            if (state.readerMode !== 'text') return;
+            toggleReaderRichFormatting();
+            return;
+          }
+          if (keyLower === 's') {
+            if (state.readerMode !== 'text') return;
+            cycleReaderLineSpacing();
+            return;
+          }
+          if (keyLower === 'o') {
+            const bar = document.getElementById('readerOptsBar');
+            if (bar) bar.classList.toggle('hidden');
+            return;
+          }
+          if (keyLower === 'y') {
+            const txt = getMatanPageCopyText();
+            if (txt) {
+              copyText(txt, isUrUi() ? 'صفحہ کا متن کاپی ہو گیا' : 'Page text copied');
+              playSfx('click');
+            } else {
+              showToast(isUrUi() ? 'اس صفحے کا متن دستیاب نہیں' : 'Page text is not available');
+            }
+            return;
+          }
+          return;
+        }
+        if (state.view === 'library') {
+          if (keyLower === 'f') {
+            e.preventDefault();
+            const inp = document.getElementById('libSearchInput');
+            if (inp) { inp.focus(); if (inp.select) inp.select(); }
+            return;
+          }
+          if (keyLower === 'g') {
+            const btn = document.getElementById('btnToggleLayout');
+            if (btn) btn.click();
+            showToast(state.libLayout === 'grid' ? (isUrUi() ? 'گرڈ ویو' : 'Grid view') : (isUrUi() ? 'فہرست ویو' : 'List view'));
+            return;
+          }
+          if (keyLower === 's') {
+            e.preventDefault();
+            const sortSel = document.getElementById('libSortSelect');
+            if (sortSel) sortSel.focus();
+            return;
+          }
+        }
       });
 
       // RTL-Aware Touch Swipe + Two-Finger Pinch Zoom in Reader
