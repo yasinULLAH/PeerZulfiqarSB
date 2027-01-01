@@ -17,7 +17,7 @@
 - **Hosted Dataset Base URL:** `https://yasinullah.github.io/PeerZulfiqarSB/maktaba`
 - **Android / Tauri App ID:** `com.yasinullah.khutbaatfaqeer` (Live APK flavor: `com.yasinullah.khutbaatfaqeer.live`)
 - **Storage Namespace:** `khutbaat_faqeer_` (`localStorage`) / `khutbaat_faqeer_offline_v1` (`IndexedDB`, store `files`)
-- **PWA Cache & Release Version:** `sw.js` `APP_VERSION = '1.0.20'` (`pwa-cache-1.0.20` + `pwa-runtime-v1`), GitHub Release `v1.0.20` (`version.json` `version_code: 120`)
+- **PWA Cache & Release Version:** `sw.js` `APP_VERSION = '1.0.27'` (`pwa-cache-1.0.27` + `pwa-runtime-v1`), latest stamped `version.json` `version_code: 127`
 - **Developer:** Yasin Ullah — Bannu Software Solutions (WhatsApp: `0336-1593533`)
 
 ### Rules (MUST Preserve)
@@ -256,10 +256,12 @@ Whenever new ZIPs arrive (e.g., inside `newORmissingBooks/` or the repo root):
 
 ---
 
-## 9. Twin-App Reference (`C:\phpserver\www\muftiSB`)
+## 9. Twin-App & Sibling-App Family (`C:\phpserver\www\muftiSB` + future apps)
 
-**`PeerZulfiqarSB`** (*Maktaba Khutbaat-e-Faqeer*) and **`C:\phpserver\www\muftiSB`** (*Maktaba Hazrat Mufti Syed Mukhtaruddin Shah Sahib*) are **twin apps sharing the exact same frontend engine, UI shell, dual-mode reader, Google-standard matan search, rich-text formatter, M3 progress system, and PWA v2 runtime-cache architecture** — built for two different authors and corpora.
+**`PeerZulfiqarSB`** (*Maktaba Khutbaat-e-Faqeer*) and **`C:\phpserver\www\muftiSB`** (*Maktaba Hazrat Mufti Syed Mukhtaruddin Shah Sahib*) are **twin apps sharing the exact same frontend engine, UI shell, dual-mode reader, Google-standard matan search, rich-text formatter, M3 progress system, and PWA v2 runtime-cache architecture** — built for two different authors and corpora. **More sibling apps/projects will be added in future using the same core app engine**, with only the data, author/person, branding, namespace, and a few configuration details changed.
 
-- **Sync when updating app features:** Layout/CSS, boot splash & streaming `app_data.js` loader, `gprog` progress UI, search scoring/highlighting/snippets, rich-text matan formatter, quick reader toolbar, `sw.js` runtime-cache architecture, `offline.html` template, `pwa-register.js`, Backup v3.0, and `release.yml` `app_data.js` bundling.
+- **Ask before syncing (STRICT):** Whenever you make feature, UI, engine, bug-fix, or PWA updates in this app, **ALWAYS ask the user whether to apply the same updates to the twin/sibling app(s)** — currently `C:\phpserver\www\muftiSB`, plus any future sibling apps — before finishing. Do not silently mirror changes across apps; wait for the user's confirmation.
+- **Sync when updating app features:** Layout/CSS, boot splash & streaming `app_data.js` loader, `gprog` progress UI, search scoring/highlighting/snippets, rich-text matan formatter, quick reader toolbar & quick copy toolbar, settings controls, keyboard shortcuts, modal dialogs, `sw.js` runtime-cache architecture, `offline.html` template, `pwa-register.js`, Backup v3.0, and `release.yml` `app_data.js` bundling.
 - **ALWAYS keep separate per project:** Author name/honorific context, titles, `localStorage` prefix (`khutbaat_faqeer_` vs `maktaba_`), `IndexedDB` name (`khutbaat_faqeer_offline_v1` vs `maktaba_offline_v1`), backup slug/filename, GitHub URLs, Android/Tauri App ID (`com.yasinullah.khutbaatfaqeer` vs `com.yasinullah.maktaba`), branding icons/social preview, `maktaba/` dataset & `default_book_slug`, `QUICK_TOPICS`, and author/publisher-specific regex cues inside `formatMatanPage()`.
-- **Sync Status (`2026-12-30`):** All `v1.0.20` frontend, search, reader, M3 progress, `app_data.js`, `matan_index.json.gz`, `search_synonyms.json` (280 generic Islamic/Fiqh/Tasawwuf synonym groups), `sw.js` runtime cache (`1.0.17`), bilingual `offline.html`, and `release.yml` `app_data.js` bundling updates have been synced into `C:\phpserver\www\muftiSB` (with `muftiSB/GEMINI.md` created for reference).
+- **Future sibling apps:** When a new sibling app is created or requested, treat this project and `muftiSB` as the reference engine, copy only the shared core app code, and replace all project-specific identity/data/namespace/branding items. Keep the same ask-before-sync rule active for every sibling app.
+- **Sync Status (`2027-01-01`):** All `v1.0.20` engine updates plus the newer `v1.0.24–v1.0.27` frontend updates (Matan line/paragraph/page quick copy toolbar, redesigned modal dialogs & TOC drawer, expanded searchable keyboard shortcuts, settings controls for reading/library/storage/motion/updates/install) have been synced into `C:\phpserver\www\muftiSB` (PWA cache `v1.0.21`), while preserving all muftiSB-specific identity, data, namespace, and branding.
