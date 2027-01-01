@@ -1,24 +1,23 @@
-## Khutbaat-e-Faqeer v1.0.25
+## Khutbaat-e-Faqeer v1.0.26
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 125  |  **commit:** `6b389a5`  |  **built:** 2026-12-31 11:01 UTC
+**versionCode:** 126  |  **commit:** `ad54dd4`  |  **built:** 2027-01-01 05:04 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.25-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.25/Khutbaat-e-Faqeer-v1.0.25-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.26-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.26/Khutbaat-e-Faqeer-v1.0.26-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.25/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.26/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- feat(dialogs): redesign modal dialogs for desktop UX and readability (6b389a5e)
-- feat(shortcuts): expand keyboard shortcuts and shortcut help (5a3c3cc8)
-- feat(settings): add reader, library, storage, motion, update and install controls (b590c41a)
-- docs: download links for v1.0.24 (6714ab00)
+- docs: align PWA version note with latest release (ad54dd4c)
+- docs: add twin/sibling app sync instructions to GEMINI.md (f70a747e)
+- docs: download links for v1.0.25 (c9c4b229)
 
 ### Which APK should I install?
 
