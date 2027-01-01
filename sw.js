@@ -1,4 +1,4 @@
-const APP_VERSION = '1.0.25';
+const APP_VERSION = '1.0.26';
 const PRECACHE_URLS = [
   "index.html",
   "manifest.json",
