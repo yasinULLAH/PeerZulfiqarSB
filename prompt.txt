@@ -1,408 +1,378 @@
 ================================================================================
-MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) — 4-LANGUAGE MATAN TRANSLATION
-& JSON GENERATION — AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT
+MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) | CLEAN-TEXT REMAINDER |
+4-LANGUAGE MATAN TRANSLATION & JSON GENERATION
+AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT
+================================================================================
 Repository: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)
-Scope: 90 Books & Volumes | 20,546 Total Pages | 20,528 Text Pages | 26,081,893 Source Chars
-Target Languages (ALL 4 per book, 100% page-aligned):
-  1. ur        (Urdu — اردو)
+Data set   : maktaba_clean/ (text-only, copyright/publisher front matter already removed)
+Scope      : 51 books | 14,454 kept pages | 18,714,169 source chars | 153 front-matter pages already stripped
+Languages (all 4 per book, 100% page-aligned with the CLEAN source):
+  1. ur        (Urdu - اردو)          [source language, copied verbatim]
   2. en        (English)
-  3. ar        (Arabic — العربية الفصحى)
-  4. roman_ur  (Roman Urdu — Latin transliteration of Urdu text)
+  3. ar        (Arabic - العربية الفصحى)
+  4. roman_ur  (Roman Urdu - Latin transliteration of the Urdu)
+
+THIS PROMPT REPLACES THE OLD 90-BOOK PROMPT. Work ONLY on the books and files
+listed here, from maktaba_clean/. Do NOT fetch maktaba/books/<slug>/book.json,
+do NOT re-download page images, and do NOT re-process books that already have a
+finished books/<slug>/matan_4lang.json in Google Drive.
 ================================================================================
 
-### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST — EVERY RUN)
-This prompt runs either as a standalone Gemini Task or on a **2.5-hour recurring
-Gemini Scheduled Action** (`https://gemini.google.com/u/4/scheduled`). Because
-each scheduled run starts in a fresh environment, **Google Drive is the single
-source of truth for all saved progress, checkpoints, and outputs.**
-*(Note: Because this corpus is 90 books / 20,546 pages / 26.08M source chars, it
-will naturally complete across multiple scheduled runs — every single book and
-chunk is saved immediately so zero work is ever lost.)*
+### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST - EVERY RUN)
+This prompt runs as a standalone Gemini Task or on a 2.5-hour recurring Gemini
+Scheduled Action. Every scheduled run starts in a fresh environment, so Google
+Drive is the single source of truth for progress, checkpoints and output.
 
-1. Search Google Drive (create it on Run 1 if missing) for the persistent master folder:
+1. Open (create on Run 1 if missing) the persistent Google Drive master folder:
    **`Maktaba PeerZulfiqarSB - 4-Language Matan Progress`**
-   Inside it, maintain these exact subfolders/files:
-   - `progress.json` (live master state: `active_run` lock/heartbeat, completed books, in-progress book & completed chunk ranges, failed/retry items, run log, timestamps, audit summary, `overall_status`: `"IN_PROGRESS"` | `"COMPLETE"`)
-   - `PROGRESS_DASHBOARD.md` (human-readable progress table with `%`, pages done, books done, ETA, last updated timestamp)
-   - `books/<slug>/matan_4lang.json` (final audited 4-language JSON for each completed book)
-   - `checkpoints/<slug>/chunk_<start>_<end>.json` (partial page-range checkpoints for large books so zero work is ever lost even mid-book)
-   - `bundles/` (built once all 90/90 books are complete)
-   - `COMPLETION_REPORT.md` (written once all 90/90 books are complete and verified)
+   Keep these exact files/folders:
+   - `progress_clean.json`  (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)
+   - `PROGRESS_DASHBOARD_CLEAN.md` (human-readable table: %, pages done, books done, ETA, last updated)
+   - `books/<slug>/matan_4lang.json` (final audited 4-language JSON per finished book)
+   - `checkpoints/<slug>/chunk_<start>_<end>.json` (mid-book checkpoints)
+   - `bundles_clean/` (built only when all books here are complete)
+   - `COMPLETION_REPORT_CLEAN.md` (written once everything is complete and verified)
+   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json` so you always know the exact book list, page counts and removed pages)
 
-2. **FAST-EXIT IF ALREADY DONE OR ANOTHER RUN IS STILL ACTIVE (OVERLAP PROTECTION):**
-   - **Already complete guard:** If `progress.json` exists in Google Drive AND `overall_status == "COMPLETE"` AND all 90 `books/<slug>/matan_4lang.json` files + all final `bundles/*` files are verified present in Google Drive, DO NOT redo any work and DO NOT overwrite any completed files. Simply reply:
-     `ALL 90/90 BOOKS (20,546/20,546 PAGES) ARE ALREADY 100% COMPLETE, AUDITED, AND SAVED ON GOOGLE DRIVE. You may now pause or delete this scheduled task.`
-     and exit cleanly.
-   - **Active-run overlap / heartbeat lock guard:** Generate a unique `run_id` (e.g., `run-YYYYMMDD-HHMMSS-<4hex>`). Read `progress.json.active_run`:
-     - If `active_run` is non-null AND `last_heartbeat` is **less than 35 minutes old** (UTC): another scheduled run is STILL actively working! **DO NOT modify `progress.json`, DO NOT touch any checkpoints, and DO NOT translate duplicate pages.** Simply reply:
-       `SKIPPED: Another run (<active_run.run_id>) is still active on <active_run.current_slug> (last heartbeat <N> min ago). Exiting cleanly to prevent duplicate work and Drive overwrite conflicts.`
+2. FAST-EXIT IF ALREADY DONE OR ANOTHER RUN IS STILL ACTIVE (OVERLAP PROTECTION):
+   - Already-complete guard: if `progress_clean.json` exists AND `overall_status == "COMPLETE"` AND all
+     51 `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or overwrite
+     anything. Reply: `ALL 51/51 CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.
+   - Heartbeat lock: create `run_id` (run-YYYYMMDD-HHMMSS-<4hex>). Read `progress_clean.json.active_run`:
+     * `active_run` non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT
+       touch progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active`
        and exit immediately.
-     - If `active_run` is non-null BUT `last_heartbeat` is **35 minutes old or older**: assume that previous run stopped/timed out unexpectedly. Safely take over by overwriting `active_run` with your new `run_id`, `started_at`, `last_heartbeat`, and `status: "RUNNING"`, **AND** re-scan the actual `books/` and `checkpoints/` folders in Google Drive so you keep every file the crashed run already saved (never rely on `progress.json` alone!).
-     - While running, refresh `active_run.last_heartbeat` in `progress.json` **every time you upload a chunk or book (at least every 10–15 minutes)** so a later trigger sees you are alive. Wait 15 seconds and re-read `progress.json` right after claiming the lock on startup to confirm your `run_id` won (if another simultaneous run won the write, exit cleanly).
-     - Before exiting (whether `COMPLETE` or pausing near time limit), ALWAYS set `active_run: null` in `progress.json` so the next scheduled run starts immediately without waiting 35 minutes.
+     * `active_run` non-null AND `last_heartbeat` >= 35 minutes old: take over. Overwrite `active_run`
+       with your `run_id`, `started_at`, `last_heartbeat`, `status: "RUNNING"`, THEN re-scan the real
+       `books/` and `checkpoints/` folders on Drive and adopt every file the crashed run saved.
+     * Refresh `active_run.last_heartbeat` on every chunk/book upload (at least every 10-15 minutes).
+       Wait 15 seconds after claiming the lock and re-read `progress_clean.json` to confirm you won.
+     * Before any exit, set `active_run: null` so the next run starts instantly.
 
-3. **AUTONOMOUS EXECUTION — UTMOST SPEED + UTMOST ACCURACY (NO QUESTIONS, NO PAUSING):**
-   If not yet complete and no other run holds a fresh lock, START IMMEDIATELY without
-   asking clarifying questions or confirmation. Execute in the **utmost fastest way
-   possible while keeping utmost scholarly accuracy** (zero summaries, zero skipped
-   pages, zero truncation):
-   - Keep **all 10 parallel subagents** (`invoke_subagent`, continuously reusing
-     finished workers via `send_message`) 100% saturated at all times — zero idle workers.
-     Span multiple small books in parallel across the pool instead of stalling on one.
-   - **Auto-size the BIGGEST safe chunk per worker:** Dynamically inspect each book's
-     average chars/page and your model's safe single-turn output limit, then give every
-     worker the **largest chunk possible** that returns complete, valid, untruncated JSON
-     in one turn (typically ~20–45 pages or ~40k–80k source chars, scaling down ONLY if
-     a chunk truncates/times out, and scaling back up once clean).
-   - **3-Language-Only Worker Output (~25–30% Faster + 100% Lossless Source):**
-     Do NOT waste LLM output tokens re-typing the source language! Have workers return
-     ONLY the **3 new translated languages** per page, and merge the exact original source
-     text verbatim from `book.json` in Python (e.g., for Urdu books workers emit only
-     `page_number`, `text_en`, `text_ar`, `text_roman_ur`, and Python injects `text_ur`
-     directly from `book.json`).
-   - Save EVERY finished chunk and book to Google Drive **immediately as it finishes** —
-     NEVER wait until the end of the run to save progress. Keep processing consecutive
-     unfinished books until either **100% of all 90 books are finished** OR the session
-     approaches its runtime/resource limit (in which case cleanly flush all completed
-     chunks, clear `active_run: null`, and update `progress.json` &
-     `PROGRESS_DASHBOARD.md` on Google Drive).
+3. AUTONOMOUS EXECUTION - UTMOST SPEED + UTMOST ACCURACY (NO QUESTIONS, NO PAUSING):
+   Start immediately, no clarifying questions, no confirmation, no excuses about length.
+   - Keep all 10 parallel subagents (`invoke_subagent`, reuse finished slots with `send_message`)
+     100% saturated; spread several books across the pool instead of stalling on one.
+   - Auto-size the BIGGEST safe chunk per worker (~20-45 pages or ~40k-80k source chars),
+     splitting only chunks that truncate and scaling back up afterwards.
+   - 3-LANGUAGE-ONLY WORKER OUTPUT (~25-30% faster, 100% lossless source): workers emit ONLY
+     `page_number`, `text_en`, `text_ar`, `text_roman_ur`. Python injects `text_ur` verbatim from
+     the clean source JSON. (No book in this set is English-source, so this rule always applies.)
+   - Save EVERY finished chunk and book to Google Drive immediately; never batch uploads for the end.
+   - Keep going until every book here is finished or the session limit is near, then flush cleanly.
 
 ---
 
-### 1. PUBLIC GITHUB DATA SOURCES (ZERO LOCAL UPLOAD NEEDED)
-All source data is already public on GitHub (`main` branch). Fetch using `curl -fsSL --retry 5 --retry-delay 2` (do NOT use Python `urllib` for large files):
+### 1. PUBLIC GITHUB DATA SOURCES (CLEAN TEXT ONLY)
+Fetch with `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib` for large files).
 
-- **Master Catalog (213 KB):**
-  `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/catalog.json`
-- **4-Language TOC Index (14.23 MB, 17,184 entries — reference terminology across ur/en/ar/ru):**
-  `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/toc_index.json`
-- **Per-Book Source JSON (exact pages, page numbers, OCR text, metadata, TOC):**
-  `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/books/<slug>/book.json`
-- **Per-Book Full Plain Text (optional quick inspection):**
-  `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/books/<slug>/full_text.txt`
-- **Existing Urdu Matan Bundle (10.95 MB gzip, optional reference):**
-  `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/matan_index.json.gz`
-- **GitHub Pages Mirror (fallback if raw.githubusercontent.com throttles):**
-  `https://yasinullah.github.io/PeerZulfiqarSB/maktaba/books/<slug>/book.json`
+- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/index.json`  (book list, page counts, removed pages, char counts)
+- Per-book clean JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json`
+- Per-book clean plain text: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/full_text.txt`
+- Fallback mirror: `https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean/books/<slug>/<slug>.json`
 
-Verify every downloaded `book.json` parses cleanly and check `len(data["pages"]) == page_count` before translating. Total size of all 90 `book.json` files combined is **58.77 MB**.
+Clean-source JSON shape (this is the ONLY source you translate from):
+```json
+{
+  "schema_version": "2.0-text-only",
+  "slug": "<slug>",
+  "language": "ur", "direction": "rtl", "category": "...",
+  "page_count": 261,            // pages KEPT in this file
+  "source_page_count": 265,     // original printed scan count
+  "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},
+  "toc": [ ... 4-language headings ... ],
+  "headings_by_page": { ... },
+  "pages": [ {"page_number": 5, "printed_page": 1, "text": "..."}, ... ]
+}
+```
+
+HARD RULES ABOUT THIS SOURCE:
+- `pages[]` starts where the book content starts. Page numbers are the ORIGINAL scan page
+  numbers, so a book may start at page 5, 4 or 12 - that is expected. NEVER renumber, never
+  invent the missing front-matter pages, never try to fetch them.
+- Translate exactly the pages present in `pages[]`, in order. Output `page_count` must equal
+  `len(source pages)` and the output page numbers must match the source page numbers 1:1.
+- Carry `removed_pages` into the output JSON unchanged, and record it in the book audit line.
+- `full_text.txt` is for quick human inspection only; the JSON is the authoritative source.
+- Verify each download parses and that `len(pages) == page_count` before translating.
 
 ---
 
 ### 2. AUTHOR IDENTITY & NON-NEGOTIABLE HONORIFIC / QUALITY RULES
-- **Author (Deceased — Passed Away 14 December 2025):**
+- Author (passed away 14 December 2025):
   - Urdu: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ
   - English: Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
   - Arabic: حضرة مولانا بير ذو الفقار أحمد النقشبندي رحمه الله تعالى
   - Roman Urdu: Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi Rahmatullahi Alayh
-- **STRICT HONORIFIC RULE:**
-  - Hazrat passed away on **14 December 2025**. In ALL generated translations (`en`, `ar`, `roman_ur`) and ALL metadata fields, ALWAYS use **رحمۃ اللہ علیہ / Rahmatullahi Alayh / رحمه الله تعالى** (never `دامت برکاتہم` / `مدظلہ` / `Damat Barakatuhum` / `Maddazilluhu` / `(db)` for the author). Older scanned title pages may contain `دامت برکاتہم` or `مدظلہ` in raw OCR — preserve the original `text_ur` source text verbatim, and ALWAYS normalize the author's honorific to deceased form in metadata and newly generated translations.
-  - Other deceased scholars mentioned in the text keep `رحمۃ اللہ علیہ` / `Rahmatullahi Alayh` / `رحمه الله`. Any living scholars mentioned keep their source honorific.
-- **NO SUMMARIZING, NO SKIPPING, NO TRUNCATION, NO FABRICATION:**
-  - Translate **100% of every non-blank page** faithfully, paragraph by paragraph, preserving headings, poetry/couplets (`اشعار`), anecdotes/waqiaat, footnotes, Quran/Hadith references, numbering, and lists.
-  - Do NOT use Google Translate APIs, crude word-for-word scripts, placeholder text, or summaries. Use high-quality LLM scholarly Islamic translation via your parallel subagents.
-  - NEVER emit markdown code fences (```) or translator notes inside page text strings.
-  - Ensure **0** `\ufffd` replacement characters and **0** Devanagari (`\u0900-\u097F`) characters.
-- **LANGUAGE-SPECIFIC FIDELITY STANDARDS:**
-  1. **`text_ur` (Urdu — اردو):**
-     - For all 89 Urdu books: copy **100% verbatim** from source `book.json` (`page["text"]`).
-     - For `love-for-allah` (actual text is **English**): produce clear, natural, eloquent Islamic Urdu (`اردو`), preserving Quranic ayahs & Hadiths verbatim in Arabic with tashkeel followed by accurate Urdu meaning.
-  2. **`text_en` (English):**
-     - For `love-for-allah` (actual text is **English**): copy **100% verbatim** from source `book.json` (`page["text"]`).
-     - For all 89 Urdu books: produce fluent, accurate, spiritually resonant scholarly Islamic English. Preserve key Islamic terms clearly (e.g., Tawheed, Taqwa, Sunnah, Tasawwuf, Sulook, Nafs, Zikr, Nisbat, Adab, Haya, Tauba) and standard honorifics (`ﷺ`, `AS`, `RA`, `Rahmatullahi Alayh`). Preserve short Quranic/Hadith Arabic phrases where emphasized, accompanied by accurate English translation.
-  3. **`text_ar` (Arabic — العربية):**
-     - Translate prose into **fluent, classical, formal scholarly Arabic (فصحى رصينة)** fitting Islamic sermons, Tasawwuf, and spiritual reformation literature.
-     - **CRITICAL:** When the source page ALREADY contains a Quranic ayah, Hadith, or Arabic quotation, **preserve the original Arabic verbatim with full tashkeel/diacritics** — NEVER double-translate it into Urdu/English and back into Arabic!
-     - Use proper Arabic honorifics (`صلى الله عليه وسلم`, `عليه السلام`, `رضي الله عنه`, `رحمه الله تعالى`).
-  4. **`text_roman_ur` (Roman Urdu):**
-     - Produce a **faithful Roman Urdu transliteration of the Urdu wording** (NOT an English translation!).
-     - Use clean, consistent, readable South Asian Roman Urdu spelling (e.g., `Allah Ta'ala`, `Nabi Kareem ﷺ`, `Iman`, `Tawheed`, `Sunnah`, `Qur'an-e-Majeed`, `Hadith Sharif`, `Sahaba Kiram`, `Akhirat`, `Rahmatullahi Alayh`, `Zikr`, `Tasawwuf`, `Tauba`, `Haya`, `Nisbat`).
-     - Keep Quranic ayahs / verbatim Hadith Arabic lines intact in original Arabic script (so sacred Arabic text is never mangled) and write their Urdu explanation/translation in clean Roman Urdu.
-- **SPECIAL BOOK NOTE (`love-for-allah`):**
-  - `catalog.json` lists `"language": "ur"`, **but its actual `book.json` text is English** (FAQIR PUBLICATIONS, Chicago, 129 pages / 121 text pages / 160,117 chars). Treat `source_lang` as `"en"`: `text_en` = verbatim source, and translate to `text_ur`, `text_ar`, and `text_roman_ur`. You may consult `muhabbat-e-ilahi` only for terminology alignment — strictly preserve `love-for-allah`'s own 129-page structure and content.
-- **BLANK PAGES:**
-  - If `page["text"].strip() == ""`, emit `is_blank: true` and `""` for all 4 keys (`text_ur`, `text_en`, `text_ar`, `text_roman_ur`) so every book preserves **100% exact page count alignment** with `book.json` (`20,546 / 20,546`).
-- **TERMINOLOGY CONSISTENCY:**
-  - Use the exact 4-language book titles, author strings, and chapter headings from `catalog.json` and `toc_index.json` when translating chapter titles inside the matan so reader headings match the existing 4-language TOC seamlessly (note: `toc_index.json` uses key suffix `roman_urdu` / lang code `ru` in catalog metadata; output JSON uses `roman_ur`).
+- STRICT HONORIFIC RULE: always use رحمۃ اللہ علیہ / Rahmatullahi Alayh / رحمه الله تعالى for the
+  author in metadata and in every generated translation. Never use دامت برکاتہم / مدظلہ /
+  Damat Barakatuhum / Maddazilluhu / (db) for him. Body text copied verbatim from the source
+  keeps its original wording; only the author honorific is normalized in generated languages.
+  Other deceased scholars keep رحمۃ اللہ علیہ / رحمه الله; living scholars keep their source honorific.
+- NO SUMMARIZING, NO SKIPPING, NO TRUNCATION, NO FABRICATION: translate 100% of every non-blank
+  page paragraph by paragraph, preserving headings, couplets (اشعار), anecdotes, footnotes,
+  Quran/Hadith references, numbering and lists. No Google Translate APIs, no word-for-word
+  scripts, no placeholder text, no summaries.
+- NEVER emit markdown code fences inside page text. Ensure 0 `\ufffd` and 0 Devanagari
+  (\u0900-\u097F) characters in the output.
+- LANGUAGE STANDARDS:
+  1. `text_ur`: copy 100% verbatim from the clean source `pages[].text`.
+  2. `text_en`: fluent scholarly Islamic English. Keep terms such as Tawheed, Taqwa, Sunnah,
+     Tasawwuf, Sulook, Nafs, Zikr, Nisbat, Adab, Haya, Tauba; honorifics ﷺ, AS, RA, Rahmatullahi Alayh.
+  3. `text_ar`: classical formal scholarly Arabic (فصحى رصينة). When the source already contains a
+     Quranic ayah, Hadith or Arabic quotation, keep that Arabic VERBATIM with full tashkeel -
+     never double-translate it. Use صلى الله عليه وسلم / عليه السلام / رضي الله عنه / رحمه الله تعالى.
+  4. `text_roman_ur`: faithful Roman Urdu transliteration of the Urdu (NOT English). Keep Quranic
+     ayahs and Arabic Hadith lines in original Arabic script, transliterate the Urdu around them.
+- BLANK PAGES: if `text.strip() == ""`, emit `is_blank: true` and empty strings for all four
+  languages, keeping the exact page number so alignment is preserved.
+- TERMINOLOGY: reuse the 4-language titles and headings already present in the clean JSON (`toc`,
+  `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`) so headings match the app TOC.
 
 ---
 
-### 3. COMPLETE BOOK QUEUE (90 BOOKS, SMALLEST-FIRST FOR FAST CHECKPOINTING)
-Work strictly in this priority order (skipping any book already marked `complete` in `progress.json` or present as a verified `books/<slug>/matan_4lang.json` in Google Drive). Do NOT stop after one batch if runtime capacity remains — keep going until finished or near session limit!
+### 3. BOOK QUEUE (51 BOOKS, SMALLEST-FIRST)
+Work strictly in this order, skipping anything already complete on Drive. If four accounts run
+in parallel, use the ACCOUNT SPLIT table at the end so no two accounts touch the same book.
 
-#### Batch 1 — Small Booklets (14 books | 767 pages | 767 text pages | 1,047,469 chars)
- 1. `sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat` | lang=`ur` | 26 pages (26 text) | 34,965 chars | سنت نبوی صلی اللہ علیہ وسلم اور جدید سائنسی انکشافات / Sunnat-e-Nabvi ﷺ and Modern Scientific Discoveries
- 2. `bachon-ki-parwarish` | lang=`ur` | 17 pages (17 text) | 36,894 chars | بچوں کی پرورش / Bachon ki Parwarish
- 3. `bedagh-jawani` | lang=`ur` | 18 pages (18 text) | 38,906 chars | بے داغ جوانی / Bedagh Jawani (Spotless Youth)
- 4. `ushaq-e-umrah` | lang=`ur` | 34 pages (34 text) | 47,289 chars | عشاقِ عمرہ / Ushaq-e-Umrah (Lovers of Umrah)
- 5. `ulama-e-deoband-ka-tareekhi-pas-e-manzar` | lang=`ur` | 27 pages (27 text) | 48,449 chars | علمائے دیوبند کا تاریخی پس منظر / Historical Background of the Ulama of Deoband
- 6. `bad-nazri` | lang=`ur` | 41 pages (41 text) | 61,202 chars | بدنظری / Bad-Nazri (Guarding Against Evil Glances)
- 7. `yeh-rishta-hamesha-salamat-rahega` | lang=`ur` | 47 pages (47 text) | 66,505 chars | یہ رشتہ ہمیشہ سلامت رہے گا / Yeh Rishta Hamesha Salamat Rahega (This Bond Will Always Remain Intact)
- 8. `sharm-o-haya` | lang=`ur` | 65 pages (65 text) | 73,557 chars | شرم و حیا / Sharm-o-Haya (Modesty & Hayaa)
- 9. `zalzalah-mushahidat-o-waqiat` | lang=`ur` | 65 pages (65 text) | 88,295 chars | زلزلہ: مشاہدات و واقعات / Zalzalah: Mushahidat-o-Waqiat
-10. `ilm-e-nafe` | lang=`ur` | 41 pages (41 text) | 95,333 chars | علم نافع / Ilm-e-Nafe (Beneficial Knowledge)
-11. `iman-ki-ahmiyat` | lang=`ur` | 91 pages (91 text) | 106,004 chars | ایمان کی اہمیت / Iman ki Ahmiyat
-12. `duaain-qubool-na-honay-ki-wujoohat` | lang=`ur` | 89 pages (89 text) | 106,893 chars | دعائیں قبول نہ ہونے کی وجوہات / Duaain Qubool Na Honay ki Wujoohat (Reasons Why Supplications Are Not Accepted)
-13. `gunahon-se-tauba` | lang=`ur` | 81 pages (81 text) | 112,365 chars | گناہوں سے توبہ / Gunahon se Tauba (Repentance from Sins)
-14. `ishq-e-ilahi` | lang=`ur` | 125 pages (125 text) | 130,812 chars | عشقِ الٰہی / Ishq-e-Ilahi (Divine Love)
+| # | slug | pages | chars | title |
+|---|------|-------|-------|-------|
+| 1 | `khutbaat-e-faqeer-vol-18` | 261 | 307,995 | خطباتِ فقیر (جلد 18) / Khutbaat-e-Faqeer (Volume 18) |
+| 2 | `rahey-salamat-tumhari-nisbat` | 255 | 308,155 | رہے سلامت تمہاری نسبت / Rahey Salamat Tumhari Nisbat |
+| 3 | `khutbaat-e-faqeer-vol-25` | 246 | 309,895 | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25) |
+| 4 | `khutbaat-e-faqeer-vol-24` | 262 | 310,145 | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24) |
+| 5 | `sukoon-e-khana` | 222 | 311,656 | سکونِ خانہ / Sukoon-e-Khana (Peace in the Home) |
+| 6 | `khutbaat-e-faqeer-vol-31` | 246 | 311,804 | خطباتِ فقیر (جلد 31) / Khutbaat-e-Faqeer (Volume 31) |
+| 7 | `khutbaat-e-faqeer-vol-39` | 269 | 313,513 | خطباتِ فقیر (جلد 39) / Khutbaat-e-Faqeer (Volume 39) |
+| 8 | `khutbaat-e-faqeer-vol-03` | 237 | 313,936 | خطباتِ فقیر (جلد 3) / Khutbaat-e-Faqeer (Volume 3) |
+| 9 | `khutbaat-e-faqeer-vol-23` | 253 | 315,006 | خطباتِ فقیر (جلد 23) / Khutbaat-e-Faqeer (Volume 23) |
+| 10 | `khutbaat-e-faqeer-vol-21` | 254 | 320,418 | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21) |
+| 11 | `khutbaat-e-faqeer-vol-30` | 260 | 320,595 | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30) |
+| 12 | `khutbaat-e-faqeer-vol-06` | 253 | 322,908 | خطباتِ فقیر (جلد 6) / Khutbaat-e-Faqeer (Volume 6) |
+| 13 | `khutbaat-e-faqeer-vol-04` | 237 | 325,818 | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4) |
+| 14 | `soo-e-haram` | 253 | 327,426 | سوئے حرم / Soo-e-Haram (Towards the Sanctuary) |
+| 15 | `khutbaat-e-faqeer-vol-01` | 261 | 329,831 | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1) |
+| 16 | `khutbaat-e-faqeer-vol-38` | 272 | 330,330 | خطباتِ فقیر (جلد 38) / Khutbaat-e-Faqeer (Volume 38) |
+| 17 | `khutbaat-e-faqeer-vol-36` | 278 | 330,409 | خطباتِ فقیر (جلد 36) / Khutbaat-e-Faqeer (Volume 36) |
+| 18 | `khutbaat-e-faqeer-vol-20` | 269 | 331,891 | خطباتِ فقیر (جلد 20) / Khutbaat-e-Faqeer (Volume 20) |
+| 19 | `khutbaat-e-faqeer-vol-16` | 269 | 333,258 | خطباتِ فقیر (جلد 16) / Khutbaat-e-Faqeer (Volume 16) |
+| 20 | `khutbaat-e-faqeer-vol-09` | 275 | 333,971 | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9) |
+| 21 | `khutbaat-e-faqeer-vol-17` | 277 | 334,054 | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17) |
+| 22 | `khutbaat-e-faqeer-vol-29` | 276 | 334,999 | خطباتِ فقیر (جلد 29) / Khutbaat-e-Faqeer (Volume 29) |
+| 23 | `khutbaat-e-faqeer-vol-27` | 254 | 338,068 | خطباتِ فقیر (جلد 27) / Khutbaat-e-Faqeer (Volume 27) |
+| 24 | `muhlik-rohani-amraz` | 261 | 338,734 | مہلک روحانی امراض / Muhlik Rohani Amraz |
+| 25 | `khutbaat-e-faqeer-vol-22` | 269 | 339,117 | خطباتِ فقیر (جلد 22) / Khutbaat-e-Faqeer (Volume 22) |
+| 26 | `barakaat-e-ramzan` | 258 | 340,896 | برکاتِ رمضان / Barakaat-e-Ramzan |
+| 27 | `khutbaat-e-faqeer-vol-10` | 277 | 342,515 | خطباتِ فقیر (جلد 10) / Khutbaat-e-Faqeer (Volume 10) |
+| 28 | `khutbaat-e-faqeer-vol-26` | 269 | 351,162 | خطباتِ فقیر (جلد 26) / Khutbaat-e-Faqeer (Volume 26) |
+| 29 | `namaz-ke-asraar-o-ramooz` | 294 | 353,069 | نماز کے اسرار و رموز / Namaz ke Asraar-o-Ramooz |
+| 30 | `khutbaat-e-faqeer-vol-07` | 269 | 354,072 | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7) |
+| 31 | `tasawwuf-o-sulook` | 239 | 354,452 | تصوف و سلوک / Tasawwuf-o-Sulook |
+| 32 | `khutbaat-e-faqeer-vol-02` | 221 | 355,233 | خطباتِ فقیر (جلد 2) / Khutbaat-e-Faqeer (Volume 2) |
+| 33 | `khutbaat-e-faqeer-vol-12` | 269 | 357,695 | خطباتِ فقیر (جلد 12) / Khutbaat-e-Faqeer (Volume 12) |
+| 34 | `khutbaat-e-faqeer-vol-15` | 277 | 357,734 | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15) |
+| 35 | `ashra-e-mubashira` | 287 | 357,747 | عشرہ مبشرہ / Ashra-e-Mubashira |
+| 36 | `khutbaat-e-faqeer-vol-11` | 269 | 362,443 | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11) |
+| 37 | `khutbaat-e-faqeer-vol-14` | 285 | 363,805 | خطباتِ فقیر (جلد 14) / Khutbaat-e-Faqeer (Volume 14) |
+| 38 | `khutbaat-e-faqeer-vol-13` | 277 | 368,247 | خطباتِ فقیر (جلد 13) / Khutbaat-e-Faqeer (Volume 13) |
+| 39 | `khutbaat-e-faqeer-vol-19` | 286 | 370,495 | خطباتِ فقیر (جلد 19) / Khutbaat-e-Faqeer (Volume 19) |
+| 40 | `ta-ba-manzil-sirf-deewanay-gaye` | 297 | 377,694 | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step |
+| 41 | `ba-adab-ba-naseeb` | 318 | 380,463 | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate) |
+| 42 | `ahle-dil-vol-03` | 294 | 404,905 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 3) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3) |
+| 43 | `amal-se-zindagi-banti-hai` | 298 | 407,548 | عمل سے زندگی بنتی ہے / Amal se Zindagi Banti Hai (Life Is Built by Deeds) |
+| 44 | `khutbaat-e-faqeer-vol-05` | 301 | 409,828 | خطباتِ فقیر (جلد 5) / Khutbaat-e-Faqeer (Volume 5) |
+| 45 | `misali-izdewaji-zindagi` | 318 | 416,169 | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life |
+| 46 | `ahle-dil-vol-04` | 310 | 423,055 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4) |
+| 47 | `haya-aur-pakdamni` | 358 | 473,472 | حیا اور پاکدامنی / Haya aur Pakdamni |
+| 48 | `ahle-dil-vol-02` | 285 | 495,314 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2) |
+| 49 | `khawateen-ke-liye-tarbiyati-bayanaat` | 366 | 510,399 | خواتین کے لیے تربیتی بیانات / Khawateen ke Liye Tarbiyati Bayanaat |
+| 50 | `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` | 292 | 516,980 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 1) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1) |
+| 51 | `majalis-e-faqeer` | 771 | 814,845 | مجالسِ فقیر / Majalis-e-Faqeer |
 
-#### Batch 2 — Small-Medium Standalone & Love for Allah (10 books | 1,433 pages | 1,421 text pages | 1,904,863 chars)
-15. `shajra-tayyeba-naqshbandiyah` | lang=`ur` | 218 pages (218 text) | 153,963 chars | شجرہ طیبہ سلسلہ عالیہ نقشبندیہ / Shajra Tayyeba Silsilah Aaliyah Naqshbandiyah
-16. `zaad-e-haram` | lang=`ur` | 148 pages (148 text) | 154,926 chars | زادِ حرم / Zaad-e-Haram: Provisions of the Sacred Sanctuary
-17. `love-for-allah` | lang=`en` | 129 pages (121 text) | 160,117 chars | محبتِ الٰہی (انگریزی) / Love for Allah [NOTE: catalog.json lists ur, actual OCR text is English!]
-18. `qalb-e-saleem` | lang=`ur` | 60 pages (60 text) | 174,237 chars | قلبِ سلیم / Qalb-e-Saleem
-19. `muhabbat-e-ilahi` | lang=`ur` | 129 pages (129 text) | 177,560 chars | محبتِ الٰہی / Muhabbat-e-Ilahi (Love of Allah)
-20. `maut-ki-tayyari` | lang=`ur` | 81 pages (81 text) | 197,711 chars | موت کی تیاری / Maut ki Tayyari
-21. `ishq-e-rasool` | lang=`ur` | 177 pages (177 text) | 204,375 chars | عشقِ رسول ﷺ / Ishq-e-Rasool ﷺ (Love of the Messenger ﷺ)
-22. `misali-aurat` | lang=`ur` | 194 pages (192 text) | 221,038 chars | مثالی عورت / Misali Aurat (The Ideal Woman)
-23. `quran-majeed-ke-adbi-asrar-o-ramooz` | lang=`ur` | 212 pages (210 text) | 229,810 chars | قرآن مجید کے ادبی اسرار و رموز / Literary Secrets and Mysteries of the Holy Quran
-24. `zubdat-us-sulook` | lang=`ur` | 85 pages (85 text) | 231,126 chars | زبدۃ السلوک / Zubdat-us-Sulook
+Per-book removed front matter (already gone from the source, keep it recorded in the output):
 
-#### Batch 3 — Medium Volumes (10 books | 2,502 pages | 2,500 text pages | 2,862,064 chars)
-25. `gharaylu-jhagron-se-nijat` | lang=`ur` | 209 pages (209 text) | 265,982 chars | گھریلو جھگڑوں سے نجات / Deliverance from Domestic Disputes
-26. `khutbaat-e-faqeer-vol-32` | lang=`ur` | 225 pages (225 text) | 272,594 chars | خطباتِ فقیر (جلد 32) / Khutbaat-e-Faqeer (Volume 32)
-27. `khutbaat-e-faqeer-vol-40` | lang=`ur` | 252 pages (252 text) | 273,429 chars | خطباتِ فقیر (جلد 40) / Khutbaat-e-Faqeer (Volume 40)
-28. `khutbaat-e-faqeer-vol-08` | lang=`ur` | 255 pages (255 text) | 289,394 chars | خطباتِ فقیر (جلد 8) / Khutbaat-e-Faqeer (Volume 8)
-29. `khutbaat-e-faqeer-vol-43` | lang=`ur` | 258 pages (258 text) | 291,395 chars | خطباتِ فقیر (جلد 43) / Khutbaat-e-Faqeer (Volume 43)
-30. `khutbaat-e-faqeer-vol-33` | lang=`ur` | 244 pages (244 text) | 291,650 chars | خطباتِ فقیر (جلد 33) / Khutbaat-e-Faqeer (Volume 33)
-31. `umoor-e-khana-dari-mein-husn-e-intizam` | lang=`ur` | 268 pages (266 text) | 291,878 chars | امورِ خانہ داری میں حسنِ انتظام / Excellence of Management in Household Affairs
-32. `khutbaat-e-faqeer-vol-42` | lang=`ur` | 269 pages (269 text) | 293,184 chars | خطباتِ فقیر (جلد 42) / Khutbaat-e-Faqeer (Volume 42)
-33. `khutbaat-e-faqeer-vol-41` | lang=`ur` | 262 pages (262 text) | 293,797 chars | خطباتِ فقیر (جلد 41) / Khutbaat-e-Faqeer (Volume 41)
-34. `khutbaat-e-faqeer-vol-35` | lang=`ur` | 260 pages (260 text) | 298,761 chars | خطباتِ فقیر (جلد 35) / Khutbaat-e-Faqeer (Volume 35)
-
-#### Batch 4 — Medium Volumes (10 books | 2,520 pages | 2,519 text pages | 3,065,696 chars)
-35. `khutbaat-e-faqeer-vol-44` | lang=`ur` | 245 pages (245 text) | 299,874 chars | خطباتِ فقیر (جلد 44) / Khutbaat-e-Faqeer (Volume 44)
-36. `aulad-ki-tarbiyat-ke-sunehray-usool` | lang=`ur` | 222 pages (222 text) | 301,227 chars | اولاد کی تربیت کے سنہرے اصول / Aulad ki Tarbiyat ke Sunehray Usool (Golden Principles of Raising Children)
-37. `khutbaat-e-faqeer-vol-28` | lang=`ur` | 253 pages (253 text) | 301,896 chars | خطباتِ فقیر (جلد 28) / Khutbaat-e-Faqeer (Volume 28)
-38. `khutbaat-e-faqeer-vol-34` | lang=`ur` | 261 pages (261 text) | 302,916 chars | خطباتِ فقیر (جلد 34) / Khutbaat-e-Faqeer (Volume 34)
-39. `khutbaat-e-faqeer-vol-37` | lang=`ur` | 256 pages (256 text) | 308,303 chars | خطباتِ فقیر (جلد 37) / Khutbaat-e-Faqeer (Volume 37)
-40. `rahey-salamat-tumhari-nisbat` | lang=`ur` | 256 pages (256 text) | 308,622 chars | رہے سلامت تمہاری نسبت / Rahey Salamat Tumhari Nisbat
-41. `khutbaat-e-faqeer-vol-18` | lang=`ur` | 265 pages (264 text) | 308,856 chars | خطباتِ فقیر (جلد 18) / Khutbaat-e-Faqeer (Volume 18)
-42. `khutbaat-e-faqeer-vol-25` | lang=`ur` | 249 pages (249 text) | 310,840 chars | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25)
-43. `khutbaat-e-faqeer-vol-24` | lang=`ur` | 265 pages (265 text) | 311,003 chars | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24)
-44. `khutbaat-e-faqeer-vol-31` | lang=`ur` | 248 pages (248 text) | 312,159 chars | خطباتِ فقیر (جلد 31) / Khutbaat-e-Faqeer (Volume 31)
-
-#### Batch 5 — Medium Volumes (10 books | 2,547 pages | 2,547 text pages | 3,209,760 chars)
-45. `sukoon-e-khana` | lang=`ur` | 224 pages (224 text) | 312,206 chars | سکونِ خانہ / Sukoon-e-Khana (Peace in the Home)
-46. `khutbaat-e-faqeer-vol-39` | lang=`ur` | 273 pages (273 text) | 314,611 chars | خطباتِ فقیر (جلد 39) / Khutbaat-e-Faqeer (Volume 39)
-47. `khutbaat-e-faqeer-vol-03` | lang=`ur` | 241 pages (241 text) | 315,033 chars | خطباتِ فقیر (جلد 3) / Khutbaat-e-Faqeer (Volume 3)
-48. `khutbaat-e-faqeer-vol-23` | lang=`ur` | 257 pages (257 text) | 315,876 chars | خطباتِ فقیر (جلد 23) / Khutbaat-e-Faqeer (Volume 23)
-49. `khutbaat-e-faqeer-vol-30` | lang=`ur` | 261 pages (261 text) | 320,936 chars | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30)
-50. `khutbaat-e-faqeer-vol-21` | lang=`ur` | 257 pages (257 text) | 321,370 chars | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21)
-51. `khutbaat-e-faqeer-vol-06` | lang=`ur` | 257 pages (257 text) | 323,719 chars | خطباتِ فقیر (جلد 6) / Khutbaat-e-Faqeer (Volume 6)
-52. `khutbaat-e-faqeer-vol-04` | lang=`ur` | 241 pages (241 text) | 327,006 chars | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4)
-53. `soo-e-haram` | lang=`ur` | 256 pages (256 text) | 328,266 chars | سوئے حرم / Soo-e-Haram (Towards the Sanctuary)
-54. `khutbaat-e-faqeer-vol-36` | lang=`ur` | 280 pages (280 text) | 330,737 chars | خطباتِ فقیر (جلد 36) / Khutbaat-e-Faqeer (Volume 36)
-
-#### Batch 6 — Khutbaat & Standalone (10 books | 2,717 pages | 2,716 text pages | 3,352,387 chars)
-55. `khutbaat-e-faqeer-vol-01` | lang=`ur` | 265 pages (265 text) | 331,064 chars | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1)
-56. `khutbaat-e-faqeer-vol-38` | lang=`ur` | 275 pages (275 text) | 331,238 chars | خطباتِ فقیر (جلد 38) / Khutbaat-e-Faqeer (Volume 38)
-57. `khutbaat-e-faqeer-vol-20` | lang=`ur` | 273 pages (273 text) | 332,806 chars | خطباتِ فقیر (جلد 20) / Khutbaat-e-Faqeer (Volume 20)
-58. `khutbaat-e-faqeer-vol-16` | lang=`ur` | 273 pages (272 text) | 334,153 chars | خطباتِ فقیر (جلد 16) / Khutbaat-e-Faqeer (Volume 16)
-59. `khutbaat-e-faqeer-vol-09` | lang=`ur` | 279 pages (279 text) | 334,856 chars | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9)
-60. `khutbaat-e-faqeer-vol-17` | lang=`ur` | 281 pages (281 text) | 334,907 chars | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17)
-61. `khutbaat-e-faqeer-vol-29` | lang=`ur` | 277 pages (277 text) | 335,400 chars | خطباتِ فقیر (جلد 29) / Khutbaat-e-Faqeer (Volume 29)
-62. `khutbaat-e-faqeer-vol-27` | lang=`ur` | 256 pages (256 text) | 338,425 chars | خطباتِ فقیر (جلد 27) / Khutbaat-e-Faqeer (Volume 27)
-63. `muhlik-rohani-amraz` | lang=`ur` | 265 pages (265 text) | 339,534 chars | مہلک روحانی امراض / Muhlik Rohani Amraz
-64. `khutbaat-e-faqeer-vol-22` | lang=`ur` | 273 pages (273 text) | 340,004 chars | خطباتِ فقیر (جلد 22) / Khutbaat-e-Faqeer (Volume 22)
-
-#### Batch 7 — Khutbaat & Standalone (10 books | 2,691 pages | 2,690 text pages | 3,531,775 chars)
-65. `barakaat-e-ramzan` | lang=`ur` | 259 pages (259 text) | 341,061 chars | برکاتِ رمضان / Barakaat-e-Ramzan
-66. `khutbaat-e-faqeer-vol-10` | lang=`ur` | 281 pages (281 text) | 343,448 chars | خطباتِ فقیر (جلد 10) / Khutbaat-e-Faqeer (Volume 10)
-67. `khutbaat-e-faqeer-vol-26` | lang=`ur` | 273 pages (273 text) | 351,997 chars | خطباتِ فقیر (جلد 26) / Khutbaat-e-Faqeer (Volume 26)
-68. `namaz-ke-asraar-o-ramooz` | lang=`ur` | 295 pages (295 text) | 353,186 chars | نماز کے اسرار و رموز / Namaz ke Asraar-o-Ramooz
-69. `khutbaat-e-faqeer-vol-07` | lang=`ur` | 273 pages (273 text) | 354,850 chars | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7)
-70. `tasawwuf-o-sulook` | lang=`ur` | 242 pages (242 text) | 355,529 chars | تصوف و سلوک / Tasawwuf-o-Sulook
-71. `khutbaat-e-faqeer-vol-02` | lang=`ur` | 225 pages (225 text) | 356,325 chars | خطباتِ فقیر (جلد 2) / Khutbaat-e-Faqeer (Volume 2)
-72. `ashra-e-mubashira` | lang=`ur` | 289 pages (289 text) | 358,139 chars | عشرہ مبشرہ / Ashra-e-Mubashira
-73. `khutbaat-e-faqeer-vol-15` | lang=`ur` | 281 pages (280 text) | 358,588 chars | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15)
-74. `khutbaat-e-faqeer-vol-12` | lang=`ur` | 273 pages (273 text) | 358,652 chars | خطباتِ فقیر (جلد 12) / Khutbaat-e-Faqeer (Volume 12)
-
-#### Batch 8 — Khutbaat & Standalone (9 books | 2,652 pages | 2,652 text pages | 3,452,779 chars)
-75. `khutbaat-e-faqeer-vol-11` | lang=`ur` | 273 pages (273 text) | 363,378 chars | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11)
-76. `khutbaat-e-faqeer-vol-14` | lang=`ur` | 289 pages (289 text) | 364,714 chars | خطباتِ فقیر (جلد 14) / Khutbaat-e-Faqeer (Volume 14)
-77. `khutbaat-e-faqeer-vol-13` | lang=`ur` | 281 pages (281 text) | 369,160 chars | خطباتِ فقیر (جلد 13) / Khutbaat-e-Faqeer (Volume 13)
-78. `khutbaat-e-faqeer-vol-19` | lang=`ur` | 289 pages (289 text) | 371,388 chars | خطباتِ فقیر (جلد 19) / Khutbaat-e-Faqeer (Volume 19)
-79. `ta-ba-manzil-sirf-deewanay-gaye` | lang=`ur` | 298 pages (298 text) | 377,901 chars | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step
-80. `ba-adab-ba-naseeb` | lang=`ur` | 321 pages (321 text) | 381,596 chars | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)
-81. `ahle-dil-vol-03` | lang=`ur` | 295 pages (295 text) | 405,174 chars | اہلِ دل کے تڑپا دینے والے واقعات (جلد 3) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3)
-82. `amal-se-zindagi-banti-hai` | lang=`ur` | 301 pages (301 text) | 408,617 chars | عمل سے زندگی بنتی ہے / Amal se Zindagi Banti Hai (Life Is Built by Deeds)
-83. `khutbaat-e-faqeer-vol-05` | lang=`ur` | 305 pages (305 text) | 410,851 chars | خطباتِ فقیر (جلد 5) / Khutbaat-e-Faqeer (Volume 5)
-
-#### Batch 9 — Large Standalone & Ahl-e-Dil Series (6 books | 1,943 pages | 1,942 text pages | 2,839,885 chars)
-84. `misali-izdewaji-zindagi` | lang=`ur` | 321 pages (321 text) | 417,089 chars | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life
-85. `ahle-dil-vol-04` | lang=`ur` | 311 pages (310 text) | 423,327 chars | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)
-86. `haya-aur-pakdamni` | lang=`ur` | 360 pages (360 text) | 473,842 chars | حیا اور پاکدامنی / Haya aur Pakdamni
-87. `ahle-dil-vol-02` | lang=`ur` | 287 pages (287 text) | 495,906 chars | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2)
-88. `khawateen-ke-liye-tarbiyati-bayanaat` | lang=`ur` | 369 pages (369 text) | 511,616 chars | خواتین کے لیے تربیتی بیانات / Khawateen ke Liye Tarbiyati Bayanaat
-89. `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` | lang=`ur` | 295 pages (295 text) | 518,105 chars | اہلِ دل کے تڑپا دینے والے واقعات (جلد 1) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1)
-
-#### Batch 10 — Majalis-e-Faqeer & Final Master Packaging (1 book | 774 pages | 774 text pages | 815,215 chars)
-90. `majalis-e-faqeer` | lang=`ur` | 774 pages (774 text) | 815,215 chars | مجالسِ فقیر / Majalis-e-Faqeer
+- `khutbaat-e-faqeer-vol-18`: removed pages [1, 2, 3, 4] (kept 261 of 265)
+- `rahey-salamat-tumhari-nisbat`: removed pages [1] (kept 255 of 256)
+- `khutbaat-e-faqeer-vol-25`: removed pages [1, 2, 3] (kept 246 of 249)
+- `khutbaat-e-faqeer-vol-24`: removed pages [1, 2, 3] (kept 262 of 265)
+- `sukoon-e-khana`: removed pages [1, 2] (kept 222 of 224)
+- `khutbaat-e-faqeer-vol-31`: removed pages [1, 2] (kept 246 of 248)
+- `khutbaat-e-faqeer-vol-39`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `khutbaat-e-faqeer-vol-03`: removed pages [1, 2, 3, 4] (kept 237 of 241)
+- `khutbaat-e-faqeer-vol-23`: removed pages [1, 2, 3, 4] (kept 253 of 257)
+- `khutbaat-e-faqeer-vol-21`: removed pages [1, 2, 3] (kept 254 of 257)
+- `khutbaat-e-faqeer-vol-30`: removed pages [1] (kept 260 of 261)
+- `khutbaat-e-faqeer-vol-06`: removed pages [1, 2, 3, 4] (kept 253 of 257)
+- `khutbaat-e-faqeer-vol-04`: removed pages [1, 2, 3, 4] (kept 237 of 241)
+- `soo-e-haram`: removed pages [1, 2, 3] (kept 253 of 256)
+- `khutbaat-e-faqeer-vol-01`: removed pages [1, 2, 3, 4] (kept 261 of 265)
+- `khutbaat-e-faqeer-vol-38`: removed pages [1, 2, 3] (kept 272 of 275)
+- `khutbaat-e-faqeer-vol-36`: removed pages [1, 2] (kept 278 of 280)
+- `khutbaat-e-faqeer-vol-20`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `khutbaat-e-faqeer-vol-16`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `khutbaat-e-faqeer-vol-09`: removed pages [1, 2, 3, 4] (kept 275 of 279)
+- `khutbaat-e-faqeer-vol-17`: removed pages [1, 2, 3, 4] (kept 277 of 281)
+- `khutbaat-e-faqeer-vol-29`: removed pages [1] (kept 276 of 277)
+- `khutbaat-e-faqeer-vol-27`: removed pages [1, 2] (kept 254 of 256)
+- `muhlik-rohani-amraz`: removed pages [1, 2, 3, 4] (kept 261 of 265)
+- `khutbaat-e-faqeer-vol-22`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `barakaat-e-ramzan`: removed pages [1] (kept 258 of 259)
+- `khutbaat-e-faqeer-vol-10`: removed pages [1, 2, 3, 4] (kept 277 of 281)
+- `khutbaat-e-faqeer-vol-26`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `namaz-ke-asraar-o-ramooz`: removed pages [1] (kept 294 of 295)
+- `khutbaat-e-faqeer-vol-07`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `tasawwuf-o-sulook`: removed pages [1, 2, 3] (kept 239 of 242)
+- `khutbaat-e-faqeer-vol-02`: removed pages [1, 2, 3, 4] (kept 221 of 225)
+- `khutbaat-e-faqeer-vol-12`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `khutbaat-e-faqeer-vol-15`: removed pages [1, 2, 3, 4] (kept 277 of 281)
+- `ashra-e-mubashira`: removed pages [1, 2] (kept 287 of 289)
+- `khutbaat-e-faqeer-vol-11`: removed pages [1, 2, 3, 4] (kept 269 of 273)
+- `khutbaat-e-faqeer-vol-14`: removed pages [1, 2, 3, 4] (kept 285 of 289)
+- `khutbaat-e-faqeer-vol-13`: removed pages [1, 2, 3, 4] (kept 277 of 281)
+- `khutbaat-e-faqeer-vol-19`: removed pages [1, 2, 3] (kept 286 of 289)
+- `ta-ba-manzil-sirf-deewanay-gaye`: removed pages [1] (kept 297 of 298)
+- `ba-adab-ba-naseeb`: removed pages [1, 2, 3] (kept 318 of 321)
+- `ahle-dil-vol-03`: removed pages [1] (kept 294 of 295)
+- `amal-se-zindagi-banti-hai`: removed pages [1, 2, 3] (kept 298 of 301)
+- `khutbaat-e-faqeer-vol-05`: removed pages [1, 2, 3, 4] (kept 301 of 305)
+- `misali-izdewaji-zindagi`: removed pages [1, 2, 3] (kept 318 of 321)
+- `ahle-dil-vol-04`: removed pages [1] (kept 310 of 311)
+- `haya-aur-pakdamni`: removed pages [1, 2] (kept 358 of 360)
+- `ahle-dil-vol-02`: removed pages [1, 2] (kept 285 of 287)
+- `khawateen-ke-liye-tarbiyati-bayanaat`: removed pages [1, 2, 3] (kept 366 of 369)
+- `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01`: removed pages [1, 2, 3] (kept 292 of 295)
+- `majalis-e-faqeer`: removed pages [1, 2, 3] (kept 771 of 774)
 
 ---
 
-### 4. EXACT OUTPUT JSON SCHEMAS (DROP-IN READY FOR `PeerZulfiqarSB`)
-
-#### A. Per-Book 4-Language JSON (`books/<slug>/matan_4lang.json`)
+### 4. EXACT OUTPUT JSON SCHEMA (per book: `books/<slug>/matan_4lang.json`)
 ```json
 {
-  "schema_version": "1.0",
-  "slug": "sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat",
+  "schema_version": "2.0",
+  "slug": "khutbaat-e-faqeer-vol-18",
   "source_language": "ur",
+  "source": "maktaba_clean (text-only, copyright pages removed)",
   "languages": ["ur", "en", "ar", "roman_ur"],
-  "title_urdu": "سنت نبوی صلی اللہ علیہ وسلم اور جدید سائنسی انکشافات",
-  "title_english": "Sunnat-e-Nabvi ﷺ and Modern Scientific Discoveries",
-  "title_arabic": "السنة النبوية صلى الله عليه وسلم والاكتشافات العلمية الحديثة",
-  "title_roman_urdu": "Sunnat-e-Nabvi aur Jadeed Sciencey Inkishafaat",
+  "title_urdu": "...", "title_english": "...", "title_arabic": "...", "title_roman_urdu": "...",
   "author_urdu": "حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ",
   "author_english": "Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)",
   "author_arabic": "حضرة مولانا بير ذو الفقار أحمد النقشبندي رحمه الله تعالى",
   "author_roman_urdu": "Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi Rahmatullahi Alayh",
-  "category": "Tasawwuf & Islah",
-  "page_count": 26,
-  "text_pages_count": 26,
-  "generated_at": "2027-01-01T12:00:00Z",
-  "char_counts": {
-    "ur": 34965,
-    "en": 0,
-    "ar": 0,
-    "roman_ur": 0
-  },
+  "category": "...",
+  "page_count": 261,
+  "source_page_count": 265,
+  "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},
+  "text_pages_count": 261,
+  "generated_at": "2027-01-02T12:00:00Z",
+  "char_counts": {"ur": 0, "en": 0, "ar": 0, "roman_ur": 0},
   "pages": [
-    {
-      "page_number": 1,
-      "printed_page": null,
-      "is_blank": false,
-      "source_lang": "ur",
-      "text_ur": "...",
-      "text_en": "...",
-      "text_ar": "...",
-      "text_roman_ur": "..."
-    }
+    {"page_number": 5, "printed_page": 1, "is_blank": false, "source_lang": "ur",
+     "text_ur": "...", "text_en": "...", "text_ar": "...", "text_roman_ur": "..."}
   ]
 }
 ```
-*(Update `char_counts` with the exact computed character totals for every language.)*
+Page numbers and `page_count` MUST match the clean source exactly (gaps from removed front
+matter are preserved, never renumbered). Compute `char_counts` from the final strings.
 
-#### B. Final App-Ready Per-Language Gzip Bundles (`bundles/`) — Build Once 90/90 Complete
-Exact drop-in match for `PeerZulfiqarSB`'s existing `maktaba/matan_index.json.gz` schema (`{"v": 1, "books": {"<slug>": [page1_text, page2_text, ...]}}`):
-- `bundles/matan_index_ur.json.gz` (`{"v": 1, "lang": "ur", "books": { ... }}`)
-- `bundles/matan_index_en.json.gz` (`{"v": 1, "lang": "en", "books": { ... }}`)
-- `bundles/matan_index_ar.json.gz` (`{"v": 1, "lang": "ar", "books": { ... }}`)
-- `bundles/matan_index_roman_ur.json.gz` (`{"v": 1, "lang": "roman_ur", "books": { ... }}`)
-- `bundles/matan_4lang_catalog.json` (summary manifest: all 90 books, `slug`, `source_language`, `page_count`, `text_pages_count`, `char_counts` for all 4 langs, `sha256` of `matan_4lang.json`, `audit_status`, `completed_at`, total counts, gzip byte sizes)
-- `bundles/peerzulfiqarsb_matan_4lang_part1.zip`, `part2.zip`, ... (`ZIP_DEFLATED`, split cleanly by complete books into **<=250 MB parts** so every Google Drive upload succeeds cleanly without timeouts; contains all 90 `books/<slug>/matan_4lang.json` files + `matan_4lang_catalog.json` + all 4 `matan_index_*.json.gz` bundles + `COMPLETION_REPORT.md`).
-
-#### C. Live Progress State File (`progress.json` on Google Drive)
-```json
-{
-  "project": "Maktaba PeerZulfiqarSB 4-Language Matan",
-  "repo": "https://github.com/yasinULLAH/PeerZulfiqarSB",
-  "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "run-20270101-120000-a1b2",
-    "started_at": "2027-01-01T12:00:00Z",
-    "last_heartbeat": "2027-01-01T12:15:00Z",
-    "current_slug": "sunnat-e-nabvi-aur-jadeed-sciencey-inkishafaat",
-    "status": "RUNNING"
-  },
-  "total_books": 90,
-  "completed_books_count": 0,
-  "total_pages": 20546,
-  "completed_pages_count": 0,
-  "last_updated": "2027-01-01T12:00:00Z",
-  "run_count": 1,
-  "completed_books": [],
-  "in_progress_book": {
-    "slug": null,
-    "page_count": 0,
-    "completed_chunks": [],
-    "missing_pages": []
-  },
-  "books_status": {},
-  "history": []
-}
-```
-Update `progress.json` AND `PROGRESS_DASHBOARD.md` on Google Drive after:
-- Every completed chunk (for books >=150 pages)
-- Every completed & audited book
-- The end of every run (even if partially complete)
+Final bundles (only once every book above is complete), in `bundles_clean/`:
+- `matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,
+  `matan_index_roman_ur.json.gz` -> `{"v": 1, "lang": "<lang>", "books": {"<slug>": {"<page_number>": "text"}}}`
+  (object keyed by the ORIGINAL page numbers, so the app can align with removed front matter)
+- `matan_4lang_catalog.json` (all books: slug, page_count, source_page_count, removed_pages,
+  char_counts for 4 languages, sha256 of matan_4lang.json, audit_status, completed_at)
+- `peerzulfiqarsb_clean_4lang_partN.zip` (ZIP_DEFLATED, <=250 MB per part)
+- `COMPLETION_REPORT_CLEAN.md` (Book | Pages | Kept | Removed | UR/EN/AR/Roman chars | Audit | SHA256)
 
 ---
 
 ### 5. PARALLEL EXECUTION & CHECKPOINT PIPELINE (FOLLOW EXACTLY)
+1. **Sync state:** read `progress_clean.json` + scan Drive `books/` and `checkpoints/`; adopt every
+   finished book/chunk you find. Check the heartbeat lock first (Section 0).
+2. **Fetch only what you need:** `maktaba_clean/index.json` once per run, then
+   `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json` for the books in flight. Never download page images.
+3. **Translate with 10 saturated subagents**, biggest safe chunk per worker, 3-language output,
+   one unique file per worker (`work/chunks/<slug>/chunk_<start>_<end>.json`), then merge
+   `text_ur` + `printed_page` + `is_blank` + `source_lang` from the clean JSON in Python.
+4. **Validate every chunk immediately** (retry only flagged pages, never whole chunks):
+   valid UTF-8 JSON; every expected page number present; no empty translation on a non-blank
+   page; length ratio >= 35% of source chars (except pages that are mostly verbatim Arabic);
+   0 `\ufffd`; 0 Devanagari; 0 code fences. Upload the chunk to Drive and refresh the heartbeat.
+5. **Assemble & audit each book:** merge chunks in page order, assert missing_pages == 0,
+   duplicate_pages == 0, exact page-count match with the clean source, honorific compliance,
+   then write `books/<slug>/matan_4lang.json` (UTF-8, `ensure_ascii=False`, compact separators)
+   and upload it immediately. Update `progress_clean.json` + `PROGRESS_DASHBOARD_CLEAN.md`.
+6. **Progress report every ~40 minutes** (books/pages done, current book, pace, ETA, Drive sync
+   confirmation) - then keep working without asking permission.
+7. **Finish:** build the bundles above, verify every gzip contains all books and the exact page
+   totals, upload everything, set `overall_status = "COMPLETE"` and `active_run = null`, post
+   the verification table and the Drive folder link.
+8. **Graceful exit before completion:** flush finished chunks, upload, set `active_run: null`,
+   record the exact resume point (slug + next page number), post a short run summary.
 
-1. **Sync State from Google Drive (Start of Every Run):**
-   - Download `progress.json` from `Maktaba PeerZulfiqarSB - 4-Language Matan Progress` on Google Drive (or initialize it on Run 1).
-   - Check the `active_run` heartbeat lock from Section 0 first.
-   - Check which books are already in `completed_books` (AND verify their `books/<slug>/matan_4lang.json` file exists on Drive; if a completed book file exists on Drive even though `progress.json` missed recording it during an abrupt stop, adopt it as complete!).
-   - If `in_progress_book.slug` is set (or any `checkpoints/<slug>/chunk_*.json` files exist on Drive), download all valid existing chunk files for that slug so you skip already-finished page ranges and resume on the exact missing pages only!
+---
 
-2. **Fetch Only Needed Source `book.json` Files from GitHub:**
-   - Download `catalog.json` once per run (and `toc_index.json` only if needed for chapter-title alignment on the current books — it is 14.23 MB).
-   - Download `books/<slug>/book.json` for the current book(s) being processed.
+### 6. ACCOUNT SPLIT (FOR 4 PARALLEL GEMINI ACCOUNTS)
+Each account runs this same prompt but handles only its own list. Accounts never overlap.
 
-3. **Dynamic Max-Chunk Translation Using 10 Parallel Subagents (Utmost Speed + Accuracy):**
-   - **Auto-calculate the BIGGEST safe chunk size per book** from actual character density per page and your model's safe single-turn output token capacity (always size dynamically — give each of the 10 agents as large a chunk as possible that finishes cleanly in ONE turn with zero JSON truncation, e.g., ~20–45 pages or ~40k–80k source chars per chunk; if any chunk truncates or hits a limit, immediately split just that chunk in half and continue without stalling the other 9 workers).
-   - **Keep all 10 workers 100% saturated** across consecutive unfinished books (`invoke_subagent`, then immediately reuse each completed worker via `send_message`). Never leave workers idle waiting for a single book to finish when another book has ready chunks.
-   - **NEVER waste output tokens echoing the source language:** Instruct workers to emit **ONLY the 3 missing translated languages** per page (`page_number` + `text_en`, `text_ar`, `text_roman_ur` for Urdu books; `page_number` + `text_ur`, `text_ar`, `text_roman_ur` for `love-for-allah`). Merge the exact verbatim source text (`text_ur` or `text_en`), `printed_page`, `is_blank`, and `source_lang` deterministically from `book.json` using Python!
-   - Each worker writes ONLY to its own unique UTF-8 JSON file (`work/chunks/<slug>/chunk_<start>_<end>.json`) — NEVER share a file between two workers.
-   - For exceptionally dense single pages (e.g., >25,000 chars), handle that page in its own dedicated call so nothing is ever truncated.
-   - **Immediately validate each returned chunk in Python (and retry ONLY flagged pages, never the whole chunk):**
-     - Valid UTF-8 JSON parse
-     - Every expected `page_number` in chunk present
-     - Every non-blank page has non-empty `text_ur`, `text_en`, `text_ar`, and `text_roman_ur` (after merging source verbatim)
-     - Sanity length ratio check (no suspiciously truncated summary: flag & re-translate ONLY the specific non-blank page(s) whose translation is `< 35%` of source character length unless the page is mostly pure Arabic quotes copied verbatim!)
-     - `0` `\ufffd`, `0` Devanagari (`\u0900-\u097F`), `0` markdown code fences (```` ``` ````)
-     - Upload valid chunk immediately to Google Drive under `checkpoints/<slug>/` for books >=150 pages and refresh `active_run.last_heartbeat` inside `progress.json`.
+#### Account 1 - 12 books | 3,688 pages | 4,621,229 chars
+- `khutbaat-e-faqeer-vol-24` (262p)
+- `khutbaat-e-faqeer-vol-03` (237p)
+- `khutbaat-e-faqeer-vol-06` (253p)
+- `khutbaat-e-faqeer-vol-38` (272p)
+- `khutbaat-e-faqeer-vol-09` (275p)
+- `muhlik-rohani-amraz` (261p)
+- `khutbaat-e-faqeer-vol-26` (269p)
+- `khutbaat-e-faqeer-vol-02` (221p)
+- `khutbaat-e-faqeer-vol-11` (269p)
+- `ta-ba-manzil-sirf-deewanay-gaye` (297p)
+- `khutbaat-e-faqeer-vol-05` (301p)
+- `majalis-e-faqeer` (771p)
 
-4. **Assemble & Audit Each Completed Book:**
-   - Run a Python validation script to merge all chunks for `<slug>` in ascending `page_number` order (1..`page_count`).
-   - Assert ALL hard thresholds:
-     - `missing_pages == 0`
-     - `duplicate_pages == 0`
-     - `empty_translation_on_non_blank_page == 0`
-     - `invalid_json_files == 0`
-     - `ufffd_count == 0`
-     - `devanagari_count == 0`
-     - `code_fences_count == 0`
-     - `exact_page_count_match == True`
-     - Author honorific check in metadata & newly generated translations (`مدظلہ` / `دامت برکاتہم` / `Maddazilluhu` / `Damat Barakatuhum` NOT applied to Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi)
-   - Write final `books/<slug>/matan_4lang.json` (UTF-8, `ensure_ascii=False`, compact JSON `separators=(',',':')` to save space across 90 books).
-   - **Immediately upload `books/<slug>/matan_4lang.json` to Google Drive**, add `<slug>` to `completed_books` in `progress.json`, clear `in_progress_book`, refresh `active_run.last_heartbeat`, update `PROGRESS_DASHBOARD.md`, and push both updated status files to Google Drive!
+#### Account 2 - 13 books | 3,552 pages | 4,696,949 chars
+- `rahey-salamat-tumhari-nisbat` (255p)
+- `khutbaat-e-faqeer-vol-31` (246p)
+- `khutbaat-e-faqeer-vol-30` (260p)
+- `khutbaat-e-faqeer-vol-04` (237p)
+- `khutbaat-e-faqeer-vol-16` (269p)
+- `khutbaat-e-faqeer-vol-17` (277p)
+- `khutbaat-e-faqeer-vol-10` (277p)
+- `khutbaat-e-faqeer-vol-07` (269p)
+- `khutbaat-e-faqeer-vol-15` (277p)
+- `khutbaat-e-faqeer-vol-13` (277p)
+- `amal-se-zindagi-banti-hai` (298p)
+- `misali-izdewaji-zindagi` (318p)
+- `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` (292p)
 
-5. **40-Minute Progress & ETA Update (DO NOT STOP WORK):**
-   - While running, post a short, clear progress report every ~40 minutes showing:
-     - Books done / 90 (`%`), pages done / 20,546 (`%`), current book & chunk
-     - Elapsed time, pace (pages/min or books/hr), realistic ETA
-     - Confirmation that completed books/chunks are already synced to Google Drive
-   - Immediately continue working after posting — do NOT pause or ask permission.
+#### Account 3 - 13 books | 3,562 pages | 4,697,921 chars
+- `khutbaat-e-faqeer-vol-18` (261p)
+- `sukoon-e-khana` (222p)
+- `khutbaat-e-faqeer-vol-21` (254p)
+- `soo-e-haram` (253p)
+- `khutbaat-e-faqeer-vol-36` (278p)
+- `khutbaat-e-faqeer-vol-27` (254p)
+- `barakaat-e-ramzan` (258p)
+- `tasawwuf-o-sulook` (239p)
+- `ashra-e-mubashira` (287p)
+- `khutbaat-e-faqeer-vol-19` (286p)
+- `ahle-dil-vol-03` (294p)
+- `ahle-dil-vol-04` (310p)
+- `khawateen-ke-liye-tarbiyati-bayanaat` (366p)
 
-6. **Final Packaging & Full Google Drive Verification (ONLY When 90/90 Books Are Complete):**
-   - Download/gather all 90 verified `books/<slug>/matan_4lang.json` files.
-   - Build:
-     - `bundles/matan_index_ur.json.gz`
-     - `bundles/matan_index_en.json.gz`
-     - `bundles/matan_index_ar.json.gz`
-     - `bundles/matan_index_roman_ur.json.gz`
-     - `bundles/matan_4lang_catalog.json`
-     - `bundles/peerzulfiqarsb_matan_4lang_partN.zip` (split cleanly <=250 MB per ZIP)
-     - `COMPLETION_REPORT.md` (full table: Book | Source Lang | Pages | Text Pages | UR Chars | EN Chars | AR Chars | Roman UR Chars | Audit Status | SHA256)
-   - Verify EVERY gzip bundle decompresses cleanly with all 90 books and exact page counts summing to `20,546`.
-   - Upload ALL final files to Google Drive inside `Maktaba PeerZulfiqarSB - 4-Language Matan Progress/bundles/` (plus `COMPLETION_REPORT.md` at folder root).
-   - Verify that 100% of local files (90 per-book JSONs + 4 gzip bundles + catalog JSON + all ZIP parts + `progress.json` + `PROGRESS_DASHBOARD.md` + `COMPLETION_REPORT.md`) exist in Google Drive with non-zero matching sizes.
-   - If any upload fails due to size/timeout, split cleanly and upload each part until 100% verified.
-   - Set `overall_status = "COMPLETE"` and `active_run = null` in `progress.json` and save final `progress.json` + `PROGRESS_DASHBOARD.md` to Google Drive.
-   - Share the Google Drive folder link, display summary verification table, call `google:show_file` on smaller deliverables that fit chat limits, and clearly state:
-     **`100% COMPLETE — All 90/90 books (20,546/20,546 pages) in 4 languages are audited and uploaded to Google Drive. You may now pause or delete this scheduled task.`**
+#### Account 4 - 13 books | 3,652 pages | 4,698,070 chars
+- `khutbaat-e-faqeer-vol-25` (246p)
+- `khutbaat-e-faqeer-vol-39` (269p)
+- `khutbaat-e-faqeer-vol-23` (253p)
+- `khutbaat-e-faqeer-vol-01` (261p)
+- `khutbaat-e-faqeer-vol-20` (269p)
+- `khutbaat-e-faqeer-vol-29` (276p)
+- `khutbaat-e-faqeer-vol-22` (269p)
+- `namaz-ke-asraar-o-ramooz` (294p)
+- `khutbaat-e-faqeer-vol-12` (269p)
+- `khutbaat-e-faqeer-vol-14` (285p)
+- `ba-adab-ba-naseeb` (318p)
+- `haya-aur-pakdamni` (358p)
+- `ahle-dil-vol-02` (285p)
 
-7. **Clean Graceful Exit (If Session Time/Resource Limit Nears Before 90/90):**
-   - Finish in-flight chunk writes, validate them, upload every completed chunk & book to Google Drive.
-   - Update `progress.json` (`overall_status: "IN_PROGRESS"`, `active_run: null`, exact `completed_books`, `in_progress_book.completed_chunks`, run timestamp) and `PROGRESS_DASHBOARD.md` on Google Drive.
-   - Post a short run summary with:
-     - Books completed this run & cumulative (`X / 90`)
-     - Pages completed this run & cumulative (`Y / 20,546`, `%`)
-     - Exact next resume point (`<slug>`, page `<N>`)
-     - Google Drive folder link confirming everything is auto-saved for you and for the next scheduled run.
+================================================================================
+Generated from maktaba_clean/index.json on 2027-01-02.
 ================================================================================

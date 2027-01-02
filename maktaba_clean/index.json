@@ -1,0 +1,823 @@
+{
+  "schema_version": "2.0-text-only",
+  "generated_at": "2027-01-02T10:12:14Z",
+  "book_count": 51,
+  "books": [
+    {
+      "slug": "ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01",
+      "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 1)",
+      "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1)",
+      "language": "ur",
+      "page_count": 292,
+      "source_page_count": 295,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 516980,
+      "json": "books/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01.json",
+      "text": "books/ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01/full_text.txt"
+    },
+    {
+      "slug": "ahle-dil-vol-02",
+      "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 2)",
+      "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2)",
+      "language": "ur",
+      "page_count": 285,
+      "source_page_count": 287,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 495314,
+      "json": "books/ahle-dil-vol-02/ahle-dil-vol-02.json",
+      "text": "books/ahle-dil-vol-02/full_text.txt"
+    },
+    {
+      "slug": "ahle-dil-vol-03",
+      "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 3)",
+      "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3)",
+      "language": "ur",
+      "page_count": 294,
+      "source_page_count": 295,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 404905,
+      "json": "books/ahle-dil-vol-03/ahle-dil-vol-03.json",
+      "text": "books/ahle-dil-vol-03/full_text.txt"
+    },
+    {
+      "slug": "ahle-dil-vol-04",
+      "title_urdu": "اہلِ دل کے تڑپا دینے والے واقعات (جلد 4)",
+      "title_english": "Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)",
+      "language": "ur",
+      "page_count": 310,
+      "source_page_count": 311,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 423055,
+      "json": "books/ahle-dil-vol-04/ahle-dil-vol-04.json",
+      "text": "books/ahle-dil-vol-04/full_text.txt"
+    },
+    {
+      "slug": "amal-se-zindagi-banti-hai",
+      "title_urdu": "عمل سے زندگی بنتی ہے",
+      "title_english": "Amal se Zindagi Banti Hai (Life Is Built by Deeds)",
+      "language": "ur",
+      "page_count": 298,
+      "source_page_count": 301,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 407548,
+      "json": "books/amal-se-zindagi-banti-hai/amal-se-zindagi-banti-hai.json",
+      "text": "books/amal-se-zindagi-banti-hai/full_text.txt"
+    },
+    {
+      "slug": "ashra-e-mubashira",
+      "title_urdu": "عشرہ مبشرہ",
+      "title_english": "Ashra-e-Mubashira",
+      "language": "ur",
+      "page_count": 287,
+      "source_page_count": 289,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 357747,
+      "json": "books/ashra-e-mubashira/ashra-e-mubashira.json",
+      "text": "books/ashra-e-mubashira/full_text.txt"
+    },
+    {
+      "slug": "ba-adab-ba-naseeb",
+      "title_urdu": "با ادب با نصیب",
+      "title_english": "Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)",
+      "language": "ur",
+      "page_count": 318,
+      "source_page_count": 321,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 380463,
+      "json": "books/ba-adab-ba-naseeb/ba-adab-ba-naseeb.json",
+      "text": "books/ba-adab-ba-naseeb/full_text.txt"
+    },
+    {
+      "slug": "barakaat-e-ramzan",
+      "title_urdu": "برکاتِ رمضان",
+      "title_english": "Barakaat-e-Ramzan",
+      "language": "ur",
+      "page_count": 258,
+      "source_page_count": 259,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 340896,
+      "json": "books/barakaat-e-ramzan/barakaat-e-ramzan.json",
+      "text": "books/barakaat-e-ramzan/full_text.txt"
+    },
+    {
+      "slug": "haya-aur-pakdamni",
+      "title_urdu": "حیا اور پاکدامنی",
+      "title_english": "Haya aur Pakdamni",
+      "language": "ur",
+      "page_count": 358,
+      "source_page_count": 360,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 473472,
+      "json": "books/haya-aur-pakdamni/haya-aur-pakdamni.json",
+      "text": "books/haya-aur-pakdamni/full_text.txt"
+    },
+    {
+      "slug": "khawateen-ke-liye-tarbiyati-bayanaat",
+      "title_urdu": "خواتین کے لیے تربیتی بیانات",
+      "title_english": "Khawateen ke Liye Tarbiyati Bayanaat",
+      "language": "ur",
+      "page_count": 366,
+      "source_page_count": 369,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 510399,
+      "json": "books/khawateen-ke-liye-tarbiyati-bayanaat/khawateen-ke-liye-tarbiyati-bayanaat.json",
+      "text": "books/khawateen-ke-liye-tarbiyati-bayanaat/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-01",
+      "title_urdu": "خطباتِ فقیر (جلد 1)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 1)",
+      "language": "ur",
+      "page_count": 261,
+      "source_page_count": 265,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 329831,
+      "json": "books/khutbaat-e-faqeer-vol-01/khutbaat-e-faqeer-vol-01.json",
+      "text": "books/khutbaat-e-faqeer-vol-01/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-02",
+      "title_urdu": "خطباتِ فقیر (جلد 2)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 2)",
+      "language": "ur",
+      "page_count": 221,
+      "source_page_count": 225,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 355233,
+      "json": "books/khutbaat-e-faqeer-vol-02/khutbaat-e-faqeer-vol-02.json",
+      "text": "books/khutbaat-e-faqeer-vol-02/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-03",
+      "title_urdu": "خطباتِ فقیر (جلد 3)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 3)",
+      "language": "ur",
+      "page_count": 237,
+      "source_page_count": 241,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 313936,
+      "json": "books/khutbaat-e-faqeer-vol-03/khutbaat-e-faqeer-vol-03.json",
+      "text": "books/khutbaat-e-faqeer-vol-03/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-04",
+      "title_urdu": "خطباتِ فقیر (جلد 4)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 4)",
+      "language": "ur",
+      "page_count": 237,
+      "source_page_count": 241,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 325818,
+      "json": "books/khutbaat-e-faqeer-vol-04/khutbaat-e-faqeer-vol-04.json",
+      "text": "books/khutbaat-e-faqeer-vol-04/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-05",
+      "title_urdu": "خطباتِ فقیر (جلد 5)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 5)",
+      "language": "ur",
+      "page_count": 301,
+      "source_page_count": 305,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 409828,
+      "json": "books/khutbaat-e-faqeer-vol-05/khutbaat-e-faqeer-vol-05.json",
+      "text": "books/khutbaat-e-faqeer-vol-05/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-06",
+      "title_urdu": "خطباتِ فقیر (جلد 6)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 6)",
+      "language": "ur",
+      "page_count": 253,
+      "source_page_count": 257,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 322908,
+      "json": "books/khutbaat-e-faqeer-vol-06/khutbaat-e-faqeer-vol-06.json",
+      "text": "books/khutbaat-e-faqeer-vol-06/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-07",
+      "title_urdu": "خطباتِ فقیر (جلد 7)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 7)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 354072,
+      "json": "books/khutbaat-e-faqeer-vol-07/khutbaat-e-faqeer-vol-07.json",
+      "text": "books/khutbaat-e-faqeer-vol-07/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-09",
+      "title_urdu": "خطباتِ فقیر (جلد 9)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 9)",
+      "language": "ur",
+      "page_count": 275,
+      "source_page_count": 279,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 333971,
+      "json": "books/khutbaat-e-faqeer-vol-09/khutbaat-e-faqeer-vol-09.json",
+      "text": "books/khutbaat-e-faqeer-vol-09/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-10",
+      "title_urdu": "خطباتِ فقیر (جلد 10)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 10)",
+      "language": "ur",
+      "page_count": 277,
+      "source_page_count": 281,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 342515,
+      "json": "books/khutbaat-e-faqeer-vol-10/khutbaat-e-faqeer-vol-10.json",
+      "text": "books/khutbaat-e-faqeer-vol-10/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-11",
+      "title_urdu": "خطباتِ فقیر (جلد 11)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 11)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 362443,
+      "json": "books/khutbaat-e-faqeer-vol-11/khutbaat-e-faqeer-vol-11.json",
+      "text": "books/khutbaat-e-faqeer-vol-11/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-12",
+      "title_urdu": "خطباتِ فقیر (جلد 12)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 12)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 357695,
+      "json": "books/khutbaat-e-faqeer-vol-12/khutbaat-e-faqeer-vol-12.json",
+      "text": "books/khutbaat-e-faqeer-vol-12/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-13",
+      "title_urdu": "خطباتِ فقیر (جلد 13)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 13)",
+      "language": "ur",
+      "page_count": 277,
+      "source_page_count": 281,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 368247,
+      "json": "books/khutbaat-e-faqeer-vol-13/khutbaat-e-faqeer-vol-13.json",
+      "text": "books/khutbaat-e-faqeer-vol-13/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-14",
+      "title_urdu": "خطباتِ فقیر (جلد 14)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 14)",
+      "language": "ur",
+      "page_count": 285,
+      "source_page_count": 289,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 363805,
+      "json": "books/khutbaat-e-faqeer-vol-14/khutbaat-e-faqeer-vol-14.json",
+      "text": "books/khutbaat-e-faqeer-vol-14/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-15",
+      "title_urdu": "خطباتِ فقیر (جلد 15)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 15)",
+      "language": "ur",
+      "page_count": 277,
+      "source_page_count": 281,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 357734,
+      "json": "books/khutbaat-e-faqeer-vol-15/khutbaat-e-faqeer-vol-15.json",
+      "text": "books/khutbaat-e-faqeer-vol-15/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-16",
+      "title_urdu": "خطباتِ فقیر (جلد 16)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 16)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 333258,
+      "json": "books/khutbaat-e-faqeer-vol-16/khutbaat-e-faqeer-vol-16.json",
+      "text": "books/khutbaat-e-faqeer-vol-16/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-17",
+      "title_urdu": "خطباتِ فقیر (جلد 17)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 17)",
+      "language": "ur",
+      "page_count": 277,
+      "source_page_count": 281,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 334054,
+      "json": "books/khutbaat-e-faqeer-vol-17/khutbaat-e-faqeer-vol-17.json",
+      "text": "books/khutbaat-e-faqeer-vol-17/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-18",
+      "title_urdu": "خطباتِ فقیر (جلد 18)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 18)",
+      "language": "ur",
+      "page_count": 261,
+      "source_page_count": 265,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 307995,
+      "json": "books/khutbaat-e-faqeer-vol-18/khutbaat-e-faqeer-vol-18.json",
+      "text": "books/khutbaat-e-faqeer-vol-18/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-19",
+      "title_urdu": "خطباتِ فقیر (جلد 19)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 19)",
+      "language": "ur",
+      "page_count": 286,
+      "source_page_count": 289,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 370495,
+      "json": "books/khutbaat-e-faqeer-vol-19/khutbaat-e-faqeer-vol-19.json",
+      "text": "books/khutbaat-e-faqeer-vol-19/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-20",
+      "title_urdu": "خطباتِ فقیر (جلد 20)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 20)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 331891,
+      "json": "books/khutbaat-e-faqeer-vol-20/khutbaat-e-faqeer-vol-20.json",
+      "text": "books/khutbaat-e-faqeer-vol-20/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-21",
+      "title_urdu": "خطباتِ فقیر (جلد 21)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 21)",
+      "language": "ur",
+      "page_count": 254,
+      "source_page_count": 257,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 320418,
+      "json": "books/khutbaat-e-faqeer-vol-21/khutbaat-e-faqeer-vol-21.json",
+      "text": "books/khutbaat-e-faqeer-vol-21/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-22",
+      "title_urdu": "خطباتِ فقیر (جلد 22)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 22)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 339117,
+      "json": "books/khutbaat-e-faqeer-vol-22/khutbaat-e-faqeer-vol-22.json",
+      "text": "books/khutbaat-e-faqeer-vol-22/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-23",
+      "title_urdu": "خطباتِ فقیر (جلد 23)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 23)",
+      "language": "ur",
+      "page_count": 253,
+      "source_page_count": 257,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 315006,
+      "json": "books/khutbaat-e-faqeer-vol-23/khutbaat-e-faqeer-vol-23.json",
+      "text": "books/khutbaat-e-faqeer-vol-23/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-24",
+      "title_urdu": "خطباتِ فقیر (جلد 24)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 24)",
+      "language": "ur",
+      "page_count": 262,
+      "source_page_count": 265,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 310145,
+      "json": "books/khutbaat-e-faqeer-vol-24/khutbaat-e-faqeer-vol-24.json",
+      "text": "books/khutbaat-e-faqeer-vol-24/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-25",
+      "title_urdu": "خطباتِ فقیر (جلد 25)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 25)",
+      "language": "ur",
+      "page_count": 246,
+      "source_page_count": 249,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 309895,
+      "json": "books/khutbaat-e-faqeer-vol-25/khutbaat-e-faqeer-vol-25.json",
+      "text": "books/khutbaat-e-faqeer-vol-25/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-26",
+      "title_urdu": "خطباتِ فقیر (جلد 26)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 26)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 351162,
+      "json": "books/khutbaat-e-faqeer-vol-26/khutbaat-e-faqeer-vol-26.json",
+      "text": "books/khutbaat-e-faqeer-vol-26/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-27",
+      "title_urdu": "خطباتِ فقیر (جلد 27)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 27)",
+      "language": "ur",
+      "page_count": 254,
+      "source_page_count": 256,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 338068,
+      "json": "books/khutbaat-e-faqeer-vol-27/khutbaat-e-faqeer-vol-27.json",
+      "text": "books/khutbaat-e-faqeer-vol-27/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-29",
+      "title_urdu": "خطباتِ فقیر (جلد 29)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 29)",
+      "language": "ur",
+      "page_count": 276,
+      "source_page_count": 277,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 334999,
+      "json": "books/khutbaat-e-faqeer-vol-29/khutbaat-e-faqeer-vol-29.json",
+      "text": "books/khutbaat-e-faqeer-vol-29/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-30",
+      "title_urdu": "خطباتِ فقیر (جلد 30)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 30)",
+      "language": "ur",
+      "page_count": 260,
+      "source_page_count": 261,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 320595,
+      "json": "books/khutbaat-e-faqeer-vol-30/khutbaat-e-faqeer-vol-30.json",
+      "text": "books/khutbaat-e-faqeer-vol-30/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-31",
+      "title_urdu": "خطباتِ فقیر (جلد 31)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 31)",
+      "language": "ur",
+      "page_count": 246,
+      "source_page_count": 248,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 311804,
+      "json": "books/khutbaat-e-faqeer-vol-31/khutbaat-e-faqeer-vol-31.json",
+      "text": "books/khutbaat-e-faqeer-vol-31/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-36",
+      "title_urdu": "خطباتِ فقیر (جلد 36)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 36)",
+      "language": "ur",
+      "page_count": 278,
+      "source_page_count": 280,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 330409,
+      "json": "books/khutbaat-e-faqeer-vol-36/khutbaat-e-faqeer-vol-36.json",
+      "text": "books/khutbaat-e-faqeer-vol-36/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-38",
+      "title_urdu": "خطباتِ فقیر (جلد 38)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 38)",
+      "language": "ur",
+      "page_count": 272,
+      "source_page_count": 275,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 330330,
+      "json": "books/khutbaat-e-faqeer-vol-38/khutbaat-e-faqeer-vol-38.json",
+      "text": "books/khutbaat-e-faqeer-vol-38/full_text.txt"
+    },
+    {
+      "slug": "khutbaat-e-faqeer-vol-39",
+      "title_urdu": "خطباتِ فقیر (جلد 39)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 39)",
+      "language": "ur",
+      "page_count": 269,
+      "source_page_count": 273,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 313513,
+      "json": "books/khutbaat-e-faqeer-vol-39/khutbaat-e-faqeer-vol-39.json",
+      "text": "books/khutbaat-e-faqeer-vol-39/full_text.txt"
+    },
+    {
+      "slug": "majalis-e-faqeer",
+      "title_urdu": "مجالسِ فقیر",
+      "title_english": "Majalis-e-Faqeer",
+      "language": "ur",
+      "page_count": 771,
+      "source_page_count": 774,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 814845,
+      "json": "books/majalis-e-faqeer/majalis-e-faqeer.json",
+      "text": "books/majalis-e-faqeer/full_text.txt"
+    },
+    {
+      "slug": "misali-izdewaji-zindagi",
+      "title_urdu": "مثالی ازدواجی زندگی کے سنہری اصول",
+      "title_english": "Golden Principles of an Ideal Married Life",
+      "language": "ur",
+      "page_count": 318,
+      "source_page_count": 321,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 416169,
+      "json": "books/misali-izdewaji-zindagi/misali-izdewaji-zindagi.json",
+      "text": "books/misali-izdewaji-zindagi/full_text.txt"
+    },
+    {
+      "slug": "muhlik-rohani-amraz",
+      "title_urdu": "مہلک روحانی امراض",
+      "title_english": "Muhlik Rohani Amraz",
+      "language": "ur",
+      "page_count": 261,
+      "source_page_count": 265,
+      "removed_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text_char_count": 338734,
+      "json": "books/muhlik-rohani-amraz/muhlik-rohani-amraz.json",
+      "text": "books/muhlik-rohani-amraz/full_text.txt"
+    },
+    {
+      "slug": "namaz-ke-asraar-o-ramooz",
+      "title_urdu": "نماز کے اسرار و رموز",
+      "title_english": "Namaz ke Asraar-o-Ramooz",
+      "language": "ur",
+      "page_count": 294,
+      "source_page_count": 295,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 353069,
+      "json": "books/namaz-ke-asraar-o-ramooz/namaz-ke-asraar-o-ramooz.json",
+      "text": "books/namaz-ke-asraar-o-ramooz/full_text.txt"
+    },
+    {
+      "slug": "rahey-salamat-tumhari-nisbat",
+      "title_urdu": "رہے سلامت تمہاری نسبت",
+      "title_english": "Rahey Salamat Tumhari Nisbat",
+      "language": "ur",
+      "page_count": 255,
+      "source_page_count": 256,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 308155,
+      "json": "books/rahey-salamat-tumhari-nisbat/rahey-salamat-tumhari-nisbat.json",
+      "text": "books/rahey-salamat-tumhari-nisbat/full_text.txt"
+    },
+    {
+      "slug": "soo-e-haram",
+      "title_urdu": "سوئے حرم",
+      "title_english": "Soo-e-Haram (Towards the Sanctuary)",
+      "language": "ur",
+      "page_count": 253,
+      "source_page_count": 256,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 327426,
+      "json": "books/soo-e-haram/soo-e-haram.json",
+      "text": "books/soo-e-haram/full_text.txt"
+    },
+    {
+      "slug": "sukoon-e-khana",
+      "title_urdu": "سکونِ خانہ",
+      "title_english": "Sukoon-e-Khana (Peace in the Home)",
+      "language": "ur",
+      "page_count": 222,
+      "source_page_count": 224,
+      "removed_page_numbers": [
+        1,
+        2
+      ],
+      "text_char_count": 311656,
+      "json": "books/sukoon-e-khana/sukoon-e-khana.json",
+      "text": "books/sukoon-e-khana/full_text.txt"
+    },
+    {
+      "slug": "ta-ba-manzil-sirf-deewanay-gaye",
+      "title_urdu": "تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم",
+      "title_english": "Only the Devoted Reached the Destination: The Path of Sainthood Step by Step",
+      "language": "ur",
+      "page_count": 297,
+      "source_page_count": 298,
+      "removed_page_numbers": [
+        1
+      ],
+      "text_char_count": 377694,
+      "json": "books/ta-ba-manzil-sirf-deewanay-gaye/ta-ba-manzil-sirf-deewanay-gaye.json",
+      "text": "books/ta-ba-manzil-sirf-deewanay-gaye/full_text.txt"
+    },
+    {
+      "slug": "tasawwuf-o-sulook",
+      "title_urdu": "تصوف و سلوک",
+      "title_english": "Tasawwuf-o-Sulook",
+      "language": "ur",
+      "page_count": 239,
+      "source_page_count": 242,
+      "removed_page_numbers": [
+        1,
+        2,
+        3
+      ],
+      "text_char_count": 354452,
+      "json": "books/tasawwuf-o-sulook/tasawwuf-o-sulook.json",
+      "text": "books/tasawwuf-o-sulook/full_text.txt"
+    }
+  ]
+}
