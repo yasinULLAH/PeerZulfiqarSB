@@ -1,6 +1,6 @@
 ================================================================================
 MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN TEXT DATASET - 4-LANGUAGE MATAN - PART 5 OF 5
-Assigned: 10 Books | 2,784 Pages | 3,622,022 Source Chars
+Assigned: 9 Books | 2,538 Pages | 3,312,127 Source Chars
 Target Languages (all 4 per book, 100% page-aligned): ur, en, ar, roman_ur
 Dataset: https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText (public, text-only, no page scans)
 Master prompt: `prompt.txt` (full schema and pipeline details)
@@ -9,8 +9,8 @@ Master prompt: `prompt.txt` (full schema and pipeline details)
 ### MANDATORY NO-EXCUSES EXECUTION RULE (READ FIRST)
 1. **BEGIN IMMEDIATELY IN TURN 1. DO NOT STOP UNTIL 100% DONE.**
    No clarifying questions, no excuses, no complaints about length/time/tokens, no stopping with
-   partial summaries, no waiting for confirmation. Push autonomously until **ALL 10/10 books
-   (2,784/2,784 pages)** in Part 5 are completely translated, audited, and verified on Google Drive.
+   partial summaries, no waiting for confirmation. Push autonomously until **ALL 9/9 books
+   (2,538/2,538 pages)** in Part 5 are completely translated, audited, and verified on Google Drive.
 2. **UTMOST SPEED + UTMOST ACCURACY:**
    - **10-thread session cap:** spawn 10 workers once (`invoke_subagent`) and reuse those same 10
      slots via `send_message` for the whole session; keep every healthy slot busy.
@@ -33,7 +33,7 @@ Master prompt: `prompt.txt` (full schema and pipeline details)
 - Output per book: `books/<slug>/matan_4lang.json` (shared across all parts)
 - Mid-book checkpoints: `checkpoints/<slug>/chunk_<start>_<end>.json`
 - **Already-done guard:** if `progress_part5.json` has `overall_status == "COMPLETE"` and all
-  10 assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply
+  9 assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply
   `PART 5/5 ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this schedule.` and exit.
 - **Overlap lock:** create `run_id`. If `active_run.last_heartbeat` in `progress_part5.json` is < 35
   minutes old, reply `SKIPPED: active run still working on Part 5.` and exit without touching Drive.
@@ -58,8 +58,9 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
   and the sequence can contain gaps. NEVER renumber and never invent pages not in the file.
 - Translate exactly the pages present, in order. Output `page_count == len(source pages)` and
   each output page number matches its source page number 1:1.
-- Copy `source_page_count` into the output JSON unchanged.
-- Verify every downloaded file parses and `len(pages) == page_count` before translating.
+- Titles come from `index.json` (`title_urdu`, `title_english`); translate them for the Arabic
+  and Roman Urdu titles. Chapter headings are inline in the page text - keep them as headings.
+- Verify every downloaded file parses before translating.
 
 ### QUALITY & HONORIFIC RULES (NON-NEGOTIABLE)
 - **Author (deceased 14 Dec 2025):** Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi - ALWAYS use
@@ -77,8 +78,6 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - **`text_roman_ur`:** faithful **Roman Urdu transliteration** of the Urdu wording (NOT English),
   keeping Quran/Hadith Arabic phrases intact in Arabic script.
 - **Blank pages:** `is_blank: true`, `""` for all 4 texts (exact page-number alignment).
-- Reuse the 4-language titles/headings already in the source JSON (`toc`, `headings_by_page`,
-  `title_*`) so headings match the app TOC.
 
 ### VERIFIED RESUME STATE (DO NOT REDO COMPLETED WORK)
 - Nothing in Part 5 is assumed complete. ALWAYS re-scan Drive `books/` and `checkpoints/` first and
@@ -86,22 +85,21 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - Anything listed in `progress_part5.json.blocked_items` is blocked, not complete: skip it, keep it
   logged, and continue with the rest of the queue.
 
-### PART 5 OF 5 - ASSIGNED BOOKS (10 BOOKS, SMALLEST-FIRST)
- 1. `khutbaat-e-faqeer-vol-25` | ur | 246p (p4-249) | 309,895c | volume 249p | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25)
- 2. `khutbaat-e-faqeer-vol-30` | ur | 260p (p2-261) | 320,590c | volume 261p | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30)
- 3. `khutbaat-e-faqeer-vol-01` | ur | 260p (p5-264) | 329,002c | volume 265p | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1)
- 4. `khutbaat-e-faqeer-vol-09` | ur | 274p (p5-279) | 333,341c | volume 279p | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9)
- 5. `barakaat-e-ramzan` | ur | 258p (p2-259) | 340,896c | volume 259p | برکاتِ رمضان / Barakaat-e-Ramzan
- 6. `tasawwuf-o-sulook` | ur | 238p (p4-241) | 353,436c | volume 242p | تصوف و سلوک / Tasawwuf-o-Sulook
- 7. `khutbaat-e-faqeer-vol-11` | ur | 268p (p5-272) | 361,589c | volume 273p | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11)
- 8. `ba-adab-ba-naseeb` | ur | 315p (p4-318) | 378,427c | volume 321p | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)
- 9. `ahle-dil-vol-04` | ur | 307p (p2-308) | 421,374c | volume 311p | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)
-10. `haya-aur-pakdamni` | ur | 358p (p3-360) | 473,472c | volume 360p | حیا اور پاکدامنی / Haya aur Pakdamni
+### PART 5 OF 5 - ASSIGNED BOOKS (9 BOOKS, SMALLEST-FIRST)
+ 1. `khutbaat-e-faqeer-vol-30` | ur | 260p (p2-261) | 320,590c | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30)
+ 2. `khutbaat-e-faqeer-vol-01` | ur | 260p (p5-264) | 329,002c | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1)
+ 3. `khutbaat-e-faqeer-vol-09` | ur | 274p (p5-279) | 333,341c | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9)
+ 4. `barakaat-e-ramzan` | ur | 258p (p2-259) | 340,896c | برکاتِ رمضان / Barakaat-e-Ramzan
+ 5. `tasawwuf-o-sulook` | ur | 238p (p4-241) | 353,436c | تصوف و سلوک / Tasawwuf-o-Sulook
+ 6. `khutbaat-e-faqeer-vol-11` | ur | 268p (p5-272) | 361,589c | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11)
+ 7. `ba-adab-ba-naseeb` | ur | 315p (p4-318) | 378,427c | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)
+ 8. `ahle-dil-vol-04` | ur | 307p (p2-308) | 421,374c | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)
+ 9. `haya-aur-pakdamni` | ur | 358p (p3-360) | 473,472c | حیا اور پاکدامنی / Haya aur Pakdamni
 
 ### OUTPUT SCHEMA (`books/<slug>/matan_4lang.json`, UTF-8 compact JSON)
 Top keys: `schema_version:"2.0"`, `slug`, `source_language`, `source`, `languages:["ur","en","ar","roman_ur"]`,
 `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`, `author_urdu`, `author_english`,
-`author_arabic`, `author_roman_urdu`, `category`, `page_count`, `source_page_count`,
+`author_arabic`, `author_roman_urdu`, `page_count`,
 `text_pages_count`, `generated_at`, `char_counts:{"ur":N,"en":N,"ar":N,"roman_ur":N}`, `pages:[...]`.
 Each page: `{"page_number":<source page number>,"printed_page":<from source or null>,
 "is_blank":false,"source_lang":"ur","text_ur":"...","text_en":"...","text_ar":"...","text_roman_ur":"..."}`.
@@ -112,7 +110,7 @@ Each page: `{"page_number":<source page number>,"printed_page":<from source or n
 source, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic
 quotes), author honorific check. Never mark a book with declined/blocked pages as `COMPLETE` - mark it
 `BLOCKED_PARTIAL` and record the exact missing page numbers in `blocked_items`.
-- **FINAL MERGE (only when all 51/51 books exist in Drive `books/` across all parts):**
+- **FINAL MERGE (only when all 46/46 books exist in Drive `books/` across all parts):**
   build `bundles_clean/matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,
   `matan_index_roman_ur.json.gz` (`{"v":1,"lang":"<x>","books":{"<slug>":{"<page_number>":"text"}}}`),
   `bundles_clean/matan_4lang_catalog.json`, <=250 MB split ZIPs
@@ -121,7 +119,7 @@ quotes), author honorific check. Never mark a book with declined/blocked pages a
 
 ### PROGRESS & FINAL OUTPUT
 Post a short progress/ETA update every ~40 minutes (DO NOT stop working). When this part reaches
-10/10, verify all files in Drive, set `overall_status:"COMPLETE"` & `active_run:null` in
+9/9, verify all files in Drive, set `overall_status:"COMPLETE"` & `active_run:null` in
 `progress_part5.json`, output a concise verification table + Drive link, and state:
 `PART 5/5 100% COMPLETE - safe to pause/delete this schedule.`
 

@@ -12,6 +12,7 @@ page numbers are preserved as gaps (nothing is renumbered).
 import argparse
 import json
 import re
+import shutil
 import sys
 import zipfile
 from datetime import datetime, timezone
@@ -259,56 +260,20 @@ def is_publisher_appendix(text, page_index, total_pages):
 
 
 def build_full_text(book, pages, info=None):
-    title_urdu = book.get("title_urdu") or book.get("slug")
-    title_english = book.get("title_english") or ""
-    author_urdu = book.get("author_urdu") or ""
-    author_english = book.get("author_english") or ""
-    bar = "=" * 80
-    lines = [
-        bar,
-        f"BOOK: {title_urdu} | {title_english}".rstrip(" |"),
-        f"AUTHOR: {author_urdu} | {author_english}".rstrip(" |"),
-        f"SLUG: {book['slug']} | PAGES: {len(pages)}",
-        f"TEXT SOURCE: {book.get('text_source', 'vision_unicode')}",
-        bar,
-        "",
-    ]
+    chunks = []
     for page in pages:
-        lines.append(f"--- Page {page['page_number']} ---")
-        lines.append((page.get("text") or "").strip())
-        lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+        text = (page.get("text") or "").strip()
+        if text:
+            chunks.append(text)
+    return "\n\n".join(chunks) + "\n"
 
 
 def build_book_json(book, pages, info=None):
     return {
-        "schema_version": "2.0-text-only",
         "slug": book["slug"],
-        "vol_num": book.get("vol_num"),
-        "title_urdu": book.get("title_urdu"),
-        "title_english": book.get("title_english"),
-        "title_arabic": book.get("title_arabic"),
-        "title_roman_urdu": book.get("title_roman_urdu"),
-        "author_urdu": book.get("author_urdu"),
-        "author_english": book.get("author_english"),
-        "language": book.get("language"),
-        "direction": book.get("direction"),
-        "category": book.get("category"),
-        "page_count": len(pages),
-        "source_page_count": book.get("page_count"),
-        "page_offset": book.get("page_offset"),
-        "text_source": book.get("text_source"),
-        "text_pages_count": sum(1 for p in pages if (p.get("text") or "").strip()),
-        "text_char_count": sum(len(p.get("text") or "") for p in pages),
-        "full_text_file": "full_text.txt",
-        "toc_count": len(book.get("toc") or []),
-        "toc": book.get("toc") or [],
-        "headings_by_page": book.get("headings_by_page") or {},
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "pages": [
             {
                 "page_number": p["page_number"],
-                "printed_page": p.get("printed_page"),
                 "text": p.get("text") or "",
             }
             for p in pages
@@ -396,6 +361,12 @@ def main():
         targets = [s for s in targets if s not in set(built)]
 
     print(f"books total: {len(all_slugs)} | already done: {len(done)} | to build: {len(targets)}")
+    if done and not only and out_dir.exists():
+        stale = [d for d in (out_dir / "books").glob("*") if d.is_dir() and d.name in done]
+        for d in stale:
+            shutil.rmtree(d)
+        if stale:
+            print(f"removed {len(stale)} book folders that are now part of the done set")
     report = []
     for slug in targets:
         book = load_book(slug)
@@ -447,7 +418,6 @@ def main():
                 "title_english": book.get("title_english"),
                 "language": book.get("language"),
                 "page_count": len(kept),
-                "source_page_count": book.get("page_count"),
                 "text_char_count": sum(len(p.get("text") or "") for p in kept),
                 "json": f"books/{slug}/{slug}.json",
                 "text": f"books/{slug}/full_text.txt",
@@ -455,8 +425,6 @@ def main():
         )
 
     index = {
-        "schema_version": "2.0-text-only",
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "book_count": len(summaries),
         "books": summaries,
     }

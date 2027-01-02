@@ -1,6 +1,6 @@
 ================================================================================
 MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN TEXT DATASET - 4-LANGUAGE MATAN - PART 4 OF 5
-Assigned: 10 Books | 2,730 Pages | 3,622,523 Source Chars
+Assigned: 9 Books | 2,469 Pages | 3,313,413 Source Chars
 Target Languages (all 4 per book, 100% page-aligned): ur, en, ar, roman_ur
 Dataset: https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText (public, text-only, no page scans)
 Master prompt: `prompt.txt` (full schema and pipeline details)
@@ -9,8 +9,8 @@ Master prompt: `prompt.txt` (full schema and pipeline details)
 ### MANDATORY NO-EXCUSES EXECUTION RULE (READ FIRST)
 1. **BEGIN IMMEDIATELY IN TURN 1. DO NOT STOP UNTIL 100% DONE.**
    No clarifying questions, no excuses, no complaints about length/time/tokens, no stopping with
-   partial summaries, no waiting for confirmation. Push autonomously until **ALL 10/10 books
-   (2,730/2,730 pages)** in Part 4 are completely translated, audited, and verified on Google Drive.
+   partial summaries, no waiting for confirmation. Push autonomously until **ALL 9/9 books
+   (2,469/2,469 pages)** in Part 4 are completely translated, audited, and verified on Google Drive.
 2. **UTMOST SPEED + UTMOST ACCURACY:**
    - **10-thread session cap:** spawn 10 workers once (`invoke_subagent`) and reuse those same 10
      slots via `send_message` for the whole session; keep every healthy slot busy.
@@ -33,7 +33,7 @@ Master prompt: `prompt.txt` (full schema and pipeline details)
 - Output per book: `books/<slug>/matan_4lang.json` (shared across all parts)
 - Mid-book checkpoints: `checkpoints/<slug>/chunk_<start>_<end>.json`
 - **Already-done guard:** if `progress_part4.json` has `overall_status == "COMPLETE"` and all
-  10 assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply
+  9 assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply
   `PART 4/5 ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this schedule.` and exit.
 - **Overlap lock:** create `run_id`. If `active_run.last_heartbeat` in `progress_part4.json` is < 35
   minutes old, reply `SKIPPED: active run still working on Part 4.` and exit without touching Drive.
@@ -58,8 +58,9 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
   and the sequence can contain gaps. NEVER renumber and never invent pages not in the file.
 - Translate exactly the pages present, in order. Output `page_count == len(source pages)` and
   each output page number matches its source page number 1:1.
-- Copy `source_page_count` into the output JSON unchanged.
-- Verify every downloaded file parses and `len(pages) == page_count` before translating.
+- Titles come from `index.json` (`title_urdu`, `title_english`); translate them for the Arabic
+  and Roman Urdu titles. Chapter headings are inline in the page text - keep them as headings.
+- Verify every downloaded file parses before translating.
 
 ### QUALITY & HONORIFIC RULES (NON-NEGOTIABLE)
 - **Author (deceased 14 Dec 2025):** Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi - ALWAYS use
@@ -77,8 +78,6 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - **`text_roman_ur`:** faithful **Roman Urdu transliteration** of the Urdu wording (NOT English),
   keeping Quran/Hadith Arabic phrases intact in Arabic script.
 - **Blank pages:** `is_blank: true`, `""` for all 4 texts (exact page-number alignment).
-- Reuse the 4-language titles/headings already in the source JSON (`toc`, `headings_by_page`,
-  `title_*`) so headings match the app TOC.
 
 ### VERIFIED RESUME STATE (DO NOT REDO COMPLETED WORK)
 - Nothing in Part 4 is assumed complete. ALWAYS re-scan Drive `books/` and `checkpoints/` first and
@@ -86,22 +85,21 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - Anything listed in `progress_part4.json.blocked_items` is blocked, not complete: skip it, keep it
   logged, and continue with the rest of the queue.
 
-### PART 4 OF 5 - ASSIGNED BOOKS (10 BOOKS, SMALLEST-FIRST)
- 1. `khutbaat-e-faqeer-vol-24` | ur | 261p (p4-264) | 309,110c | volume 265p | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24)
- 2. `khutbaat-e-faqeer-vol-21` | ur | 253p (p4-256) | 319,007c | volume 257p | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21)
- 3. `khutbaat-e-faqeer-vol-04` | ur | 237p (p5-241) | 325,818c | volume 241p | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4)
- 4. `khutbaat-e-faqeer-vol-17` | ur | 275p (p5-280) | 332,593c | volume 281p | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17)
- 5. `muhlik-rohani-amraz` | ur | 261p (p5-265) | 338,662c | volume 265p | مہلک روحانی امراض / Muhlik Rohani Amraz
- 6. `khutbaat-e-faqeer-vol-07` | ur | 268p (p5-272) | 353,082c | volume 273p | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7)
- 7. `khutbaat-e-faqeer-vol-15` | ur | 276p (p5-280) | 356,773c | volume 281p | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15)
- 8. `ta-ba-manzil-sirf-deewanay-gaye` | ur | 297p (p2-298) | 377,573c | volume 298p | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step
- 9. `misali-izdewaji-zindagi` | ur | 317p (p4-320) | 415,173c | volume 321p | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life
-10. `ahle-dil-vol-02` | ur | 285p (p3-287) | 494,732c | volume 287p | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2)
+### PART 4 OF 5 - ASSIGNED BOOKS (9 BOOKS, SMALLEST-FIRST)
+ 1. `khutbaat-e-faqeer-vol-21` | ur | 253p (p4-256) | 319,007c | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21)
+ 2. `khutbaat-e-faqeer-vol-04` | ur | 237p (p5-241) | 325,818c | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4)
+ 3. `khutbaat-e-faqeer-vol-17` | ur | 275p (p5-280) | 332,593c | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17)
+ 4. `muhlik-rohani-amraz` | ur | 261p (p5-265) | 338,662c | مہلک روحانی امراض / Muhlik Rohani Amraz
+ 5. `khutbaat-e-faqeer-vol-07` | ur | 268p (p5-272) | 353,082c | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7)
+ 6. `khutbaat-e-faqeer-vol-15` | ur | 276p (p5-280) | 356,773c | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15)
+ 7. `ta-ba-manzil-sirf-deewanay-gaye` | ur | 297p (p2-298) | 377,573c | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step
+ 8. `misali-izdewaji-zindagi` | ur | 317p (p4-320) | 415,173c | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life
+ 9. `ahle-dil-vol-02` | ur | 285p (p3-287) | 494,732c | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2)
 
 ### OUTPUT SCHEMA (`books/<slug>/matan_4lang.json`, UTF-8 compact JSON)
 Top keys: `schema_version:"2.0"`, `slug`, `source_language`, `source`, `languages:["ur","en","ar","roman_ur"]`,
 `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`, `author_urdu`, `author_english`,
-`author_arabic`, `author_roman_urdu`, `category`, `page_count`, `source_page_count`,
+`author_arabic`, `author_roman_urdu`, `page_count`,
 `text_pages_count`, `generated_at`, `char_counts:{"ur":N,"en":N,"ar":N,"roman_ur":N}`, `pages:[...]`.
 Each page: `{"page_number":<source page number>,"printed_page":<from source or null>,
 "is_blank":false,"source_lang":"ur","text_ur":"...","text_en":"...","text_ar":"...","text_roman_ur":"..."}`.
@@ -112,7 +110,7 @@ Each page: `{"page_number":<source page number>,"printed_page":<from source or n
 source, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic
 quotes), author honorific check. Never mark a book with declined/blocked pages as `COMPLETE` - mark it
 `BLOCKED_PARTIAL` and record the exact missing page numbers in `blocked_items`.
-- **FINAL MERGE (only when all 51/51 books exist in Drive `books/` across all parts):**
+- **FINAL MERGE (only when all 46/46 books exist in Drive `books/` across all parts):**
   build `bundles_clean/matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,
   `matan_index_roman_ur.json.gz` (`{"v":1,"lang":"<x>","books":{"<slug>":{"<page_number>":"text"}}}`),
   `bundles_clean/matan_4lang_catalog.json`, <=250 MB split ZIPs
@@ -121,7 +119,7 @@ quotes), author honorific check. Never mark a book with declined/blocked pages a
 
 ### PROGRESS & FINAL OUTPUT
 Post a short progress/ETA update every ~40 minutes (DO NOT stop working). When this part reaches
-10/10, verify all files in Drive, set `overall_status:"COMPLETE"` & `active_run:null` in
+9/9, verify all files in Drive, set `overall_status:"COMPLETE"` & `active_run:null` in
 `progress_part4.json`, output a concise verification table + Drive link, and state:
 `PART 4/5 100% COMPLETE - safe to pause/delete this schedule.`
 
