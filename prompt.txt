@@ -3,7 +3,8 @@ MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN TEXT DATASET -
 4-LANGUAGE MATAN TRANSLATION & JSON GENERATION
 AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT (MASTER)
 ================================================================================
-Dataset    : https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText (public, text-only, no page scans)
+Dataset    : https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText
+Source     : the full text of the printed volumes, extracted page by page from the book PDFs
 Scope      : 46 books | 13,143 pages | 17,133,631 source chars
 Languages (all 4 per book, 100% page-aligned with the source):
   1. ur        (Urdu - اردو)          [source language, copied verbatim]
@@ -12,10 +13,23 @@ Languages (all 4 per book, 100% page-aligned with the source):
   4. roman_ur  (Roman Urdu - Latin transliteration of the Urdu)
 
 THIS MASTER PROMPT, AND prompt_part1.txt ... prompt_part5.txt, WORK ONLY ON THE BOOKS
-LISTED HERE. Translate from the clean text JSON in that repository only. Do NOT fetch
-page images, and do NOT re-process books that already have a finished
-books/<slug>/matan_4lang.json in Google Drive.
+LISTED HERE. Translate from the clean text JSON in that repository only, and do NOT
+re-process books that already have a finished books/<slug>/matan_4lang.json in Drive.
 ================================================================================
+
+### WHAT YOU ARE TRANSLATING
+These are the published books of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi
+(Rahmatullahi Alayh) - khutbaat, majalis and standalone rasail - digitised from the
+printed volumes (PDFs of the books) into Unicode text.
+
+The dataset already gives you the text of every content page of each book, so this is
+an ordinary text translation job: you receive plain book text page by page and return
+the same text in 4 languages. No images, no PDF pages and no OCR work is needed from
+you - never try to fetch or render scans, and never wait for page images.
+
+Translate it like normal book text: keep the natural flow of the original, keep
+headings, couplets, hadith and ayah references, footnotes and numbering exactly where
+they occur, page by page.
 
 ### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST - EVERY RUN)
 This prompt runs as a standalone Gemini Task or on a 2.5-hour recurring Gemini
