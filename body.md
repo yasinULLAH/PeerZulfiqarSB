@@ -1,23 +1,24 @@
-## Khutbaat-e-Faqeer v1.0.26
+## Khutbaat-e-Faqeer v1.0.27
 
 Digital Islamic library of Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh): Khutbaat-e-Faqeer compact WebP scans, 4-language search, full Unicode text, per-book offline downloads and complete backup. Everything runs on the device, with no account and no tracking.
 
-**versionCode:** 126  |  **commit:** `ad54dd4`  |  **built:** 2027-01-01 05:04 UTC
+**versionCode:** 127  |  **commit:** `406cd09`  |  **built:** 2027-01-02 04:32 UTC
 
 ### Downloads
 
 | File | Platform | What it is |
 |---|---|---|
-| [Khutbaat-e-Faqeer-v1.0.26-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.26/Khutbaat-e-Faqeer-v1.0.26-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
+| [Khutbaat-e-Faqeer-v1.0.27-offline.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.27/Khutbaat-e-Faqeer-v1.0.27-offline.apk) | Android | **Offline APK**: the full app and all books are inside the file, works with no internet ever. Install the newer APK to update (your data is kept). |
 | [Khutbaat-e-Faqeer-live.apk](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-live.apk) | Android | **Live APK**: install once and forget. Needs internet only for the first launch, then updates itself from the web. |
 | [Khutbaat-e-Faqeer-portable.exe](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/latest/download/Khutbaat-e-Faqeer-portable.exe) | Windows 10/11 | **Portable EXE**: one single file, no install, works offline, runs from a USB stick. |
-| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.26/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
+| [SHA256SUMS.txt](https://github.com/yasinULLAH/PeerZulfiqarSB/releases/download/v1.0.27/SHA256SUMS.txt) | All | SHA-256 checksums of every file above. |
 
 ### What's changed
 
-- docs: align PWA version note with latest release (ad54dd4c)
-- docs: add twin/sibling app sync instructions to GEMINI.md (f70a747e)
-- docs: download links for v1.0.25 (c9c4b229)
+- Fix offline cold-start in live APK WebView and harden SW cache (406cd09a)
+- Add autonomous 4-language matan translation Gemini prompt with speed optimizations and overlap lock (c63d4818)
+- docs: download links for v1.0.26 (b94933c1)
+- Create facebook_post_urdu.txt (2b1bc2de)
 
 ### Which APK should I install?
 
