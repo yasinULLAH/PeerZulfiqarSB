@@ -155,6 +155,7 @@ jobs:
           rm -rf kaggle_pkg
           mkdir -p kaggle_pkg
           cp -r maktaba/catalog.json maktaba/toc_index.json maktaba/README.md maktaba/books kaggle_pkg/
+          cp -r maktaba_clean kaggle_pkg/maktaba_clean
           cp DATASET-README.md kaggle_pkg/DATASET-README.md
           cat > kaggle_pkg/dataset-metadata.json <<EOF
           {
@@ -164,6 +165,7 @@ jobs:
           }
           EOF
           echo "Kaggle package size: $(du -sh kaggle_pkg | cut -f1)"
+          echo "maktaba: $(du -sh maktaba | cut -f1) | maktaba_clean: $(du -sh maktaba_clean | cut -f1)"
 
       - name: Create or update Kaggle dataset version
         if: steps.check.outputs.enabled == 'true'
