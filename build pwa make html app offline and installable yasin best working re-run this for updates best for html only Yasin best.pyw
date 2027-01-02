@@ -709,16 +709,26 @@ self.addEventListener('install', (event) => {
         console.warn('[SW] Could not precache:', url, error);
       }
     }));
+    const hasIndex = await cache.match(new Request('index.html'), { ignoreSearch: true })
+      || await cache.match(new Request('./'), { ignoreSearch: true });
+    if (!hasIndex) {
+      throw new Error('Could not precache index.html');
+    }
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys
-      .filter((key) => key.startsWith('pwa-cache-') && key !== CACHE_NAME)
-      .map((key) => caches.delete(key)));
+    const newCache = await caches.open(CACHE_NAME);
+    const hasNewIndex = await newCache.match(new Request('index.html'), { ignoreSearch: true })
+      || await newCache.match(new Request('./'), { ignoreSearch: true });
+    if (hasNewIndex) {
+      const keys = await caches.keys();
+      await Promise.all(keys
+        .filter((key) => key.startsWith('pwa-cache-') && key !== CACHE_NAME)
+        .map((key) => caches.delete(key)));
+    }
     await self.clients.claim();
   })());
 });
