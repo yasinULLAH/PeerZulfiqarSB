@@ -1,7 +1,7 @@
 ================================================================================
 MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) | CLEAN-TEXT REMAINDER |
 4-LANGUAGE MATAN TRANSLATION & JSON GENERATION
-AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT
+AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT (MASTER)
 ================================================================================
 Repository: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)
 Data set   : maktaba_clean/ (text-only, copyright/publisher front matter already removed)
@@ -12,10 +12,11 @@ Languages (all 4 per book, 100% page-aligned with the CLEAN source):
   3. ar        (Arabic - العربية الفصحى)
   4. roman_ur  (Roman Urdu - Latin transliteration of the Urdu)
 
-THIS PROMPT REPLACES THE OLD 90-BOOK PROMPT. Work ONLY on the books and files
-listed here, from maktaba_clean/. Do NOT fetch maktaba/books/<slug>/book.json,
-do NOT re-download page images, and do NOT re-process books that already have a
-finished books/<slug>/matan_4lang.json in Google Drive.
+THIS MASTER PROMPT REPLACES THE OLD 90-BOOK PROMPT, and so do prompt_part1.txt ...
+prompt_part5.txt (each part is self-contained and covers its own book list). Work
+ONLY on the books and files listed here, from maktaba_clean/. Do NOT fetch
+maktaba/books/<slug>/book.json, do NOT re-download page images, and do NOT
+re-process books that already have a finished books/<slug>/matan_4lang.json.
 ================================================================================
 
 ### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST - EVERY RUN)
@@ -24,29 +25,28 @@ Scheduled Action. Every scheduled run starts in a fresh environment, so Google
 Drive is the single source of truth for progress, checkpoints and output.
 
 1. Open (create on Run 1 if missing) the persistent Google Drive master folder:
-   **`Maktaba PeerZulfiqarSB - 4-Language Matan Progress`**
+   `Maktaba PeerZulfiqarSB - 4-Language Matan Progress`
    Keep these exact files/folders:
-   - `progress_clean.json`  (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)
+   - `progress_clean.json` (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)
    - `PROGRESS_DASHBOARD_CLEAN.md` (human-readable table: %, pages done, books done, ETA, last updated)
    - `books/<slug>/matan_4lang.json` (final audited 4-language JSON per finished book)
    - `checkpoints/<slug>/chunk_<start>_<end>.json` (mid-book checkpoints)
    - `bundles_clean/` (built only when all books here are complete)
    - `COMPLETION_REPORT_CLEAN.md` (written once everything is complete and verified)
-   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json` so you always know the exact book list, page counts and removed pages)
+   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json`, so every run knows the exact book list, page counts and removed pages)
 
 2. FAST-EXIT IF ALREADY DONE OR ANOTHER RUN IS STILL ACTIVE (OVERLAP PROTECTION):
-   - Already-complete guard: if `progress_clean.json` exists AND `overall_status == "COMPLETE"` AND all
-     51 `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or overwrite
-     anything. Reply: `ALL 51/51 CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.
+   - Already-complete guard: if `progress_clean.json` exists AND `overall_status == "COMPLETE"` AND
+     all 51 `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or
+     overwrite anything. Reply: `ALL 51/51 CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.
    - Heartbeat lock: create `run_id` (run-YYYYMMDD-HHMMSS-<4hex>). Read `progress_clean.json.active_run`:
-     * `active_run` non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT
-       touch progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active`
-       and exit immediately.
-     * `active_run` non-null AND `last_heartbeat` >= 35 minutes old: take over. Overwrite `active_run`
-       with your `run_id`, `started_at`, `last_heartbeat`, `status: "RUNNING"`, THEN re-scan the real
-       `books/` and `checkpoints/` folders on Drive and adopt every file the crashed run saved.
-     * Refresh `active_run.last_heartbeat` on every chunk/book upload (at least every 10-15 minutes).
-       Wait 15 seconds after claiming the lock and re-read `progress_clean.json` to confirm you won.
+     * non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT touch
+       progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active` and exit.
+     * non-null AND `last_heartbeat` >= 35 minutes old: take over. Overwrite `active_run` with your
+       `run_id`, `started_at`, `last_heartbeat`, `status: "RUNNING"`, THEN re-scan the real `books/`
+       and `checkpoints/` folders on Drive and adopt every file the crashed run saved.
+     * Refresh `active_run.last_heartbeat` on every chunk/book upload (every 10-15 minutes). Wait 15
+       seconds after claiming the lock and re-read `progress_clean.json` to confirm you won.
      * Before any exit, set `active_run: null` so the next run starts instantly.
 
 3. AUTONOMOUS EXECUTION - UTMOST SPEED + UTMOST ACCURACY (NO QUESTIONS, NO PAUSING):
@@ -66,7 +66,7 @@ Drive is the single source of truth for progress, checkpoints and output.
 ### 1. PUBLIC GITHUB DATA SOURCES (CLEAN TEXT ONLY)
 Fetch with `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib` for large files).
 
-- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/index.json`  (book list, page counts, removed pages, char counts)
+- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/index.json` (book list, page counts, removed pages, char counts)
 - Per-book clean JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json`
 - Per-book clean plain text: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/full_text.txt`
 - Fallback mirror: `https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean/books/<slug>/<slug>.json`
@@ -75,8 +75,7 @@ Clean-source JSON shape (this is the ONLY source you translate from):
 ```json
 {
   "schema_version": "2.0-text-only",
-  "slug": "<slug>",
-  "language": "ur", "direction": "rtl", "category": "...",
+  "slug": "<slug>", "language": "ur", "direction": "rtl", "category": "...",
   "page_count": 261,            // pages KEPT in this file
   "source_page_count": 265,     // original printed scan count
   "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},
@@ -92,7 +91,7 @@ HARD RULES ABOUT THIS SOURCE:
   invent the missing front-matter pages, never try to fetch them.
 - Translate exactly the pages present in `pages[]`, in order. Output `page_count` must equal
   `len(source pages)` and the output page numbers must match the source page numbers 1:1.
-- Carry `removed_pages` into the output JSON unchanged, and record it in the book audit line.
+- Carry `removed_pages` into the output JSON unchanged and record it in the book audit line.
 - `full_text.txt` is for quick human inspection only; the JSON is the authoritative source.
 - Verify each download parses and that `len(pages) == page_count` before translating.
 
@@ -132,8 +131,8 @@ HARD RULES ABOUT THIS SOURCE:
 ---
 
 ### 3. BOOK QUEUE (51 BOOKS, SMALLEST-FIRST)
-Work strictly in this order, skipping anything already complete on Drive. If four accounts run
-in parallel, use the ACCOUNT SPLIT table at the end so no two accounts touch the same book.
+Work strictly in this order, skipping anything already complete on Drive. If five accounts run
+in parallel, use `prompt_part1.txt` ... `prompt_part5.txt` - one part per account, no overlap.
 
 | # | slug | pages | chars | title |
 |---|------|-------|-------|-------|
@@ -311,67 +310,69 @@ Final bundles (only once every book above is complete), in `bundles_clean/`:
 
 ---
 
-### 6. ACCOUNT SPLIT (FOR 4 PARALLEL GEMINI ACCOUNTS)
-Each account runs this same prompt but handles only its own list. Accounts never overlap.
+### 6. PARTITION (5 PARTS = prompt_part1.txt ... prompt_part5.txt)
+Each part prompt is self-contained and handles only its own books. Parts never overlap.
 
-#### Account 1 - 12 books | 3,688 pages | 4,621,229 chars
-- `khutbaat-e-faqeer-vol-24` (262p)
-- `khutbaat-e-faqeer-vol-03` (237p)
+#### Part 1 - 10 books | 3,179 pages | 3,891,287 chars  (`prompt_part1.txt`)
+- `rahey-salamat-tumhari-nisbat` (255p)
+- `khutbaat-e-faqeer-vol-39` (269p)
 - `khutbaat-e-faqeer-vol-06` (253p)
-- `khutbaat-e-faqeer-vol-38` (272p)
-- `khutbaat-e-faqeer-vol-09` (275p)
-- `muhlik-rohani-amraz` (261p)
-- `khutbaat-e-faqeer-vol-26` (269p)
+- `khutbaat-e-faqeer-vol-36` (278p)
+- `khutbaat-e-faqeer-vol-29` (276p)
+- `khutbaat-e-faqeer-vol-10` (277p)
 - `khutbaat-e-faqeer-vol-02` (221p)
-- `khutbaat-e-faqeer-vol-11` (269p)
-- `ta-ba-manzil-sirf-deewanay-gaye` (297p)
-- `khutbaat-e-faqeer-vol-05` (301p)
+- `khutbaat-e-faqeer-vol-14` (285p)
+- `ahle-dil-vol-03` (294p)
 - `majalis-e-faqeer` (771p)
 
-#### Account 2 - 13 books | 3,552 pages | 4,696,949 chars
-- `rahey-salamat-tumhari-nisbat` (255p)
-- `khutbaat-e-faqeer-vol-31` (246p)
-- `khutbaat-e-faqeer-vol-30` (260p)
+#### Part 2 - 10 books | 2,671 pages | 3,629,802 chars  (`prompt_part2.txt`)
+- `khutbaat-e-faqeer-vol-25` (246p)
+- `khutbaat-e-faqeer-vol-21` (254p)
 - `khutbaat-e-faqeer-vol-04` (237p)
-- `khutbaat-e-faqeer-vol-16` (269p)
-- `khutbaat-e-faqeer-vol-17` (277p)
-- `khutbaat-e-faqeer-vol-10` (277p)
-- `khutbaat-e-faqeer-vol-07` (269p)
-- `khutbaat-e-faqeer-vol-15` (277p)
+- `khutbaat-e-faqeer-vol-09` (275p)
+- `khutbaat-e-faqeer-vol-27` (254p)
+- `khutbaat-e-faqeer-vol-26` (269p)
+- `khutbaat-e-faqeer-vol-12` (269p)
 - `khutbaat-e-faqeer-vol-13` (277p)
 - `amal-se-zindagi-banti-hai` (298p)
-- `misali-izdewaji-zindagi` (318p)
 - `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` (292p)
 
-#### Account 3 - 13 books | 3,562 pages | 4,697,921 chars
+#### Part 3 - 11 books | 3,035 pages | 3,935,568 chars  (`prompt_part3.txt`)
 - `khutbaat-e-faqeer-vol-18` (261p)
 - `sukoon-e-khana` (222p)
-- `khutbaat-e-faqeer-vol-21` (254p)
-- `soo-e-haram` (253p)
-- `khutbaat-e-faqeer-vol-36` (278p)
-- `khutbaat-e-faqeer-vol-27` (254p)
-- `barakaat-e-ramzan` (258p)
-- `tasawwuf-o-sulook` (239p)
-- `ashra-e-mubashira` (287p)
-- `khutbaat-e-faqeer-vol-19` (286p)
-- `ahle-dil-vol-03` (294p)
-- `ahle-dil-vol-04` (310p)
-- `khawateen-ke-liye-tarbiyati-bayanaat` (366p)
-
-#### Account 4 - 13 books | 3,652 pages | 4,698,070 chars
-- `khutbaat-e-faqeer-vol-25` (246p)
-- `khutbaat-e-faqeer-vol-39` (269p)
-- `khutbaat-e-faqeer-vol-23` (253p)
+- `khutbaat-e-faqeer-vol-03` (237p)
 - `khutbaat-e-faqeer-vol-01` (261p)
 - `khutbaat-e-faqeer-vol-20` (269p)
-- `khutbaat-e-faqeer-vol-29` (276p)
-- `khutbaat-e-faqeer-vol-22` (269p)
+- `muhlik-rohani-amraz` (261p)
 - `namaz-ke-asraar-o-ramooz` (294p)
-- `khutbaat-e-faqeer-vol-12` (269p)
-- `khutbaat-e-faqeer-vol-14` (285p)
-- `ba-adab-ba-naseeb` (318p)
-- `haya-aur-pakdamni` (358p)
+- `khutbaat-e-faqeer-vol-15` (277p)
+- `khutbaat-e-faqeer-vol-19` (286p)
+- `khutbaat-e-faqeer-vol-05` (301p)
+- `khawateen-ke-liye-tarbiyati-bayanaat` (366p)
+
+#### Part 4 - 10 books | 2,746 pages | 3,627,607 chars  (`prompt_part4.txt`)
+- `khutbaat-e-faqeer-vol-31` (246p)
+- `khutbaat-e-faqeer-vol-23` (253p)
+- `soo-e-haram` (253p)
+- `khutbaat-e-faqeer-vol-16` (269p)
+- `khutbaat-e-faqeer-vol-22` (269p)
+- `khutbaat-e-faqeer-vol-07` (269p)
+- `ashra-e-mubashira` (287p)
+- `ta-ba-manzil-sirf-deewanay-gaye` (297p)
+- `misali-izdewaji-zindagi` (318p)
 - `ahle-dil-vol-02` (285p)
+
+#### Part 5 - 10 books | 2,823 pages | 3,629,905 chars  (`prompt_part5.txt`)
+- `khutbaat-e-faqeer-vol-24` (262p)
+- `khutbaat-e-faqeer-vol-30` (260p)
+- `khutbaat-e-faqeer-vol-38` (272p)
+- `khutbaat-e-faqeer-vol-17` (277p)
+- `barakaat-e-ramzan` (258p)
+- `tasawwuf-o-sulook` (239p)
+- `khutbaat-e-faqeer-vol-11` (269p)
+- `ba-adab-ba-naseeb` (318p)
+- `ahle-dil-vol-04` (310p)
+- `haya-aur-pakdamni` (358p)
 
 ================================================================================
 Generated from maktaba_clean/index.json on 2027-01-02.

@@ -1,5 +1,5 @@
-"""Regenerate prompt.txt (the Gemini 4-language matan prompt) so it targets only
-the books present in maktaba_clean/index.json.
+"""Regenerate prompt.txt + prompt_part1..5.txt so the Gemini 4-language matan
+prompts target only the books present in maktaba_clean/index.json.
 
 Run after build_clean_text.py, e.g. when more volumes finish translation:
     python tools/build_clean_text.py
@@ -12,46 +12,68 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 index = json.loads((ROOT / "maktaba_clean" / "index.json").read_text(encoding="utf-8"))
 books = sorted(index["books"], key=lambda b: b["text_char_count"])
-total_books = len(books)
-total_pages = sum(b["page_count"] for b in books)
-total_chars = sum(b["text_char_count"] for b in books)
-total_removed = sum(len(b["removed_page_numbers"]) for b in books)
+TOTAL_BOOKS = len(books)
+TOTAL_PAGES = sum(b["page_count"] for b in books)
+TOTAL_CHARS = sum(b["text_char_count"] for b in books)
+TOTAL_REMOVED = sum(len(b["removed_page_numbers"]) for b in books)
 
 RAW = "https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean"
-PAGES = "https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean"
+MIRROR = "https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean"
+DRIVE = "`Maktaba PeerZulfiqarSB - 4-Language Matan Progress`"
+TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-parts = [[] for _ in range(4)]
-loads = [0, 0, 0, 0]
+PARTS = 5
+parts = [[] for _ in range(PARTS)]
+loads = [0] * PARTS
 for b in sorted(books, key=lambda b: b["text_char_count"], reverse=True):
     i = loads.index(min(loads))
     parts[i].append(b)
     loads[i] += b["text_char_count"]
 for part in parts:
     part.sort(key=lambda b: b["text_char_count"])
+PART_PAGES = [sum(b["page_count"] for b in p) for p in parts]
+PART_CHARS = [sum(b["text_char_count"] for b in p) for p in parts]
 
+
+def book_title(b):
+    urdu = (b["title_urdu"] or "").strip()
+    english = (b["title_english"] or "").strip()
+    return f"{urdu} / {english}".strip(" /") if english else urdu
+
+
+def removed_label(b):
+    rp = b["removed_page_numbers"]
+    return f"{rp}" if rp else "none"
+
+
+# --------------------------------------------------------------------------- #
+# Master prompt
+# --------------------------------------------------------------------------- #
 lines = []
 A = lines.append
 A("=" * 80)
 A("MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) | CLEAN-TEXT REMAINDER |")
 A("4-LANGUAGE MATAN TRANSLATION & JSON GENERATION")
-A("AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT")
+A("AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT (MASTER)")
 A("=" * 80)
-A(f"Repository: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)")
-A(f"Data set   : maktaba_clean/ (text-only, copyright/publisher front matter already removed)")
-A(f"Scope      : {total_books} books | {total_pages:,} kept pages | {total_chars:,} source chars | {total_removed} front-matter pages already stripped")
+A("Repository: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)")
+A("Data set   : maktaba_clean/ (text-only, copyright/publisher front matter already removed)")
+A(f"Scope      : {TOTAL_BOOKS} books | {TOTAL_PAGES:,} kept pages | {TOTAL_CHARS:,} source chars | {TOTAL_REMOVED} front-matter pages already stripped")
 A("Languages (all 4 per book, 100% page-aligned with the CLEAN source):")
 A("  1. ur        (Urdu - اردو)          [source language, copied verbatim]")
 A("  2. en        (English)")
 A("  3. ar        (Arabic - العربية الفصحى)")
 A("  4. roman_ur  (Roman Urdu - Latin transliteration of the Urdu)")
 A("")
-A("THIS PROMPT REPLACES THE OLD 90-BOOK PROMPT. Work ONLY on the books and files")
-A("listed here, from maktaba_clean/. Do NOT fetch maktaba/books/<slug>/book.json,")
-A("do NOT re-download page images, and do NOT re-process books that already have a")
-A("finished books/<slug>/matan_4lang.json in Google Drive.")
+A("THIS MASTER PROMPT REPLACES THE OLD 90-BOOK PROMPT, and so do prompt_part1.txt ...")
+A("prompt_part5.txt (each part is self-contained and covers its own book list). Work")
+A("ONLY on the books and files listed here, from maktaba_clean/. Do NOT fetch")
+A("maktaba/books/<slug>/book.json, do NOT re-download page images, and do NOT")
+A("re-process books that already have a finished books/<slug>/matan_4lang.json.")
 A("=" * 80)
 A("")
 A("### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST - EVERY RUN)")
@@ -60,29 +82,28 @@ A("Scheduled Action. Every scheduled run starts in a fresh environment, so Googl
 A("Drive is the single source of truth for progress, checkpoints and output.")
 A("")
 A("1. Open (create on Run 1 if missing) the persistent Google Drive master folder:")
-A("   **`Maktaba PeerZulfiqarSB - 4-Language Matan Progress`**")
+A(f"   {DRIVE}")
 A("   Keep these exact files/folders:")
-A(f"   - `progress_clean.json`  (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)")
+A("   - `progress_clean.json` (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)")
 A("   - `PROGRESS_DASHBOARD_CLEAN.md` (human-readable table: %, pages done, books done, ETA, last updated)")
 A("   - `books/<slug>/matan_4lang.json` (final audited 4-language JSON per finished book)")
 A("   - `checkpoints/<slug>/chunk_<start>_<end>.json` (mid-book checkpoints)")
 A("   - `bundles_clean/` (built only when all books here are complete)")
 A("   - `COMPLETION_REPORT_CLEAN.md` (written once everything is complete and verified)")
-A("   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json` so you always know the exact book list, page counts and removed pages)")
+A("   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json`, so every run knows the exact book list, page counts and removed pages)")
 A("")
 A("2. FAST-EXIT IF ALREADY DONE OR ANOTHER RUN IS STILL ACTIVE (OVERLAP PROTECTION):")
-A("   - Already-complete guard: if `progress_clean.json` exists AND `overall_status == \"COMPLETE\"` AND all")
-A(f"     {total_books} `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or overwrite")
-A("     anything. Reply: `ALL " + str(total_books) + "/" + str(total_books) + " CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.")
+A("   - Already-complete guard: if `progress_clean.json` exists AND `overall_status == \"COMPLETE\"` AND")
+A(f"     all {TOTAL_BOOKS} `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or")
+A(f"     overwrite anything. Reply: `ALL {TOTAL_BOOKS}/{TOTAL_BOOKS} CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.")
 A("   - Heartbeat lock: create `run_id` (run-YYYYMMDD-HHMMSS-<4hex>). Read `progress_clean.json.active_run`:")
-A("     * `active_run` non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT")
-A("       touch progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active`")
-A("       and exit immediately.")
-A("     * `active_run` non-null AND `last_heartbeat` >= 35 minutes old: take over. Overwrite `active_run`")
-A("       with your `run_id`, `started_at`, `last_heartbeat`, `status: \"RUNNING\"`, THEN re-scan the real")
-A("       `books/` and `checkpoints/` folders on Drive and adopt every file the crashed run saved.")
-A("     * Refresh `active_run.last_heartbeat` on every chunk/book upload (at least every 10-15 minutes).")
-A("       Wait 15 seconds after claiming the lock and re-read `progress_clean.json` to confirm you won.")
+A("     * non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT touch")
+A("       progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active` and exit.")
+A("     * non-null AND `last_heartbeat` >= 35 minutes old: take over. Overwrite `active_run` with your")
+A("       `run_id`, `started_at`, `last_heartbeat`, `status: \"RUNNING\"`, THEN re-scan the real `books/`")
+A("       and `checkpoints/` folders on Drive and adopt every file the crashed run saved.")
+A("     * Refresh `active_run.last_heartbeat` on every chunk/book upload (every 10-15 minutes). Wait 15")
+A("       seconds after claiming the lock and re-read `progress_clean.json` to confirm you won.")
 A("     * Before any exit, set `active_run: null` so the next run starts instantly.")
 A("")
 A("3. AUTONOMOUS EXECUTION - UTMOST SPEED + UTMOST ACCURACY (NO QUESTIONS, NO PAUSING):")
@@ -102,17 +123,16 @@ A("")
 A("### 1. PUBLIC GITHUB DATA SOURCES (CLEAN TEXT ONLY)")
 A("Fetch with `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib` for large files).")
 A("")
-A(f"- Manifest: `{RAW}/index.json`  (book list, page counts, removed pages, char counts)")
+A(f"- Manifest: `{RAW}/index.json` (book list, page counts, removed pages, char counts)")
 A(f"- Per-book clean JSON: `{RAW}/books/<slug>/<slug>.json`")
 A(f"- Per-book clean plain text: `{RAW}/books/<slug>/full_text.txt`")
-A(f"- Fallback mirror: `{PAGES}/books/<slug>/<slug>.json`")
+A(f"- Fallback mirror: `{MIRROR}/books/<slug>/<slug>.json`")
 A("")
 A("Clean-source JSON shape (this is the ONLY source you translate from):")
 A("```json")
 A("{")
 A('  "schema_version": "2.0-text-only",')
-A('  "slug": "<slug>",')
-A('  "language": "ur", "direction": "rtl", "category": "...",')
+A('  "slug": "<slug>", "language": "ur", "direction": "rtl", "category": "...",')
 A('  "page_count": 261,            // pages KEPT in this file')
 A('  "source_page_count": 265,     // original printed scan count')
 A('  "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},')
@@ -128,9 +148,9 @@ A("  numbers, so a book may start at page 5, 4 or 12 - that is expected. NEVER r
 A("  invent the missing front-matter pages, never try to fetch them.")
 A("- Translate exactly the pages present in `pages[]`, in order. Output `page_count` must equal")
 A("  `len(source pages)` and the output page numbers must match the source page numbers 1:1.")
-A("- Carry `removed_pages` into the output JSON unchanged, and record it in the book audit line.")
+A("- Carry `removed_pages` into the output JSON unchanged and record it in the book audit line.")
 A("- `full_text.txt` is for quick human inspection only; the JSON is the authoritative source.")
-A(f"- Verify each download parses and that `len(pages) == page_count` before translating.")
+A("- Verify each download parses and that `len(pages) == page_count` before translating.")
 A("")
 A("---")
 A("")
@@ -167,21 +187,19 @@ A("  `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`) so headi
 A("")
 A("---")
 A("")
-A(f"### 3. BOOK QUEUE ({total_books} BOOKS, SMALLEST-FIRST)")
-A("Work strictly in this order, skipping anything already complete on Drive. If four accounts run")
-A("in parallel, use the ACCOUNT SPLIT table at the end so no two accounts touch the same book.")
+A(f"### 3. BOOK QUEUE ({TOTAL_BOOKS} BOOKS, SMALLEST-FIRST)")
+A("Work strictly in this order, skipping anything already complete on Drive. If five accounts run")
+A("in parallel, use `prompt_part1.txt` ... `prompt_part5.txt` - one part per account, no overlap.")
 A("")
 A("| # | slug | pages | chars | title |")
 A("|---|------|-------|-------|-------|")
 for i, b in enumerate(books, 1):
-    title = (b["title_urdu"] or "") + " / " + (b["title_english"] or "")
-    A(f"| {i} | `{b['slug']}` | {b['page_count']} | {b['text_char_count']:,} | {title.strip(' /')} |")
+    A(f"| {i} | `{b['slug']}` | {b['page_count']} | {b['text_char_count']:,} | {book_title(b)} |")
 A("")
 A("Per-book removed front matter (already gone from the source, keep it recorded in the output):")
 A("")
 for b in books:
-    rp = b["removed_page_numbers"]
-    A(f"- `{b['slug']}`: removed pages {rp if rp else 'none'} (kept {b['page_count']} of {b['source_page_count']})")
+    A(f"- `{b['slug']}`: removed pages {removed_label(b)} (kept {b['page_count']} of {b['source_page_count']})")
 A("")
 A("---")
 A("")
@@ -251,20 +269,161 @@ A("   record the exact resume point (slug + next page number), post a short run 
 A("")
 A("---")
 A("")
-A("### 6. ACCOUNT SPLIT (FOR 4 PARALLEL GEMINI ACCOUNTS)")
-A("Each account runs this same prompt but handles only its own list. Accounts never overlap.")
+A(f"### 6. PARTITION ({PARTS} PARTS = prompt_part1.txt ... prompt_part{PARTS}.txt)")
+A("Each part prompt is self-contained and handles only its own books. Parts never overlap.")
 A("")
 for n, part in enumerate(parts, 1):
-    pages = sum(b["page_count"] for b in part)
-    chars = sum(b["text_char_count"] for b in part)
-    A(f"#### Account {n} - {len(part)} books | {pages:,} pages | {chars:,} chars")
+    A(f"#### Part {n} - {len(part)} books | {PART_PAGES[n - 1]:,} pages | {PART_CHARS[n - 1]:,} chars  (`prompt_part{n}.txt`)")
     for b in part:
         A(f"- `{b['slug']}` ({b['page_count']}p)")
     A("")
 A("=" * 80)
-A(f"Generated from maktaba_clean/index.json on {datetime.now(timezone.utc).strftime('%Y-%m-%d')}.")
+A(f"Generated from maktaba_clean/index.json on {TODAY}.")
 A("=" * 80)
 
 out = ROOT / "prompt.txt"
 out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-print("wrote", out, out.stat().st_size, "bytes")
+print("wrote", out.name, out.stat().st_size, "bytes")
+
+
+# --------------------------------------------------------------------------- #
+# Part prompts
+# --------------------------------------------------------------------------- #
+def part_prompt(n, part):
+    pages = PART_PAGES[n - 1]
+    chars = PART_CHARS[n - 1]
+    removed = sum(len(b["removed_page_numbers"]) for b in part)
+    L = []
+    W = L.append
+    W("=" * 80)
+    W(f"MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN-TEXT REMAINDER - 4-LANGUAGE MATAN - PART {n} OF {PARTS}")
+    W(f"Assigned: {len(part)} Books | {pages:,} Pages | {chars:,} Source Chars | {removed} front-matter pages already stripped")
+    W("Target Languages (all 4 per book, 100% page-aligned): ur, en, ar, roman_ur")
+    W("Data set: maktaba_clean/ (text-only - copyright/publisher front matter already removed)")
+    W("Repo: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)")
+    W(f"Master prompt: `prompt.txt` (read it for the full schema and pipeline details)")
+    W("=" * 80)
+    W("")
+    W("### MANDATORY NO-EXCUSES EXECUTION RULE (READ FIRST)")
+    W(f"1. **BEGIN IMMEDIATELY IN TURN 1. DO NOT STOP UNTIL 100% DONE.**")
+    W(f"   No clarifying questions, no excuses, no complaints about length/time/tokens, no stopping with")
+    W(f"   partial summaries, no waiting for confirmation. Push autonomously until **ALL {len(part)}/{len(part)} books")
+    W(f"   ({pages:,}/{pages:,} pages)** in Part {n} are completely translated, audited, and verified on Google Drive.")
+    W("2. **UTMOST SPEED + UTMOST ACCURACY:**")
+    W("   - **10-thread session cap:** spawn 10 workers once (`invoke_subagent`) and reuse those same 10")
+    W("     slots via `send_message` for the whole session; keep every healthy slot busy.")
+    W("   - **Honest refusal / copyright-block handling (no bypassing, no aborting):** if a worker declines a")
+    W("     book or page range, do NOT bypass it, do NOT fabricate or silently summarize, and do NOT mark the")
+    W(f"     book `COMPLETE`. Log `{{slug, pages, reason}}` under `blocked_items` in `progress_part{n}.json`,")
+    W("     keep every valid checkpoint, and continue with the rest of the queue. If all 10 slots decline")
+    W("     further verbatim translation, flush & verify completed work, set `active_run: null`, and report")
+    W("     `completed`, `in_progress` and `blocked_items` clearly.")
+    W("   - **Auto-size the BIGGEST safe chunk per worker** (max pages/chars that return clean untruncated")
+    W("     JSON in one turn, e.g. ~20-45 pages or ~40k-80k source chars; split ONLY a chunk that truncates).")
+    W("   - **3-language-only worker output (~25-30% faster + lossless source):** workers emit ONLY")
+    W("     `page_number`, `text_en`, `text_ar`, `text_roman_ur`. Python injects `text_ur` verbatim from the")
+    W("     clean source JSON (no book in this set is English-source).")
+    W("   - Validate each chunk in Python immediately; retry ONLY flagged pages, never whole chunks.")
+    W("")
+    W("### GOOGLE DRIVE AUTO-SAVE, RESUME & OVERLAP LOCK")
+    W(f"- Persistent Drive folder: {DRIVE}")
+    W(f"- State file for this part (safe to run alongside the other parts on separate accounts): `progress_part{n}.json`")
+    W("- Output per book: `books/<slug>/matan_4lang.json` (shared across all parts)")
+    W("- Mid-book checkpoints: `checkpoints/<slug>/chunk_<start>_<end>.json`")
+    W("- **Already-done guard:** if `progress_part" + str(n) + ".json` has `overall_status == \"COMPLETE\"` and all")
+    W(f"  {len(part)} assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply")
+    W(f"  `PART {n}/{PARTS} ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this schedule.` and exit.")
+    W(f"- **Overlap lock:** create `run_id`. If `active_run.last_heartbeat` in `progress_part{n}.json` is < 35")
+    W(f"  minutes old, reply `SKIPPED: active run still working on Part {n}.` and exit without touching Drive.")
+    W("  If >= 35 minutes old, take over, re-scan the actual Drive `books/` and `checkpoints/` folders to")
+    W("  adopt everything already saved, refresh `last_heartbeat` on every upload (every ~10-15 min), and")
+    W("  clear `active_run: null` when exiting.")
+    W("- Save EVERY finished chunk (for books >= 150 pages) and EVERY completed book to Google Drive")
+    W("  immediately as it finishes. If a runtime limit forces exit early, flush all finished chunks and")
+    W(f"  update `progress_part{n}.json` (`active_run: null`, exact resume point) so the next run resumes with zero rework.")
+    W("")
+    W("### PUBLIC GITHUB DATA (CLEAN TEXT ONLY - NO UPLOAD NEEDED)")
+    W("Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):")
+    W(f"- Manifest: `{RAW}/index.json`")
+    W(f"- Clean book JSON: `{RAW}/books/<slug>/<slug>.json`")
+    W(f"- Clean plain text (inspection only): `{RAW}/books/<slug>/full_text.txt`")
+    W(f"- Mirror fallback: `{MIRROR}/books/<slug>/<slug>.json`")
+    W("- NEVER download `maktaba/books/<slug>/book.json` or any `pages/*.webp` image for this work.")
+    W("")
+    W("### CLEAN-SOURCE RULES (NON-NEGOTIABLE)")
+    W("- `pages[]` in the clean JSON starts where the book content starts, using the ORIGINAL scan page")
+    W("  numbers (a book may start at page 5, 4 or 12). NEVER renumber and NEVER re-create the removed")
+    W("  front-matter pages (they were publisher/copyright/edition pages, deliberately stripped).")
+    W("- Translate exactly the pages present, in order. Output `page_count == len(source pages)` and the")
+    W("  output page numbers match the source page numbers 1:1.")
+    W("- Copy `source_page_count` and `removed_pages` into the output JSON unchanged.")
+    W("- Verify every downloaded file parses and `len(pages) == page_count` before translating.")
+    W("")
+    W("### QUALITY & HONORIFIC RULES (NON-NEGOTIABLE)")
+    W("- **Author (deceased 14 Dec 2025):** Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi - ALWAYS use")
+    W("  **رحمۃ اللہ علیہ / Rahmatullahi Alayh / رحمه الله تعالى** in metadata & all generated translations")
+    W("  (`en`, `ar`, `roman_ur`). NEVER use دامت برکاتہم / مدظلہ / Damat Barakatuhum / (db) for him.")
+    W("  Other deceased scholars keep RA; living scholars keep their source honorific.")
+    W("- **No summaries, no skipping, no fabrication, no Google Translate scripts:** translate 100% of")
+    W("  every non-blank page faithfully paragraph-by-paragraph (headings, couplets/اشعار, anecdotes,")
+    W("  footnotes, references).")
+    W("- **`text_ur`:** verbatim from the clean `pages[].text`.")
+    W("- **`text_en`:** fluent scholarly Islamic English (Tawheed, Taqwa, Sunnah, Tasawwuf, Zikr, Tauba,")
+    W("  Haya, Nisbat; honorifics ﷺ, AS, RA, Rahmatullahi Alayh).")
+    W("- **`text_ar`:** classical scholarly Arabic (فصحى). Keep Quranic ayahs, Hadiths & Arabic quotes")
+    W("  **verbatim with full tashkeel** (never double-translate!).")
+    W("- **`text_roman_ur`:** faithful **Roman Urdu transliteration** of the Urdu wording (NOT English),")
+    W("  keeping Quran/Hadith Arabic phrases intact in Arabic script.")
+    W("- **Blank pages:** `is_blank: true`, `\"\"` for all 4 texts (exact page-number alignment).")
+    W("- Reuse the 4-language titles/headings already in the clean JSON (`toc`, `title_*`) so headings")
+    W("  match the app TOC.")
+    W("")
+    W("### VERIFIED RESUME STATE (DO NOT REDO COMPLETED WORK)")
+    W(f"- Nothing in Part {n} is assumed complete. ALWAYS re-scan Drive `books/` and `checkpoints/` first and")
+    W("  adopt every finished book/chunk you find (never rely on the state file alone).")
+    W(f"- Anything listed in `progress_part{n}.json.blocked_items` is blocked, not complete: skip it, keep it")
+    W("  logged, and continue with the rest of the queue.")
+    W("")
+    W(f"### PART {n} OF {PARTS} - ASSIGNED BOOKS ({len(part)} BOOKS, SMALLEST-FIRST)")
+    for i, b in enumerate(part, 1):
+        W(f"{i:>2}. `{b['slug']}` | ur | {b['page_count']}p | {b['text_char_count']:,}c | removed: {removed_label(b)} | kept {b['page_count']} of {b['source_page_count']} | {book_title(b)}")
+    W("")
+    W("### OUTPUT SCHEMA (`books/<slug>/matan_4lang.json`, UTF-8 compact JSON)")
+    W("Top keys: `schema_version:\"2.0\"`, `slug`, `source_language`, `source`, `languages:[\"ur\",\"en\",\"ar\",\"roman_ur\"]`,")
+    W("`title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`, `author_urdu`, `author_english`,")
+    W("`author_arabic`, `author_roman_urdu`, `category`, `page_count`, `source_page_count`, `removed_pages`,")
+    W("`text_pages_count`, `generated_at`, `char_counts:{\"ur\":N,\"en\":N,\"ar\":N,\"roman_ur\":N}`, `pages:[...]`.")
+    W("Each page: `{\"page_number\":<original source page number>,\"printed_page\":<from source or null>,")
+    W("\"is_blank\":false,\"source_lang\":\"ur\",\"text_ur\":\"...\",\"text_en\":\"...\",\"text_ar\":\"...\",\"text_roman_ur\":\"...\"}`.")
+    W("")
+    W("### HARD AUDIT PER BOOK (ALL MUST PASS BEFORE UPLOADING AS COMPLETE)")
+    W("`missing_pages == 0`, `duplicate_pages == 0`, `empty_translation_on_non_blank == 0`, `invalid_json == 0`,")
+    W("`\\ufffd == 0`, `devanagari (\\u0900-\\u097F) == 0`, `code_fences == 0`, exact `page_count` match with the")
+    W("clean source, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic")
+    W("quotes), author honorific check. Never mark a book with declined/blocked pages as `COMPLETE` - mark it")
+    W("`BLOCKED_PARTIAL` and record the exact missing page numbers in `blocked_items`.")
+    W(f"- **FINAL MERGE (only when all {TOTAL_BOOKS}/{TOTAL_BOOKS} clean books exist in Drive `books/` across all parts):**")
+    W("  build `bundles_clean/matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,")
+    W("  `matan_index_roman_ur.json.gz` (`{\"v\":1,\"lang\":\"<x>\",\"books\":{\"<slug>\":{\"<page_number>\":\"text\"}}}`),")
+    W("  `bundles_clean/matan_4lang_catalog.json`, <=250 MB split ZIPs")
+    W("  (`bundles_clean/peerzulfiqarsb_clean_4lang_partN.zip`) and `COMPLETION_REPORT_CLEAN.md`.")
+    W("  Upload and verify all files in Google Drive.")
+    W("")
+    W("### PROGRESS & FINAL OUTPUT")
+    W("Post a short progress/ETA update every ~40 minutes (DO NOT stop working). When this part reaches")
+    W(f"{len(part)}/{len(part)}, verify all files in Drive, set `overall_status:\"COMPLETE\"` & `active_run:null` in")
+    W(f"`progress_part{n}.json`, output a concise verification table + Drive link, and state:")
+    W(f"`PART {n}/{PARTS} 100% COMPLETE - safe to pause/delete this schedule.`")
+    W("")
+    W("=" * 80)
+    W(f"Generated from maktaba_clean/index.json on {TODAY}.")
+    W("=" * 80)
+    return "\n".join(L) + "\n"
+
+
+for n, part in enumerate(parts, 1):
+    path = ROOT / f"prompt_part{n}.txt"
+    path.write_text(part_prompt(n, part), encoding="utf-8", newline="\n")
+    print("wrote", path.name, path.stat().st_size, "bytes")
+
+print(f"parts: {[len(p) for p in parts]} books | pages {PART_PAGES} | chars {PART_CHARS}")
