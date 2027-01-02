@@ -3,7 +3,6 @@ BOOK: خطباتِ فقیر (جلد 36) | Khutbaat-e-Faqeer (Volume 36)
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: khutbaat-e-faqeer-vol-36 | PAGES: 278
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-2)
 ================================================================================
 
 --- Page 3 ---
@@ -297,8 +296,6 @@ REMOVED: front-matter pages carrying publisher / copyright / edition information
 قارئینِ کرام سے گزارش ہے کہ اشاعت کے اس کام میں کہیں کوئی کمی یا کوتاہی محسوس ہو یا اس کی بہتری کے لیے تجاویز رکھتے ہوں تو مطلع فرما کر عنداللہ ماجور ہوں۔ اللہ تعالیٰ سے دعا ہے کہ ہمیں تا زیست اپنی رضا کے لیے یہ خدمت سر انجام دینے کی توفیق عطا فرمائیں اور اسے آخرت کے لیے صدقۂ جاریہ بنائیں۔ آمین بحرمتِ سید المرسلین صلی اللہ علیہ وسلم
 
 فقیر سیف اللہ نقشبندی
-مکتبۃ الفقیر
-223 سنت پورہ، فیصل آباد
 
 --- Page 17 ---
 پیش لفظ

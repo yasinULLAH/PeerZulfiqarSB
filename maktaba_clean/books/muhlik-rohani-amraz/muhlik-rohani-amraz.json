@@ -16,7 +16,7 @@
   "page_offset": 1,
   "text_source": "vision_unicode",
   "text_pages_count": 261,
-  "text_char_count": 338734,
+  "text_char_count": 338662,
   "full_text_file": "full_text.txt",
   "toc_count": 308,
   "toc": [
@@ -4026,17 +4026,7 @@
     }
   ],
   "headings_by_page": {},
-  "removed_pages": {
-    "page_numbers": [
-      1,
-      2,
-      3,
-      4
-    ],
-    "reason": "front_matter_copyright_publisher"
-  },
-  "source_url": "https://archive.org/download/boszan/MUHLIK_ROHANI_AMRAZ.pdf",
-  "generated_at": "2027-01-02T10:12:14Z",
+  "generated_at": "2027-01-02T10:33:55Z",
   "pages": [
     {
       "page_number": 5,
@@ -5341,7 +5331,7 @@
     {
       "page_number": 265,
       "printed_page": 264,
-      "text": "محبوب العلماء والصلحاء\nحضرت مولانا پیر ذوالفقار احمد نقشبندی مدظلہم\nکی چند اہم تصنیفات\nگھریلو جھگڑوں سے نجات\nانمول حدیث\nزبدة السلوک\nعشاق کا عمرہ\nMAKTABA-TUL-FAQEER\n223-SUNNT PURA FAISALABAD.\nPH: 0092-41-2618003\nمکتبۃ الفقیر\n223 سنت پورہ، فیصل آباد\n+92-041-2618003"
+      "text": "محبوب العلماء والصلحاء\nحضرت مولانا پیر ذوالفقار احمد نقشبندی مدظلہم\nکی چند اہم تصنیفات\nگھریلو جھگڑوں سے نجات\nانمول حدیث\nزبدة السلوک\nعشاق کا عمرہ\n223-SUNNT PURA FAISALABAD.\nPH: 0092-41-2618003"
     }
   ]
 }

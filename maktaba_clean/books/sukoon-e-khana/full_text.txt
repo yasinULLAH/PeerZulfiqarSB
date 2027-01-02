@@ -3,7 +3,6 @@ BOOK: سکونِ خانہ | Sukoon-e-Khana (Peace in the Home)
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: sukoon-e-khana | PAGES: 222
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-2)
 ================================================================================
 
 --- Page 3 ---

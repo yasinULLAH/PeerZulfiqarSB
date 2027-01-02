@@ -1,22 +1,20 @@
 ================================================================================
-MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) | CLEAN-TEXT REMAINDER |
+MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN TEXT DATASET -
 4-LANGUAGE MATAN TRANSLATION & JSON GENERATION
 AUTONOMOUS, RESUMABLE, SELF-SAVING GEMINI SCHEDULE/TASK PROMPT (MASTER)
 ================================================================================
-Repository: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)
-Data set   : maktaba_clean/ (text-only, copyright/publisher front matter already removed)
-Scope      : 51 books | 14,454 kept pages | 18,714,169 source chars | 153 front-matter pages already stripped
-Languages (all 4 per book, 100% page-aligned with the CLEAN source):
+Dataset    : https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText (public, text-only, no page scans)
+Scope      : 51 books | 14,411 pages | 18,679,634 source chars
+Languages (all 4 per book, 100% page-aligned with the source):
   1. ur        (Urdu - اردو)          [source language, copied verbatim]
   2. en        (English)
   3. ar        (Arabic - العربية الفصحى)
   4. roman_ur  (Roman Urdu - Latin transliteration of the Urdu)
 
-THIS MASTER PROMPT REPLACES THE OLD 90-BOOK PROMPT, and so do prompt_part1.txt ...
-prompt_part5.txt (each part is self-contained and covers its own book list). Work
-ONLY on the books and files listed here, from maktaba_clean/. Do NOT fetch
-maktaba/books/<slug>/book.json, do NOT re-download page images, and do NOT
-re-process books that already have a finished books/<slug>/matan_4lang.json.
+THIS MASTER PROMPT, AND prompt_part1.txt ... prompt_part5.txt, WORK ONLY ON THE BOOKS
+LISTED HERE. Translate from the clean text JSON in that repository only. Do NOT fetch
+page images, and do NOT re-process books that already have a finished
+books/<slug>/matan_4lang.json in Google Drive.
 ================================================================================
 
 ### 0. EXECUTION MODE, ALREADY-COMPLETE GUARD & OVERLAP LOCK (CHECK FIRST - EVERY RUN)
@@ -27,18 +25,18 @@ Drive is the single source of truth for progress, checkpoints and output.
 1. Open (create on Run 1 if missing) the persistent Google Drive master folder:
    `Maktaba PeerZulfiqarSB - 4-Language Matan Progress`
    Keep these exact files/folders:
-   - `progress_clean.json` (live state for THIS clean-text remainder: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)
+   - `progress_clean.json` (live state: `active_run` lock/heartbeat, `completed_books`, in-progress book + finished chunk ranges, retries, run log, `overall_status`: IN_PROGRESS | COMPLETE)
    - `PROGRESS_DASHBOARD_CLEAN.md` (human-readable table: %, pages done, books done, ETA, last updated)
    - `books/<slug>/matan_4lang.json` (final audited 4-language JSON per finished book)
    - `checkpoints/<slug>/chunk_<start>_<end>.json` (mid-book checkpoints)
-   - `bundles_clean/` (built only when all books here are complete)
+   - `bundles_clean/` (built only when every book here is complete)
    - `COMPLETION_REPORT_CLEAN.md` (written once everything is complete and verified)
-   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of `maktaba_clean/index.json`, so every run knows the exact book list, page counts and removed pages)
+   - `SOURCE_SNAPSHOT.json` (on Run 1: copy of the dataset `index.json`, so every run knows the exact book list and page counts)
 
 2. FAST-EXIT IF ALREADY DONE OR ANOTHER RUN IS STILL ACTIVE (OVERLAP PROTECTION):
    - Already-complete guard: if `progress_clean.json` exists AND `overall_status == "COMPLETE"` AND
      all 51 `books/<slug>/matan_4lang.json` files are verified present, do NOT redo or
-     overwrite anything. Reply: `ALL 51/51 CLEAN-TEXT BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.
+     overwrite anything. Reply: `ALL 51/51 BOOKS ARE ALREADY 100% COMPLETE ON GOOGLE DRIVE - you may pause/delete this task.` and exit.
    - Heartbeat lock: create `run_id` (run-YYYYMMDD-HHMMSS-<4hex>). Read `progress_clean.json.active_run`:
      * non-null AND `last_heartbeat` < 35 minutes old: another run is alive. Do NOT touch
        progress, checkpoints or Drive files. Reply `SKIPPED: another run (<run_id>) is still active` and exit.
@@ -57,41 +55,41 @@ Drive is the single source of truth for progress, checkpoints and output.
      splitting only chunks that truncate and scaling back up afterwards.
    - 3-LANGUAGE-ONLY WORKER OUTPUT (~25-30% faster, 100% lossless source): workers emit ONLY
      `page_number`, `text_en`, `text_ar`, `text_roman_ur`. Python injects `text_ur` verbatim from
-     the clean source JSON. (No book in this set is English-source, so this rule always applies.)
+     the source JSON. (Every book in this set is Urdu-source, so this rule always applies.)
    - Save EVERY finished chunk and book to Google Drive immediately; never batch uploads for the end.
    - Keep going until every book here is finished or the session limit is near, then flush cleanly.
 
 ---
 
-### 1. PUBLIC GITHUB DATA SOURCES (CLEAN TEXT ONLY)
+### 1. PUBLIC DATA SOURCE (TRANSLATE ONLY FROM THIS)
 Fetch with `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib` for large files).
 
-- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/index.json` (book list, page counts, removed pages, char counts)
-- Per-book clean JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json`
-- Per-book clean plain text: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/full_text.txt`
-- Fallback mirror: `https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean/books/<slug>/<slug>.json`
+- Repository: https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText
+- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/index.json` (book list, page counts, char counts)
+- Per-book JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/books/<slug>/<slug>.json`
+- Per-book plain text (inspection only): `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/books/<slug>/full_text.txt`
+- Mirror fallback: `https://yasinullah.github.io/PeerZulfiqarSB-CleanText/books/<slug>/<slug>.json`
 
-Clean-source JSON shape (this is the ONLY source you translate from):
+Source JSON shape (this is the ONLY source you translate from):
 ```json
 {
   "schema_version": "2.0-text-only",
   "slug": "<slug>", "language": "ur", "direction": "rtl", "category": "...",
-  "page_count": 261,            // pages KEPT in this file
-  "source_page_count": 265,     // original printed scan count
-  "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},
+  "page_count": 260,            // pages present in this file
+  "source_page_count": 265,     // page count of the original printed volume
   "toc": [ ... 4-language headings ... ],
   "headings_by_page": { ... },
   "pages": [ {"page_number": 5, "printed_page": 1, "text": "..."}, ... ]
 }
 ```
 
-HARD RULES ABOUT THIS SOURCE:
-- `pages[]` starts where the book content starts. Page numbers are the ORIGINAL scan page
-  numbers, so a book may start at page 5, 4 or 12 - that is expected. NEVER renumber, never
-  invent the missing front-matter pages, never try to fetch them.
-- Translate exactly the pages present in `pages[]`, in order. Output `page_count` must equal
-  `len(source pages)` and the output page numbers must match the source page numbers 1:1.
-- Carry `removed_pages` into the output JSON unchanged and record it in the book audit line.
+RULES ABOUT THIS SOURCE:
+- `pages[]` uses the page numbers of the printed volume, so a book may start at page 4, 5
+  or 12 and the sequence can contain gaps. NEVER renumber and never invent pages that are
+  not in the file.
+- Translate exactly the pages present, in order. Output `page_count` must equal
+  `len(source pages)` and each output page number must match its source page number 1:1.
+- Copy `source_page_count` into the output JSON unchanged.
 - `full_text.txt` is for quick human inspection only; the JSON is the authoritative source.
 - Verify each download parses and that `len(pages) == page_count` before translating.
 
@@ -115,7 +113,7 @@ HARD RULES ABOUT THIS SOURCE:
 - NEVER emit markdown code fences inside page text. Ensure 0 `\ufffd` and 0 Devanagari
   (\u0900-\u097F) characters in the output.
 - LANGUAGE STANDARDS:
-  1. `text_ur`: copy 100% verbatim from the clean source `pages[].text`.
+  1. `text_ur`: copy 100% verbatim from the source `pages[].text`.
   2. `text_en`: fluent scholarly Islamic English. Keep terms such as Tawheed, Taqwa, Sunnah,
      Tasawwuf, Sulook, Nafs, Zikr, Nisbat, Adab, Haya, Tauba; honorifics ﷺ, AS, RA, Rahmatullahi Alayh.
   3. `text_ar`: classical formal scholarly Arabic (فصحى رصينة). When the source already contains a
@@ -125,8 +123,8 @@ HARD RULES ABOUT THIS SOURCE:
      ayahs and Arabic Hadith lines in original Arabic script, transliterate the Urdu around them.
 - BLANK PAGES: if `text.strip() == ""`, emit `is_blank: true` and empty strings for all four
   languages, keeping the exact page number so alignment is preserved.
-- TERMINOLOGY: reuse the 4-language titles and headings already present in the clean JSON (`toc`,
-  `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`) so headings match the app TOC.
+- TERMINOLOGY: reuse the 4-language titles and headings already present in the source JSON (`toc`,
+  `headings_by_page`, `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`).
 
 ---
 
@@ -134,113 +132,59 @@ HARD RULES ABOUT THIS SOURCE:
 Work strictly in this order, skipping anything already complete on Drive. If five accounts run
 in parallel, use `prompt_part1.txt` ... `prompt_part5.txt` - one part per account, no overlap.
 
-| # | slug | pages | chars | title |
-|---|------|-------|-------|-------|
-| 1 | `khutbaat-e-faqeer-vol-18` | 261 | 307,995 | خطباتِ فقیر (جلد 18) / Khutbaat-e-Faqeer (Volume 18) |
-| 2 | `rahey-salamat-tumhari-nisbat` | 255 | 308,155 | رہے سلامت تمہاری نسبت / Rahey Salamat Tumhari Nisbat |
-| 3 | `khutbaat-e-faqeer-vol-25` | 246 | 309,895 | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25) |
-| 4 | `khutbaat-e-faqeer-vol-24` | 262 | 310,145 | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24) |
-| 5 | `sukoon-e-khana` | 222 | 311,656 | سکونِ خانہ / Sukoon-e-Khana (Peace in the Home) |
-| 6 | `khutbaat-e-faqeer-vol-31` | 246 | 311,804 | خطباتِ فقیر (جلد 31) / Khutbaat-e-Faqeer (Volume 31) |
-| 7 | `khutbaat-e-faqeer-vol-39` | 269 | 313,513 | خطباتِ فقیر (جلد 39) / Khutbaat-e-Faqeer (Volume 39) |
-| 8 | `khutbaat-e-faqeer-vol-03` | 237 | 313,936 | خطباتِ فقیر (جلد 3) / Khutbaat-e-Faqeer (Volume 3) |
-| 9 | `khutbaat-e-faqeer-vol-23` | 253 | 315,006 | خطباتِ فقیر (جلد 23) / Khutbaat-e-Faqeer (Volume 23) |
-| 10 | `khutbaat-e-faqeer-vol-21` | 254 | 320,418 | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21) |
-| 11 | `khutbaat-e-faqeer-vol-30` | 260 | 320,595 | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30) |
-| 12 | `khutbaat-e-faqeer-vol-06` | 253 | 322,908 | خطباتِ فقیر (جلد 6) / Khutbaat-e-Faqeer (Volume 6) |
-| 13 | `khutbaat-e-faqeer-vol-04` | 237 | 325,818 | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4) |
-| 14 | `soo-e-haram` | 253 | 327,426 | سوئے حرم / Soo-e-Haram (Towards the Sanctuary) |
-| 15 | `khutbaat-e-faqeer-vol-01` | 261 | 329,831 | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1) |
-| 16 | `khutbaat-e-faqeer-vol-38` | 272 | 330,330 | خطباتِ فقیر (جلد 38) / Khutbaat-e-Faqeer (Volume 38) |
-| 17 | `khutbaat-e-faqeer-vol-36` | 278 | 330,409 | خطباتِ فقیر (جلد 36) / Khutbaat-e-Faqeer (Volume 36) |
-| 18 | `khutbaat-e-faqeer-vol-20` | 269 | 331,891 | خطباتِ فقیر (جلد 20) / Khutbaat-e-Faqeer (Volume 20) |
-| 19 | `khutbaat-e-faqeer-vol-16` | 269 | 333,258 | خطباتِ فقیر (جلد 16) / Khutbaat-e-Faqeer (Volume 16) |
-| 20 | `khutbaat-e-faqeer-vol-09` | 275 | 333,971 | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9) |
-| 21 | `khutbaat-e-faqeer-vol-17` | 277 | 334,054 | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17) |
-| 22 | `khutbaat-e-faqeer-vol-29` | 276 | 334,999 | خطباتِ فقیر (جلد 29) / Khutbaat-e-Faqeer (Volume 29) |
-| 23 | `khutbaat-e-faqeer-vol-27` | 254 | 338,068 | خطباتِ فقیر (جلد 27) / Khutbaat-e-Faqeer (Volume 27) |
-| 24 | `muhlik-rohani-amraz` | 261 | 338,734 | مہلک روحانی امراض / Muhlik Rohani Amraz |
-| 25 | `khutbaat-e-faqeer-vol-22` | 269 | 339,117 | خطباتِ فقیر (جلد 22) / Khutbaat-e-Faqeer (Volume 22) |
-| 26 | `barakaat-e-ramzan` | 258 | 340,896 | برکاتِ رمضان / Barakaat-e-Ramzan |
-| 27 | `khutbaat-e-faqeer-vol-10` | 277 | 342,515 | خطباتِ فقیر (جلد 10) / Khutbaat-e-Faqeer (Volume 10) |
-| 28 | `khutbaat-e-faqeer-vol-26` | 269 | 351,162 | خطباتِ فقیر (جلد 26) / Khutbaat-e-Faqeer (Volume 26) |
-| 29 | `namaz-ke-asraar-o-ramooz` | 294 | 353,069 | نماز کے اسرار و رموز / Namaz ke Asraar-o-Ramooz |
-| 30 | `khutbaat-e-faqeer-vol-07` | 269 | 354,072 | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7) |
-| 31 | `tasawwuf-o-sulook` | 239 | 354,452 | تصوف و سلوک / Tasawwuf-o-Sulook |
-| 32 | `khutbaat-e-faqeer-vol-02` | 221 | 355,233 | خطباتِ فقیر (جلد 2) / Khutbaat-e-Faqeer (Volume 2) |
-| 33 | `khutbaat-e-faqeer-vol-12` | 269 | 357,695 | خطباتِ فقیر (جلد 12) / Khutbaat-e-Faqeer (Volume 12) |
-| 34 | `khutbaat-e-faqeer-vol-15` | 277 | 357,734 | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15) |
-| 35 | `ashra-e-mubashira` | 287 | 357,747 | عشرہ مبشرہ / Ashra-e-Mubashira |
-| 36 | `khutbaat-e-faqeer-vol-11` | 269 | 362,443 | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11) |
-| 37 | `khutbaat-e-faqeer-vol-14` | 285 | 363,805 | خطباتِ فقیر (جلد 14) / Khutbaat-e-Faqeer (Volume 14) |
-| 38 | `khutbaat-e-faqeer-vol-13` | 277 | 368,247 | خطباتِ فقیر (جلد 13) / Khutbaat-e-Faqeer (Volume 13) |
-| 39 | `khutbaat-e-faqeer-vol-19` | 286 | 370,495 | خطباتِ فقیر (جلد 19) / Khutbaat-e-Faqeer (Volume 19) |
-| 40 | `ta-ba-manzil-sirf-deewanay-gaye` | 297 | 377,694 | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step |
-| 41 | `ba-adab-ba-naseeb` | 318 | 380,463 | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate) |
-| 42 | `ahle-dil-vol-03` | 294 | 404,905 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 3) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3) |
-| 43 | `amal-se-zindagi-banti-hai` | 298 | 407,548 | عمل سے زندگی بنتی ہے / Amal se Zindagi Banti Hai (Life Is Built by Deeds) |
-| 44 | `khutbaat-e-faqeer-vol-05` | 301 | 409,828 | خطباتِ فقیر (جلد 5) / Khutbaat-e-Faqeer (Volume 5) |
-| 45 | `misali-izdewaji-zindagi` | 318 | 416,169 | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life |
-| 46 | `ahle-dil-vol-04` | 310 | 423,055 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4) |
-| 47 | `haya-aur-pakdamni` | 358 | 473,472 | حیا اور پاکدامنی / Haya aur Pakdamni |
-| 48 | `ahle-dil-vol-02` | 285 | 495,314 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2) |
-| 49 | `khawateen-ke-liye-tarbiyati-bayanaat` | 366 | 510,399 | خواتین کے لیے تربیتی بیانات / Khawateen ke Liye Tarbiyati Bayanaat |
-| 50 | `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` | 292 | 516,980 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 1) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1) |
-| 51 | `majalis-e-faqeer` | 771 | 814,845 | مجالسِ فقیر / Majalis-e-Faqeer |
-
-Per-book removed front matter (already gone from the source, keep it recorded in the output):
-
-- `khutbaat-e-faqeer-vol-18`: removed pages [1, 2, 3, 4] (kept 261 of 265)
-- `rahey-salamat-tumhari-nisbat`: removed pages [1] (kept 255 of 256)
-- `khutbaat-e-faqeer-vol-25`: removed pages [1, 2, 3] (kept 246 of 249)
-- `khutbaat-e-faqeer-vol-24`: removed pages [1, 2, 3] (kept 262 of 265)
-- `sukoon-e-khana`: removed pages [1, 2] (kept 222 of 224)
-- `khutbaat-e-faqeer-vol-31`: removed pages [1, 2] (kept 246 of 248)
-- `khutbaat-e-faqeer-vol-39`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `khutbaat-e-faqeer-vol-03`: removed pages [1, 2, 3, 4] (kept 237 of 241)
-- `khutbaat-e-faqeer-vol-23`: removed pages [1, 2, 3, 4] (kept 253 of 257)
-- `khutbaat-e-faqeer-vol-21`: removed pages [1, 2, 3] (kept 254 of 257)
-- `khutbaat-e-faqeer-vol-30`: removed pages [1] (kept 260 of 261)
-- `khutbaat-e-faqeer-vol-06`: removed pages [1, 2, 3, 4] (kept 253 of 257)
-- `khutbaat-e-faqeer-vol-04`: removed pages [1, 2, 3, 4] (kept 237 of 241)
-- `soo-e-haram`: removed pages [1, 2, 3] (kept 253 of 256)
-- `khutbaat-e-faqeer-vol-01`: removed pages [1, 2, 3, 4] (kept 261 of 265)
-- `khutbaat-e-faqeer-vol-38`: removed pages [1, 2, 3] (kept 272 of 275)
-- `khutbaat-e-faqeer-vol-36`: removed pages [1, 2] (kept 278 of 280)
-- `khutbaat-e-faqeer-vol-20`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `khutbaat-e-faqeer-vol-16`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `khutbaat-e-faqeer-vol-09`: removed pages [1, 2, 3, 4] (kept 275 of 279)
-- `khutbaat-e-faqeer-vol-17`: removed pages [1, 2, 3, 4] (kept 277 of 281)
-- `khutbaat-e-faqeer-vol-29`: removed pages [1] (kept 276 of 277)
-- `khutbaat-e-faqeer-vol-27`: removed pages [1, 2] (kept 254 of 256)
-- `muhlik-rohani-amraz`: removed pages [1, 2, 3, 4] (kept 261 of 265)
-- `khutbaat-e-faqeer-vol-22`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `barakaat-e-ramzan`: removed pages [1] (kept 258 of 259)
-- `khutbaat-e-faqeer-vol-10`: removed pages [1, 2, 3, 4] (kept 277 of 281)
-- `khutbaat-e-faqeer-vol-26`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `namaz-ke-asraar-o-ramooz`: removed pages [1] (kept 294 of 295)
-- `khutbaat-e-faqeer-vol-07`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `tasawwuf-o-sulook`: removed pages [1, 2, 3] (kept 239 of 242)
-- `khutbaat-e-faqeer-vol-02`: removed pages [1, 2, 3, 4] (kept 221 of 225)
-- `khutbaat-e-faqeer-vol-12`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `khutbaat-e-faqeer-vol-15`: removed pages [1, 2, 3, 4] (kept 277 of 281)
-- `ashra-e-mubashira`: removed pages [1, 2] (kept 287 of 289)
-- `khutbaat-e-faqeer-vol-11`: removed pages [1, 2, 3, 4] (kept 269 of 273)
-- `khutbaat-e-faqeer-vol-14`: removed pages [1, 2, 3, 4] (kept 285 of 289)
-- `khutbaat-e-faqeer-vol-13`: removed pages [1, 2, 3, 4] (kept 277 of 281)
-- `khutbaat-e-faqeer-vol-19`: removed pages [1, 2, 3] (kept 286 of 289)
-- `ta-ba-manzil-sirf-deewanay-gaye`: removed pages [1] (kept 297 of 298)
-- `ba-adab-ba-naseeb`: removed pages [1, 2, 3] (kept 318 of 321)
-- `ahle-dil-vol-03`: removed pages [1] (kept 294 of 295)
-- `amal-se-zindagi-banti-hai`: removed pages [1, 2, 3] (kept 298 of 301)
-- `khutbaat-e-faqeer-vol-05`: removed pages [1, 2, 3, 4] (kept 301 of 305)
-- `misali-izdewaji-zindagi`: removed pages [1, 2, 3] (kept 318 of 321)
-- `ahle-dil-vol-04`: removed pages [1] (kept 310 of 311)
-- `haya-aur-pakdamni`: removed pages [1, 2] (kept 358 of 360)
-- `ahle-dil-vol-02`: removed pages [1, 2] (kept 285 of 287)
-- `khawateen-ke-liye-tarbiyati-bayanaat`: removed pages [1, 2, 3] (kept 366 of 369)
-- `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01`: removed pages [1, 2, 3] (kept 292 of 295)
-- `majalis-e-faqeer`: removed pages [1, 2, 3] (kept 771 of 774)
+| # | slug | pages | range | chars | title |
+|---|------|-------|-------|-------|-------|
+| 1 | `khutbaat-e-faqeer-vol-18` | 260 | p5-264 | 307,039 | خطباتِ فقیر (جلد 18) / Khutbaat-e-Faqeer (Volume 18) |
+| 2 | `rahey-salamat-tumhari-nisbat` | 255 | p2-256 | 308,155 | رہے سلامت تمہاری نسبت / Rahey Salamat Tumhari Nisbat |
+| 3 | `khutbaat-e-faqeer-vol-24` | 261 | p4-264 | 309,110 | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24) |
+| 4 | `khutbaat-e-faqeer-vol-25` | 246 | p4-249 | 309,895 | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25) |
+| 5 | `khutbaat-e-faqeer-vol-39` | 266 | p5-272 | 311,413 | خطباتِ فقیر (جلد 39) / Khutbaat-e-Faqeer (Volume 39) |
+| 6 | `sukoon-e-khana` | 222 | p3-224 | 311,656 | سکونِ خانہ / Sukoon-e-Khana (Peace in the Home) |
+| 7 | `khutbaat-e-faqeer-vol-31` | 246 | p3-248 | 311,804 | خطباتِ فقیر (جلد 31) / Khutbaat-e-Faqeer (Volume 31) |
+| 8 | `khutbaat-e-faqeer-vol-23` | 251 | p5-256 | 313,569 | خطباتِ فقیر (جلد 23) / Khutbaat-e-Faqeer (Volume 23) |
+| 9 | `khutbaat-e-faqeer-vol-03` | 236 | p5-240 | 313,719 | خطباتِ فقیر (جلد 3) / Khutbaat-e-Faqeer (Volume 3) |
+| 10 | `khutbaat-e-faqeer-vol-21` | 253 | p4-256 | 319,007 | خطباتِ فقیر (جلد 21) / Khutbaat-e-Faqeer (Volume 21) |
+| 11 | `khutbaat-e-faqeer-vol-30` | 260 | p2-261 | 320,590 | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30) |
+| 12 | `khutbaat-e-faqeer-vol-06` | 253 | p5-257 | 322,908 | خطباتِ فقیر (جلد 6) / Khutbaat-e-Faqeer (Volume 6) |
+| 13 | `khutbaat-e-faqeer-vol-04` | 237 | p5-241 | 325,818 | خطباتِ فقیر (جلد 4) / Khutbaat-e-Faqeer (Volume 4) |
+| 14 | `soo-e-haram` | 253 | p4-256 | 327,354 | سوئے حرم / Soo-e-Haram (Towards the Sanctuary) |
+| 15 | `khutbaat-e-faqeer-vol-38` | 270 | p4-273 | 328,835 | خطباتِ فقیر (جلد 38) / Khutbaat-e-Faqeer (Volume 38) |
+| 16 | `khutbaat-e-faqeer-vol-01` | 260 | p5-264 | 329,002 | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1) |
+| 17 | `khutbaat-e-faqeer-vol-36` | 278 | p3-280 | 330,372 | خطباتِ فقیر (جلد 36) / Khutbaat-e-Faqeer (Volume 36) |
+| 18 | `khutbaat-e-faqeer-vol-20` | 267 | p5-271 | 330,534 | خطباتِ فقیر (جلد 20) / Khutbaat-e-Faqeer (Volume 20) |
+| 19 | `khutbaat-e-faqeer-vol-16` | 268 | p5-272 | 332,281 | خطباتِ فقیر (جلد 16) / Khutbaat-e-Faqeer (Volume 16) |
+| 20 | `khutbaat-e-faqeer-vol-17` | 275 | p5-280 | 332,593 | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17) |
+| 21 | `khutbaat-e-faqeer-vol-09` | 274 | p5-279 | 333,341 | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9) |
+| 22 | `khutbaat-e-faqeer-vol-29` | 276 | p2-277 | 334,999 | خطباتِ فقیر (جلد 29) / Khutbaat-e-Faqeer (Volume 29) |
+| 23 | `khutbaat-e-faqeer-vol-27` | 254 | p3-256 | 338,068 | خطباتِ فقیر (جلد 27) / Khutbaat-e-Faqeer (Volume 27) |
+| 24 | `muhlik-rohani-amraz` | 261 | p5-265 | 338,662 | مہلک روحانی امراض / Muhlik Rohani Amraz |
+| 25 | `khutbaat-e-faqeer-vol-22` | 269 | p5-273 | 339,089 | خطباتِ فقیر (جلد 22) / Khutbaat-e-Faqeer (Volume 22) |
+| 26 | `barakaat-e-ramzan` | 258 | p2-259 | 340,896 | برکاتِ رمضان / Barakaat-e-Ramzan |
+| 27 | `khutbaat-e-faqeer-vol-10` | 275 | p5-279 | 341,194 | خطباتِ فقیر (جلد 10) / Khutbaat-e-Faqeer (Volume 10) |
+| 28 | `khutbaat-e-faqeer-vol-26` | 269 | p5-273 | 351,126 | خطباتِ فقیر (جلد 26) / Khutbaat-e-Faqeer (Volume 26) |
+| 29 | `namaz-ke-asraar-o-ramooz` | 293 | p2-294 | 352,245 | نماز کے اسرار و رموز / Namaz ke Asraar-o-Ramooz |
+| 30 | `khutbaat-e-faqeer-vol-07` | 268 | p5-272 | 353,082 | خطباتِ فقیر (جلد 7) / Khutbaat-e-Faqeer (Volume 7) |
+| 31 | `tasawwuf-o-sulook` | 238 | p4-241 | 353,436 | تصوف و سلوک / Tasawwuf-o-Sulook |
+| 32 | `khutbaat-e-faqeer-vol-02` | 219 | p5-223 | 353,989 | خطباتِ فقیر (جلد 2) / Khutbaat-e-Faqeer (Volume 2) |
+| 33 | `ashra-e-mubashira` | 284 | p3-289 | 355,759 | عشرہ مبشرہ / Ashra-e-Mubashira |
+| 34 | `khutbaat-e-faqeer-vol-12` | 267 | p5-271 | 356,353 | خطباتِ فقیر (جلد 12) / Khutbaat-e-Faqeer (Volume 12) |
+| 35 | `khutbaat-e-faqeer-vol-15` | 276 | p5-280 | 356,773 | خطباتِ فقیر (جلد 15) / Khutbaat-e-Faqeer (Volume 15) |
+| 36 | `khutbaat-e-faqeer-vol-11` | 268 | p5-272 | 361,589 | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11) |
+| 37 | `khutbaat-e-faqeer-vol-14` | 283 | p5-288 | 362,249 | خطباتِ فقیر (جلد 14) / Khutbaat-e-Faqeer (Volume 14) |
+| 38 | `khutbaat-e-faqeer-vol-13` | 277 | p5-281 | 368,219 | خطباتِ فقیر (جلد 13) / Khutbaat-e-Faqeer (Volume 13) |
+| 39 | `khutbaat-e-faqeer-vol-19` | 285 | p4-288 | 369,150 | خطباتِ فقیر (جلد 19) / Khutbaat-e-Faqeer (Volume 19) |
+| 40 | `ta-ba-manzil-sirf-deewanay-gaye` | 297 | p2-298 | 377,573 | تا بہ منزل صرف دیوانے گئے: راہِ ولایت قدم بہ قدم / Only the Devoted Reached the Destination: The Path of Sainthood Step by Step |
+| 41 | `ba-adab-ba-naseeb` | 315 | p4-318 | 378,427 | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate) |
+| 42 | `ahle-dil-vol-03` | 294 | p2-295 | 404,905 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 3) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 3) |
+| 43 | `amal-se-zindagi-banti-hai` | 298 | p4-301 | 407,548 | عمل سے زندگی بنتی ہے / Amal se Zindagi Banti Hai (Life Is Built by Deeds) |
+| 44 | `khutbaat-e-faqeer-vol-05` | 300 | p5-304 | 408,993 | خطباتِ فقیر (جلد 5) / Khutbaat-e-Faqeer (Volume 5) |
+| 45 | `misali-izdewaji-zindagi` | 317 | p4-320 | 415,173 | مثالی ازدواجی زندگی کے سنہری اصول / Golden Principles of an Ideal Married Life |
+| 46 | `ahle-dil-vol-04` | 307 | p2-308 | 421,374 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4) |
+| 47 | `haya-aur-pakdamni` | 358 | p3-360 | 473,472 | حیا اور پاکدامنی / Haya aur Pakdamni |
+| 48 | `ahle-dil-vol-02` | 285 | p3-287 | 494,732 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 2) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 2) |
+| 49 | `khawateen-ke-liye-tarbiyati-bayanaat` | 366 | p4-369 | 510,398 | خواتین کے لیے تربیتی بیانات / Khawateen ke Liye Tarbiyati Bayanaat |
+| 50 | `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` | 292 | p4-295 | 516,508 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 1) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 1) |
+| 51 | `majalis-e-faqeer` | 771 | p4-774 | 814,658 | مجالسِ فقیر / Majalis-e-Faqeer |
 
 ---
 
@@ -250,7 +194,7 @@ Per-book removed front matter (already gone from the source, keep it recorded in
   "schema_version": "2.0",
   "slug": "khutbaat-e-faqeer-vol-18",
   "source_language": "ur",
-  "source": "maktaba_clean (text-only, copyright pages removed)",
+  "source": "PeerZulfiqarSB-CleanText",
   "languages": ["ur", "en", "ar", "roman_ur"],
   "title_urdu": "...", "title_english": "...", "title_arabic": "...", "title_roman_urdu": "...",
   "author_urdu": "حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ",
@@ -258,10 +202,9 @@ Per-book removed front matter (already gone from the source, keep it recorded in
   "author_arabic": "حضرة مولانا بير ذو الفقار أحمد النقشبندي رحمه الله تعالى",
   "author_roman_urdu": "Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi Rahmatullahi Alayh",
   "category": "...",
-  "page_count": 261,
+  "page_count": 260,
   "source_page_count": 265,
-  "removed_pages": {"page_numbers": [1,2,3,4], "reason": "front_matter_copyright_publisher"},
-  "text_pages_count": 261,
+  "text_pages_count": 260,
   "generated_at": "2027-01-02T12:00:00Z",
   "char_counts": {"ur": 0, "en": 0, "ar": 0, "roman_ur": 0},
   "pages": [
@@ -270,35 +213,35 @@ Per-book removed front matter (already gone from the source, keep it recorded in
   ]
 }
 ```
-Page numbers and `page_count` MUST match the clean source exactly (gaps from removed front
-matter are preserved, never renumbered). Compute `char_counts` from the final strings.
+Page numbers and `page_count` MUST match the source exactly with no renumbering. Compute
+`char_counts` from the final strings.
 
 Final bundles (only once every book above is complete), in `bundles_clean/`:
 - `matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,
   `matan_index_roman_ur.json.gz` -> `{"v": 1, "lang": "<lang>", "books": {"<slug>": {"<page_number>": "text"}}}`
-  (object keyed by the ORIGINAL page numbers, so the app can align with removed front matter)
-- `matan_4lang_catalog.json` (all books: slug, page_count, source_page_count, removed_pages,
-  char_counts for 4 languages, sha256 of matan_4lang.json, audit_status, completed_at)
+  (object keyed by the source page numbers)
+- `matan_4lang_catalog.json` (all books: slug, page_count, source_page_count, char_counts
+  for the 4 languages, sha256 of matan_4lang.json, audit_status, completed_at)
 - `peerzulfiqarsb_clean_4lang_partN.zip` (ZIP_DEFLATED, <=250 MB per part)
-- `COMPLETION_REPORT_CLEAN.md` (Book | Pages | Kept | Removed | UR/EN/AR/Roman chars | Audit | SHA256)
+- `COMPLETION_REPORT_CLEAN.md` (Book | Pages | UR/EN/AR/Roman chars | Audit | SHA256)
 
 ---
 
 ### 5. PARALLEL EXECUTION & CHECKPOINT PIPELINE (FOLLOW EXACTLY)
 1. **Sync state:** read `progress_clean.json` + scan Drive `books/` and `checkpoints/`; adopt every
    finished book/chunk you find. Check the heartbeat lock first (Section 0).
-2. **Fetch only what you need:** `maktaba_clean/index.json` once per run, then
-   `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json` for the books in flight. Never download page images.
+2. **Fetch only what you need:** `index.json` once per run, then
+   `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/books/<slug>/<slug>.json` for the books in flight.
 3. **Translate with 10 saturated subagents**, biggest safe chunk per worker, 3-language output,
    one unique file per worker (`work/chunks/<slug>/chunk_<start>_<end>.json`), then merge
-   `text_ur` + `printed_page` + `is_blank` + `source_lang` from the clean JSON in Python.
+   `text_ur` + `printed_page` + `is_blank` + `source_lang` from the source JSON in Python.
 4. **Validate every chunk immediately** (retry only flagged pages, never whole chunks):
    valid UTF-8 JSON; every expected page number present; no empty translation on a non-blank
    page; length ratio >= 35% of source chars (except pages that are mostly verbatim Arabic);
    0 `\ufffd`; 0 Devanagari; 0 code fences. Upload the chunk to Drive and refresh the heartbeat.
 5. **Assemble & audit each book:** merge chunks in page order, assert missing_pages == 0,
-   duplicate_pages == 0, exact page-count match with the clean source, honorific compliance,
-   then write `books/<slug>/matan_4lang.json` (UTF-8, `ensure_ascii=False`, compact separators)
+   duplicate_pages == 0, exact page-count match with the source, honorific compliance, then
+   write `books/<slug>/matan_4lang.json` (UTF-8, `ensure_ascii=False`, compact separators)
    and upload it immediately. Update `progress_clean.json` + `PROGRESS_DASHBOARD_CLEAN.md`.
 6. **Progress report every ~40 minutes** (books/pages done, current book, pace, ETA, Drive sync
    confirmation) - then keep working without asking permission.
@@ -313,67 +256,67 @@ Final bundles (only once every book above is complete), in `bundles_clean/`:
 ### 6. PARTITION (5 PARTS = prompt_part1.txt ... prompt_part5.txt)
 Each part prompt is self-contained and handles only its own books. Parts never overlap.
 
-#### Part 1 - 10 books | 3,179 pages | 3,891,287 chars  (`prompt_part1.txt`)
-- `rahey-salamat-tumhari-nisbat` (255p)
-- `khutbaat-e-faqeer-vol-39` (269p)
-- `khutbaat-e-faqeer-vol-06` (253p)
-- `khutbaat-e-faqeer-vol-36` (278p)
-- `khutbaat-e-faqeer-vol-29` (276p)
-- `khutbaat-e-faqeer-vol-10` (277p)
-- `khutbaat-e-faqeer-vol-02` (221p)
-- `khutbaat-e-faqeer-vol-14` (285p)
-- `ahle-dil-vol-03` (294p)
-- `majalis-e-faqeer` (771p)
+#### Part 1 - 10 books | 3,150 pages | 3,885,233 chars  (`prompt_part1.txt`)
+- `rahey-salamat-tumhari-nisbat` (255p, p2-256)
+- `khutbaat-e-faqeer-vol-31` (246p, p3-248)
+- `khutbaat-e-faqeer-vol-06` (253p, p5-257)
+- `khutbaat-e-faqeer-vol-36` (278p, p3-280)
+- `khutbaat-e-faqeer-vol-29` (276p, p2-277)
+- `khutbaat-e-faqeer-vol-10` (275p, p5-279)
+- `khutbaat-e-faqeer-vol-02` (219p, p5-223)
+- `khutbaat-e-faqeer-vol-14` (283p, p5-288)
+- `ahle-dil-vol-03` (294p, p2-295)
+- `majalis-e-faqeer` (771p, p4-774)
 
-#### Part 2 - 10 books | 2,671 pages | 3,629,802 chars  (`prompt_part2.txt`)
-- `khutbaat-e-faqeer-vol-25` (246p)
-- `khutbaat-e-faqeer-vol-21` (254p)
-- `khutbaat-e-faqeer-vol-04` (237p)
-- `khutbaat-e-faqeer-vol-09` (275p)
-- `khutbaat-e-faqeer-vol-27` (254p)
-- `khutbaat-e-faqeer-vol-26` (269p)
-- `khutbaat-e-faqeer-vol-12` (269p)
-- `khutbaat-e-faqeer-vol-13` (277p)
-- `amal-se-zindagi-banti-hai` (298p)
-- `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` (292p)
+#### Part 2 - 10 books | 2,728 pages | 3,621,579 chars  (`prompt_part2.txt`)
+- `khutbaat-e-faqeer-vol-39` (266p, p5-272)
+- `khutbaat-e-faqeer-vol-23` (251p, p5-256)
+- `khutbaat-e-faqeer-vol-38` (270p, p4-273)
+- `khutbaat-e-faqeer-vol-20` (267p, p5-271)
+- `khutbaat-e-faqeer-vol-27` (254p, p3-256)
+- `khutbaat-e-faqeer-vol-26` (269p, p5-273)
+- `ashra-e-mubashira` (284p, p3-289)
+- `khutbaat-e-faqeer-vol-13` (277p, p5-281)
+- `amal-se-zindagi-banti-hai` (298p, p4-301)
+- `ahl-e-dil-ke-tarpa-dene-wale-waqiaat-vol-01` (292p, p4-295)
 
-#### Part 3 - 11 books | 3,035 pages | 3,935,568 chars  (`prompt_part3.txt`)
-- `khutbaat-e-faqeer-vol-18` (261p)
-- `sukoon-e-khana` (222p)
-- `khutbaat-e-faqeer-vol-03` (237p)
-- `khutbaat-e-faqeer-vol-01` (261p)
-- `khutbaat-e-faqeer-vol-20` (269p)
-- `muhlik-rohani-amraz` (261p)
-- `namaz-ke-asraar-o-ramooz` (294p)
-- `khutbaat-e-faqeer-vol-15` (277p)
-- `khutbaat-e-faqeer-vol-19` (286p)
-- `khutbaat-e-faqeer-vol-05` (301p)
-- `khawateen-ke-liye-tarbiyati-bayanaat` (366p)
+#### Part 3 - 11 books | 3,019 pages | 3,928,277 chars  (`prompt_part3.txt`)
+- `khutbaat-e-faqeer-vol-18` (260p, p5-264)
+- `sukoon-e-khana` (222p, p3-224)
+- `khutbaat-e-faqeer-vol-03` (236p, p5-240)
+- `soo-e-haram` (253p, p4-256)
+- `khutbaat-e-faqeer-vol-16` (268p, p5-272)
+- `khutbaat-e-faqeer-vol-22` (269p, p5-273)
+- `namaz-ke-asraar-o-ramooz` (293p, p2-294)
+- `khutbaat-e-faqeer-vol-12` (267p, p5-271)
+- `khutbaat-e-faqeer-vol-19` (285p, p4-288)
+- `khutbaat-e-faqeer-vol-05` (300p, p5-304)
+- `khawateen-ke-liye-tarbiyati-bayanaat` (366p, p4-369)
 
-#### Part 4 - 10 books | 2,746 pages | 3,627,607 chars  (`prompt_part4.txt`)
-- `khutbaat-e-faqeer-vol-31` (246p)
-- `khutbaat-e-faqeer-vol-23` (253p)
-- `soo-e-haram` (253p)
-- `khutbaat-e-faqeer-vol-16` (269p)
-- `khutbaat-e-faqeer-vol-22` (269p)
-- `khutbaat-e-faqeer-vol-07` (269p)
-- `ashra-e-mubashira` (287p)
-- `ta-ba-manzil-sirf-deewanay-gaye` (297p)
-- `misali-izdewaji-zindagi` (318p)
-- `ahle-dil-vol-02` (285p)
+#### Part 4 - 10 books | 2,730 pages | 3,622,523 chars  (`prompt_part4.txt`)
+- `khutbaat-e-faqeer-vol-24` (261p, p4-264)
+- `khutbaat-e-faqeer-vol-21` (253p, p4-256)
+- `khutbaat-e-faqeer-vol-04` (237p, p5-241)
+- `khutbaat-e-faqeer-vol-17` (275p, p5-280)
+- `muhlik-rohani-amraz` (261p, p5-265)
+- `khutbaat-e-faqeer-vol-07` (268p, p5-272)
+- `khutbaat-e-faqeer-vol-15` (276p, p5-280)
+- `ta-ba-manzil-sirf-deewanay-gaye` (297p, p2-298)
+- `misali-izdewaji-zindagi` (317p, p4-320)
+- `ahle-dil-vol-02` (285p, p3-287)
 
-#### Part 5 - 10 books | 2,823 pages | 3,629,905 chars  (`prompt_part5.txt`)
-- `khutbaat-e-faqeer-vol-24` (262p)
-- `khutbaat-e-faqeer-vol-30` (260p)
-- `khutbaat-e-faqeer-vol-38` (272p)
-- `khutbaat-e-faqeer-vol-17` (277p)
-- `barakaat-e-ramzan` (258p)
-- `tasawwuf-o-sulook` (239p)
-- `khutbaat-e-faqeer-vol-11` (269p)
-- `ba-adab-ba-naseeb` (318p)
-- `ahle-dil-vol-04` (310p)
-- `haya-aur-pakdamni` (358p)
+#### Part 5 - 10 books | 2,784 pages | 3,622,022 chars  (`prompt_part5.txt`)
+- `khutbaat-e-faqeer-vol-25` (246p, p4-249)
+- `khutbaat-e-faqeer-vol-30` (260p, p2-261)
+- `khutbaat-e-faqeer-vol-01` (260p, p5-264)
+- `khutbaat-e-faqeer-vol-09` (274p, p5-279)
+- `barakaat-e-ramzan` (258p, p2-259)
+- `tasawwuf-o-sulook` (238p, p4-241)
+- `khutbaat-e-faqeer-vol-11` (268p, p5-272)
+- `ba-adab-ba-naseeb` (315p, p4-318)
+- `ahle-dil-vol-04` (307p, p2-308)
+- `haya-aur-pakdamni` (358p, p3-360)
 
 ================================================================================
-Generated from maktaba_clean/index.json on 2027-01-02.
+Generated from PeerZulfiqarSB-CleanText/index.json on 2027-01-02.
 ================================================================================

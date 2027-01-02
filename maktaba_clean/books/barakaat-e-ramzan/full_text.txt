@@ -3,7 +3,6 @@ BOOK: برکاتِ رمضان | Barakaat-e-Ramzan
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: barakaat-e-ramzan | PAGES: 258
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-1)
 ================================================================================
 
 --- Page 2 ---

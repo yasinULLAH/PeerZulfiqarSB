@@ -16,7 +16,7 @@
   "page_offset": 1,
   "text_source": "vision_unicode",
   "text_pages_count": 366,
-  "text_char_count": 510399,
+  "text_char_count": 510398,
   "full_text_file": "full_text.txt",
   "toc_count": 342,
   "toc": [
@@ -4468,16 +4468,7 @@
     }
   ],
   "headings_by_page": {},
-  "removed_pages": {
-    "page_numbers": [
-      1,
-      2,
-      3
-    ],
-    "reason": "front_matter_copyright_publisher"
-  },
-  "source_url": null,
-  "generated_at": "2027-01-02T10:12:13Z",
+  "generated_at": "2027-01-02T10:33:54Z",
   "pages": [
     {
       "page_number": 4,
@@ -4827,7 +4818,7 @@
     {
       "page_number": 73,
       "printed_page": 72,
-      "text": "72\nشاعر نے کہا۔\nفرصتِ زندگی کم ہے محبتوں کے لئے\nلاتے ہیں کہاں سے وقت لوگ نفرتوں کے لئے\nاللہ رب العزت ہمیں خوشگوار ازدواجی زندگی گزارنے کی توفیق نصیب فرمائے آمین۔\n\n\"واخر دعوانا ان الحمد للہ رب العلمین\" "
+      "text": "72\nشاعر نے کہا۔\nفرصتِ زندگی کم ہے محبتوں کے لئے\nلاتے ہیں کہاں سے وقت لوگ نفرتوں کے لئے\nاللہ رب العزت ہمیں خوشگوار ازدواجی زندگی گزارنے کی توفیق نصیب فرمائے آمین۔\n\n\"واخر دعوانا ان الحمد للہ رب العلمین\""
     },
     {
       "page_number": 74,

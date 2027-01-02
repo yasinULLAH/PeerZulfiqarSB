@@ -163,7 +163,102 @@ def detect_front_matter(pages, title_tokens=()):
     return [p["page_number"] for p in pages[: cut + 1]]
 
 
-def build_full_text(book, pages, removed):
+IMPRINT_LINE = [
+    re.compile(r"^MAKTABA", re.I),
+    re.compile(r"^د\s*ار\s*الاشاعت|^اسلامی\s*کتب\s*خانہ|^مکتبہ\s*(?:رشیدیہ|مجددیہ|قاسمیہ)", re.I),
+    re.compile(r"^مراکز\s*[:：]?\s*$"),
+    re.compile(r"^برائے\s*رابطہ|^آج\s*ہی\s*طلب|^طلب\s*کریں|^رابطہ\s*[:：]"),
+    re.compile(r"^(?:www\.|https?://|email|e-mail|ای\s*میل)\b", re.I),
+    re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(?:com|org|net|pk)", re.I),
+    re.compile(r"^©|^copyright|حقوق\s*(?:طباعت|اشاعت|بحق\s*ناشر)?\s*(?:و\s*اشاعت\s*)?(?:بحق\s*ناشر\s*)?محفوظ", re.I),
+    re.compile(r"^ISBN|آئی\s*ایس\s*بی\s*این", re.I),
+    re.compile(r"^(?:قیمت|تعداد|صفحات|سرورق|کمپیوٹر\s*کمپوزنگ|کمپوزنگ|مطبع|پریس|طبع|ناشر)\s*[:：]"),
+    re.compile(r"^\+?9?2?[\s\-()]*0?\d{2,5}[\s\-]\d{6,8}\s*(?:PP)?$", re.I),
+    re.compile(r"^(?:پی\.?\s*پی\.?|PP)$", re.I),
+]
+
+PUB_APPENDIX = [
+    re.compile(r"کتب\s*ملنے\s*کے\s*(?:مراکز|پتے)"),
+    re.compile(r"ملنے\s*کے\s*(?:مراکز|پتے)"),
+    re.compile(r"ملنے\s*کا\s*پتہ"),
+    re.compile(r"کی\s*دیگر\s*کتب"),
+    re.compile(r"کی\s*دوسری\s*کتب"),
+    re.compile(r"کی\s*علمی،?\s*ادبی،?\s*اصلاحی\s*تصنیفات"),
+    re.compile(r"قلمی\s*کاوشیں"),
+    re.compile(r"مطبوعات"),
+    re.compile(r"زیر\s*سرپرستی"),
+    re.compile(r"لاجواب\s*مدلل\s*تصنیف"),
+    re.compile(r"نیا\s*ایڈیشن"),
+    re.compile(r"خوبصورت\s*ڈیزائننگ"),
+    re.compile(r"موجودہ\s*مہنگائی"),
+    re.compile(r"آج\s*ہی\s*طلب"),
+    re.compile(r"برائے\s*رابطہ"),
+    re.compile(r"انڈیا\s*سے\s*شائع"),
+    re.compile(r"صفحات\s*[:：]\s*\d"),
+    re.compile(r"دستیاب\s*ہے"),
+]
+
+PHONE_COUNT_RE = re.compile(r"(?:\+?92|\b0)\s?\d{2,4}[\s\-]?\d{6,8}")
+BACK_SCAN = 12
+
+PUBLISHER_NAME = re.compile(r"مکتب[ہۃة]?\s*(?:ال)?فقیر|مكتبة\s*الفقير", re.I)
+ADDRESS_LINE = [
+    re.compile(r"^[\d۰-۹]{1,4}\s*[،,]?\s*سنت\s*پورہ"),
+    re.compile(r"^سنت\s*پورہ\s*[،,]?\s*(?:\d+\s*[،,]?\s*)?فیصل\s*آباد$"),
+    re.compile(r"^فیصل\s*آباد\s*[،,]?\s*(?:پاکستان)?$"),
+]
+
+
+def is_imprint_line(line):
+    """True when a single line is publisher imprint / contact / copyright noise."""
+    if not line:
+        return False
+    if any(rx.search(line) for rx in IMPRINT_LINE):
+        return True
+    if len(line) <= 90 and PUBLISHER_NAME.search(line):
+        return True
+    if len(line) <= 50 and any(rx.search(line) for rx in ADDRESS_LINE):
+        return True
+    if len(line) <= 45 and "سنت پورہ" in line and "فیصل آباد" in line:
+        return True
+    return False
+
+
+def _lines(text):
+    return [ln for ln in (text or "").splitlines()]
+
+
+def scrub_imprint_lines(text):
+    """Drop publisher/copyright imprint lines that leak into body pages."""
+    kept = []
+    removed = 0
+    for line in _lines(text):
+        stripped = line.strip()
+        if is_imprint_line(stripped):
+            removed += 1
+            continue
+        kept.append(line)
+    out = "\n".join(kept).strip()
+    return out, removed
+
+
+def is_publisher_appendix(text, page_index, total_pages):
+    """Publisher back-matter: stockist/distributor lists and book ad pages."""
+    t = norm(text)
+    if not t:
+        return False
+    phones = len(PHONE_COUNT_RE.findall(t))
+    hits = sum(1 for rx in PUB_APPENDIX if rx.search(t))
+    if phones >= 3:
+        return True
+    if page_index < total_pages - BACK_SCAN:
+        return False
+    if hits >= 1 and (phones >= 1 or len(t) < 1400 or hits >= 2):
+        return True
+    return hits >= 2
+
+
+def build_full_text(book, pages, info=None):
     title_urdu = book.get("title_urdu") or book.get("slug")
     title_english = book.get("title_english") or ""
     author_urdu = book.get("author_urdu") or ""
@@ -175,14 +270,9 @@ def build_full_text(book, pages, removed):
         f"AUTHOR: {author_urdu} | {author_english}".rstrip(" |"),
         f"SLUG: {book['slug']} | PAGES: {len(pages)}",
         f"TEXT SOURCE: {book.get('text_source', 'vision_unicode')}",
+        bar,
+        "",
     ]
-    if removed:
-        lines.append(
-            "REMOVED: front-matter pages carrying publisher / copyright / edition "
-            f"information ({min(removed)}-{max(removed)})"
-        )
-    lines.append(bar)
-    lines.append("")
     for page in pages:
         lines.append(f"--- Page {page['page_number']} ---")
         lines.append((page.get("text") or "").strip())
@@ -190,12 +280,7 @@ def build_full_text(book, pages, removed):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def build_book_json(book, pages, removed):
-    keep_headings = {}
-    for key, value in (book.get("headings_by_page") or {}).items():
-        if str(key).isdigit() and int(key) in removed:
-            continue
-        keep_headings[key] = value
+def build_book_json(book, pages, info=None):
     return {
         "schema_version": "2.0-text-only",
         "slug": book["slug"],
@@ -210,7 +295,7 @@ def build_book_json(book, pages, removed):
         "direction": book.get("direction"),
         "category": book.get("category"),
         "page_count": len(pages),
-        "source_page_count": book.get("page_count") or len(pages) + len(removed),
+        "source_page_count": book.get("page_count"),
         "page_offset": book.get("page_offset"),
         "text_source": book.get("text_source"),
         "text_pages_count": sum(1 for p in pages if (p.get("text") or "").strip()),
@@ -218,12 +303,7 @@ def build_book_json(book, pages, removed):
         "full_text_file": "full_text.txt",
         "toc_count": len(book.get("toc") or []),
         "toc": book.get("toc") or [],
-        "headings_by_page": keep_headings,
-        "removed_pages": {
-            "page_numbers": removed,
-            "reason": "front_matter_copyright_publisher",
-        },
-        "source_url": book.get("source_url"),
+        "headings_by_page": book.get("headings_by_page") or {},
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "pages": [
             {
@@ -251,6 +331,40 @@ def done_slugs(backup):
 def load_book(slug):
     with (BOOKS_DIR / slug / "book.json").open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def process_book(book):
+    """Return (kept_pages, info) with front matter, publisher back matter and
+    imprint lines removed."""
+    pages = book.get("pages") or []
+    front = detect_front_matter(pages, title_tokens_of(book))
+    front_set = set(front)
+    total = len(pages)
+    kept = []
+    back = []
+    scrubbed = {}
+    for idx, page in enumerate(pages):
+        number = page["page_number"]
+        if number in front_set:
+            continue
+        text = page.get("text") or ""
+        if is_publisher_appendix(text, idx, total):
+            back.append(number)
+            continue
+        cleaned, removed = scrub_imprint_lines(text)
+        if removed:
+            scrubbed[number] = removed
+        if removed and len(cleaned.strip()) < 40:
+            back.append(number)
+            continue
+        kept.append(
+            {
+                "page_number": number,
+                "printed_page": page.get("printed_page"),
+                "text": cleaned,
+            }
+        )
+    return kept, {"front": front, "back": back, "scrubbed": scrubbed}
 
 
 def main():
@@ -285,40 +399,47 @@ def main():
     report = []
     for slug in targets:
         book = load_book(slug)
-        pages = book.get("pages") or []
-        removed = detect_front_matter(pages, title_tokens_of(book))
-        removed_set = set(removed)
-        kept = [p for p in pages if p["page_number"] not in removed_set]
-        report.append((slug, pages, removed, kept))
+        kept, info = process_book(book)
+        report.append((slug, book, kept, info))
 
     print("\n--- detection report ---")
-    total_removed = 0
-    for slug, pages, removed, kept in report:
-        total_removed += len(removed)
-        removed_set = set(removed)
-        label = f"{slug[:46]:<46} -{len(removed)}"
-        print(label)
-        if args.verbose:
-            for p in pages[: len(removed) + 1]:
-                mark = "DROP" if p["page_number"] in removed_set else "KEEP"
-                snippet = norm(p.get("text"))[:110]
-                print(f"      {mark} p{p['page_number']:<3} {len(norm(p.get('text'))):>5} | {snippet}")
-    print(f"\npages removed: {total_removed}")
+    tot_front = tot_back = tot_scrub = 0
+    for slug, book, kept, info in report:
+        pages = book.get("pages") or []
+        tot_front += len(info["front"])
+        tot_back += len(info["back"])
+        tot_scrub += sum(info["scrubbed"].values())
+        print(
+            f"{slug[:46]:<46} kept={len(kept):<4} front={len(info['front'])} "
+            f"back={len(info['back'])} scrubbed_lines={sum(info['scrubbed'].values())}"
+        )
+        if args.verbose and (info["back"] or info["scrubbed"]):
+            by_number = {p["page_number"]: p for p in pages}
+            for number in info["back"]:
+                snippet = norm(by_number[number].get("text"))[:90]
+                print(f"      DROP-BACK p{number:<4} | {snippet}")
+            for number in sorted(info["scrubbed"]):
+                print(
+                    f"      SCRUB p{number:<4} x{info['scrubbed'][number]:<2} | "
+                    f"{norm(by_number[number].get('text'))[:90]}"
+                )
+    print(f"\nfront-matter pages removed: {tot_front}")
+    print(f"back-matter pages removed : {tot_back}")
+    print(f"imprint lines scrubbed    : {tot_scrub}")
     if not report:
         return
     if args.dry_run:
         return
 
     summaries = []
-    for slug, pages, removed, kept in report:
-        book = load_book(slug)
+    for slug, book, kept, info in report:
         bdir = out_dir / "books" / slug
         bdir.mkdir(parents=True, exist_ok=True)
         with (bdir / f"{slug}.json").open("w", encoding="utf-8", newline="\n") as f:
-            json.dump(build_book_json(book, kept, removed), f, ensure_ascii=False, indent=2)
+            json.dump(build_book_json(book, kept, info), f, ensure_ascii=False, indent=2)
             f.write("\n")
         with (bdir / "full_text.txt").open("w", encoding="utf-8", newline="\n") as f:
-            f.write(build_full_text(book, kept, removed))
+            f.write(build_full_text(book, kept, info))
         summaries.append(
             {
                 "slug": slug,
@@ -326,8 +447,7 @@ def main():
                 "title_english": book.get("title_english"),
                 "language": book.get("language"),
                 "page_count": len(kept),
-                "source_page_count": book.get("page_count") or len(kept) + len(removed),
-                "removed_page_numbers": removed,
+                "source_page_count": book.get("page_count"),
                 "text_char_count": sum(len(p.get("text") or "") for p in kept),
                 "json": f"books/{slug}/{slug}.json",
                 "text": f"books/{slug}/full_text.txt",

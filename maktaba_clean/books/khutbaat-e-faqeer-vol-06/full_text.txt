@@ -3,7 +3,6 @@ BOOK: خطباتِ فقیر (جلد 6) | Khutbaat-e-Faqeer (Volume 6)
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: khutbaat-e-faqeer-vol-06 | PAGES: 253
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-4)
 ================================================================================
 
 --- Page 5 ---

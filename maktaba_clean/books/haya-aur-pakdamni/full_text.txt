@@ -3,7 +3,6 @@ BOOK: حیا اور پاکدامنی | Haya aur Pakdamni
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: haya-aur-pakdamni | PAGES: 358
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-2)
 ================================================================================
 
 --- Page 3 ---

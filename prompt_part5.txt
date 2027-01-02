@@ -1,17 +1,16 @@
 ================================================================================
-MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN-TEXT REMAINDER - 4-LANGUAGE MATAN - PART 5 OF 5
-Assigned: 10 Books | 2,823 Pages | 3,629,905 Source Chars | 25 front-matter pages already stripped
+MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) - CLEAN TEXT DATASET - 4-LANGUAGE MATAN - PART 5 OF 5
+Assigned: 10 Books | 2,784 Pages | 3,622,022 Source Chars
 Target Languages (all 4 per book, 100% page-aligned): ur, en, ar, roman_ur
-Data set: maktaba_clean/ (text-only - copyright/publisher front matter already removed)
-Repo: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)
-Master prompt: `prompt.txt` (read it for the full schema and pipeline details)
+Dataset: https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText (public, text-only, no page scans)
+Master prompt: `prompt.txt` (full schema and pipeline details)
 ================================================================================
 
 ### MANDATORY NO-EXCUSES EXECUTION RULE (READ FIRST)
 1. **BEGIN IMMEDIATELY IN TURN 1. DO NOT STOP UNTIL 100% DONE.**
    No clarifying questions, no excuses, no complaints about length/time/tokens, no stopping with
    partial summaries, no waiting for confirmation. Push autonomously until **ALL 10/10 books
-   (2,823/2,823 pages)** in Part 5 are completely translated, audited, and verified on Google Drive.
+   (2,784/2,784 pages)** in Part 5 are completely translated, audited, and verified on Google Drive.
 2. **UTMOST SPEED + UTMOST ACCURACY:**
    - **10-thread session cap:** spawn 10 workers once (`invoke_subagent`) and reuse those same 10
      slots via `send_message` for the whole session; keep every healthy slot busy.
@@ -25,7 +24,7 @@ Master prompt: `prompt.txt` (read it for the full schema and pipeline details)
      JSON in one turn, e.g. ~20-45 pages or ~40k-80k source chars; split ONLY a chunk that truncates).
    - **3-language-only worker output (~25-30% faster + lossless source):** workers emit ONLY
      `page_number`, `text_en`, `text_ar`, `text_roman_ur`. Python injects `text_ur` verbatim from the
-     clean source JSON (no book in this set is English-source).
+     source JSON (every book in this set is Urdu-source).
    - Validate each chunk in Python immediately; retry ONLY flagged pages, never whole chunks.
 
 ### GOOGLE DRIVE AUTO-SAVE, RESUME & OVERLAP LOCK
@@ -45,21 +44,21 @@ Master prompt: `prompt.txt` (read it for the full schema and pipeline details)
   immediately as it finishes. If a runtime limit forces exit early, flush all finished chunks and
   update `progress_part5.json` (`active_run: null`, exact resume point) so the next run resumes with zero rework.
 
-### PUBLIC GITHUB DATA (CLEAN TEXT ONLY - NO UPLOAD NEEDED)
+### PUBLIC DATA SOURCE (TRANSLATE ONLY FROM THIS)
 Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
-- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/index.json`
-- Clean book JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/<slug>.json`
-- Clean plain text (inspection only): `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba_clean/books/<slug>/full_text.txt`
-- Mirror fallback: `https://yasinullah.github.io/PeerZulfiqarSB/maktaba_clean/books/<slug>/<slug>.json`
-- NEVER download `maktaba/books/<slug>/book.json` or any `pages/*.webp` image for this work.
+- Repository: https://github.com/yasinULLAH/PeerZulfiqarSB-CleanText
+- Manifest: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/index.json`
+- Per-book JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/books/<slug>/<slug>.json`
+- Per-book plain text (inspection only): `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB-CleanText/main/books/<slug>/full_text.txt`
+- Mirror fallback: `https://yasinullah.github.io/PeerZulfiqarSB-CleanText/books/<slug>/<slug>.json`
+- Never download page images; the dataset is text only.
 
-### CLEAN-SOURCE RULES (NON-NEGOTIABLE)
-- `pages[]` in the clean JSON starts where the book content starts, using the ORIGINAL scan page
-  numbers (a book may start at page 5, 4 or 12). NEVER renumber and NEVER re-create the removed
-  front-matter pages (they were publisher/copyright/edition pages, deliberately stripped).
-- Translate exactly the pages present, in order. Output `page_count == len(source pages)` and the
-  output page numbers match the source page numbers 1:1.
-- Copy `source_page_count` and `removed_pages` into the output JSON unchanged.
+### SOURCE RULES (NON-NEGOTIABLE)
+- `pages[]` uses the page numbers of the printed volume, so a book may start at page 4, 5 or 12
+  and the sequence can contain gaps. NEVER renumber and never invent pages not in the file.
+- Translate exactly the pages present, in order. Output `page_count == len(source pages)` and
+  each output page number matches its source page number 1:1.
+- Copy `source_page_count` into the output JSON unchanged.
 - Verify every downloaded file parses and `len(pages) == page_count` before translating.
 
 ### QUALITY & HONORIFIC RULES (NON-NEGOTIABLE)
@@ -70,7 +69,7 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - **No summaries, no skipping, no fabrication, no Google Translate scripts:** translate 100% of
   every non-blank page faithfully paragraph-by-paragraph (headings, couplets/اشعار, anecdotes,
   footnotes, references).
-- **`text_ur`:** verbatim from the clean `pages[].text`.
+- **`text_ur`:** verbatim from the source `pages[].text`.
 - **`text_en`:** fluent scholarly Islamic English (Tawheed, Taqwa, Sunnah, Tasawwuf, Zikr, Tauba,
   Haya, Nisbat; honorifics ﷺ, AS, RA, Rahmatullahi Alayh).
 - **`text_ar`:** classical scholarly Arabic (فصحى). Keep Quranic ayahs, Hadiths & Arabic quotes
@@ -78,8 +77,8 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
 - **`text_roman_ur`:** faithful **Roman Urdu transliteration** of the Urdu wording (NOT English),
   keeping Quran/Hadith Arabic phrases intact in Arabic script.
 - **Blank pages:** `is_blank: true`, `""` for all 4 texts (exact page-number alignment).
-- Reuse the 4-language titles/headings already in the clean JSON (`toc`, `title_*`) so headings
-  match the app TOC.
+- Reuse the 4-language titles/headings already in the source JSON (`toc`, `headings_by_page`,
+  `title_*`) so headings match the app TOC.
 
 ### VERIFIED RESUME STATE (DO NOT REDO COMPLETED WORK)
 - Nothing in Part 5 is assumed complete. ALWAYS re-scan Drive `books/` and `checkpoints/` first and
@@ -88,32 +87,32 @@ Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
   logged, and continue with the rest of the queue.
 
 ### PART 5 OF 5 - ASSIGNED BOOKS (10 BOOKS, SMALLEST-FIRST)
- 1. `khutbaat-e-faqeer-vol-24` | ur | 262p | 310,145c | removed: [1, 2, 3] | kept 262 of 265 | خطباتِ فقیر (جلد 24) / Khutbaat-e-Faqeer (Volume 24)
- 2. `khutbaat-e-faqeer-vol-30` | ur | 260p | 320,595c | removed: [1] | kept 260 of 261 | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30)
- 3. `khutbaat-e-faqeer-vol-38` | ur | 272p | 330,330c | removed: [1, 2, 3] | kept 272 of 275 | خطباتِ فقیر (جلد 38) / Khutbaat-e-Faqeer (Volume 38)
- 4. `khutbaat-e-faqeer-vol-17` | ur | 277p | 334,054c | removed: [1, 2, 3, 4] | kept 277 of 281 | خطباتِ فقیر (جلد 17) / Khutbaat-e-Faqeer (Volume 17)
- 5. `barakaat-e-ramzan` | ur | 258p | 340,896c | removed: [1] | kept 258 of 259 | برکاتِ رمضان / Barakaat-e-Ramzan
- 6. `tasawwuf-o-sulook` | ur | 239p | 354,452c | removed: [1, 2, 3] | kept 239 of 242 | تصوف و سلوک / Tasawwuf-o-Sulook
- 7. `khutbaat-e-faqeer-vol-11` | ur | 269p | 362,443c | removed: [1, 2, 3, 4] | kept 269 of 273 | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11)
- 8. `ba-adab-ba-naseeb` | ur | 318p | 380,463c | removed: [1, 2, 3] | kept 318 of 321 | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)
- 9. `ahle-dil-vol-04` | ur | 310p | 423,055c | removed: [1] | kept 310 of 311 | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)
-10. `haya-aur-pakdamni` | ur | 358p | 473,472c | removed: [1, 2] | kept 358 of 360 | حیا اور پاکدامنی / Haya aur Pakdamni
+ 1. `khutbaat-e-faqeer-vol-25` | ur | 246p (p4-249) | 309,895c | volume 249p | خطباتِ فقیر (جلد 25) / Khutbaat-e-Faqeer (Volume 25)
+ 2. `khutbaat-e-faqeer-vol-30` | ur | 260p (p2-261) | 320,590c | volume 261p | خطباتِ فقیر (جلد 30) / Khutbaat-e-Faqeer (Volume 30)
+ 3. `khutbaat-e-faqeer-vol-01` | ur | 260p (p5-264) | 329,002c | volume 265p | خطباتِ فقیر (جلد 1) / Khutbaat-e-Faqeer (Volume 1)
+ 4. `khutbaat-e-faqeer-vol-09` | ur | 274p (p5-279) | 333,341c | volume 279p | خطباتِ فقیر (جلد 9) / Khutbaat-e-Faqeer (Volume 9)
+ 5. `barakaat-e-ramzan` | ur | 258p (p2-259) | 340,896c | volume 259p | برکاتِ رمضان / Barakaat-e-Ramzan
+ 6. `tasawwuf-o-sulook` | ur | 238p (p4-241) | 353,436c | volume 242p | تصوف و سلوک / Tasawwuf-o-Sulook
+ 7. `khutbaat-e-faqeer-vol-11` | ur | 268p (p5-272) | 361,589c | volume 273p | خطباتِ فقیر (جلد 11) / Khutbaat-e-Faqeer (Volume 11)
+ 8. `ba-adab-ba-naseeb` | ur | 315p (p4-318) | 378,427c | volume 321p | با ادب با نصیب / Ba-Adab Ba-Naseeb (The Respectful Are the Fortunate)
+ 9. `ahle-dil-vol-04` | ur | 307p (p2-308) | 421,374c | volume 311p | اہلِ دل کے تڑپا دینے والے واقعات (جلد 4) / Ahl-e-Dil ke Tarpa Dene Wale Waqiaat (Volume 4)
+10. `haya-aur-pakdamni` | ur | 358p (p3-360) | 473,472c | volume 360p | حیا اور پاکدامنی / Haya aur Pakdamni
 
 ### OUTPUT SCHEMA (`books/<slug>/matan_4lang.json`, UTF-8 compact JSON)
 Top keys: `schema_version:"2.0"`, `slug`, `source_language`, `source`, `languages:["ur","en","ar","roman_ur"]`,
 `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`, `author_urdu`, `author_english`,
-`author_arabic`, `author_roman_urdu`, `category`, `page_count`, `source_page_count`, `removed_pages`,
+`author_arabic`, `author_roman_urdu`, `category`, `page_count`, `source_page_count`,
 `text_pages_count`, `generated_at`, `char_counts:{"ur":N,"en":N,"ar":N,"roman_ur":N}`, `pages:[...]`.
-Each page: `{"page_number":<original source page number>,"printed_page":<from source or null>,
+Each page: `{"page_number":<source page number>,"printed_page":<from source or null>,
 "is_blank":false,"source_lang":"ur","text_ur":"...","text_en":"...","text_ar":"...","text_roman_ur":"..."}`.
 
 ### HARD AUDIT PER BOOK (ALL MUST PASS BEFORE UPLOADING AS COMPLETE)
 `missing_pages == 0`, `duplicate_pages == 0`, `empty_translation_on_non_blank == 0`, `invalid_json == 0`,
 `\ufffd == 0`, `devanagari (\u0900-\u097F) == 0`, `code_fences == 0`, exact `page_count` match with the
-clean source, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic
+source, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic
 quotes), author honorific check. Never mark a book with declined/blocked pages as `COMPLETE` - mark it
 `BLOCKED_PARTIAL` and record the exact missing page numbers in `blocked_items`.
-- **FINAL MERGE (only when all 51/51 clean books exist in Drive `books/` across all parts):**
+- **FINAL MERGE (only when all 51/51 books exist in Drive `books/` across all parts):**
   build `bundles_clean/matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`,
   `matan_index_roman_ur.json.gz` (`{"v":1,"lang":"<x>","books":{"<slug>":{"<page_number>":"text"}}}`),
   `bundles_clean/matan_4lang_catalog.json`, <=250 MB split ZIPs
@@ -127,5 +126,5 @@ Post a short progress/ETA update every ~40 minutes (DO NOT stop working). When t
 `PART 5/5 100% COMPLETE - safe to pause/delete this schedule.`
 
 ================================================================================
-Generated from maktaba_clean/index.json on 2027-01-02.
+Generated from PeerZulfiqarSB-CleanText/index.json on 2027-01-02.
 ================================================================================

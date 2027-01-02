@@ -1,76 +1,83 @@
-# Maktaba Khutbaat-e-Faqeer — Clean Text-Only Dataset
+# Maktaba PeerZulfiqarSB — Clean Text Dataset
 
-Text-only companion dataset for the **51 books** that are not part of the 4-language
-translation results set (`results/pz_backup_latest.zip`). No page scans, no covers —
-just clean full text plus structured JSON data per book.
+Text-only data for **51 volumes** of *Khutbaat-e-Faqeer* by Hazrat Maulana Peer Zulfiqar
+Ahmad Naqshbandi (Rahmatullahi Alayh). No page scans, no covers — each book is a plain
+Unicode text export plus a structured JSON file.
 
-## Folder Layout
+These are the volumes that are not yet part of the 4-language translation results set.
+
+## Layout
 
 ```text
-maktaba_clean/
-├── index.json                       # Manifest: every book, its files and removed pages
-├── README.md                        # This file
+.
+├── index.json                # book list with page and character counts
+├── README.md
 └── books/
     └── <slug>/
-        ├── full_text.txt            # Page-marked plain Unicode text (copyright pages removed)
-        └── <slug>.json              # Metadata + TOC + pages[].text only (no image fields)
+        ├── full_text.txt     # page-marked plain text
+        └── <slug>.json       # metadata, 4-language TOC, headings, pages[].text
 ```
 
-## What Was Removed
+## Source and cleaning
 
-Front-matter pages that carry publisher / copyright / edition information were dropped,
-for example:
+The text comes from the vision OCR of the printed scans. Before publishing, the
+following printed pages and lines were left out:
 
-- Title pages and half-title pages (book title, author, publisher imprint)
-- The `جملہ حقوق محفوظ ہیں` / `© جملہ حقوق طباعت و اشاعت محفوظ ہیں` rights notice
-- Edition list (`اشاعت اول`, `اشاعت دوم`, ...), print run (`تعداد`), price (`قیمت`)
-- Publisher address / phone block (`مکتبۃ الفقیر`, `223 سنت پورہ فیصل آباد`, `041-2618003`)
-- Composing / cover credits (`کمپیوٹر کمپوزنگ`, `سرورق`), `ISBN`
-- Leading blank or Bismillah-only decorative pages that belong to that same front block
+- title and half-title pages, publisher imprint
+- copyright / rights-reserved notices and edition or print-run statements
+- publisher address, phone, email and website lines
+- bookkeeping credits (composing, printing, cover design)
+- publisher back matter: stockist and distributor lists, catalogues and book adverts
+- stray imprint or contact lines that appeared as footers on body pages
 
-`فہرست` (table of contents), `پیش لفظ`, `عرض ناشر`, `عرض مرتب`, `انتساب` and every body
-page are **kept untouched**.
+Table of contents, prefaces (`پیش لفظ`, `عرض ناشر`, `عرض مرتب`), dedications and all body
+pages are complete and unedited.
 
-Total removed: **153 pages** across the 51 books (mostly pages 1–4 of each volume).
+## Page numbering
 
-## Page Numbering
+Page numbers are the original printed scan numbers and are **not** renumbered, so a file
+can start at page 4, 5 or 12 and the sequence may contain gaps where the pages above were
+left out. `printed_page` holds the number printed on the page when the scan shows one.
 
-Page numbers are **not renumbered**. Each JSON page keeps its original `page_number`
-and `printed_page`. Removed pages therefore appear as a gap at the start of the book,
-and they are listed explicitly in both files:
+- `page_count` — pages in this file
+- `source_page_count` — pages in the original volume
 
-- `full_text.txt` header line: `REMOVED: front-matter pages ... (1-4)`
-- JSON: `"removed_pages": {"page_numbers": [1, 2, 3, 4], "reason": "front_matter_copyright_publisher"}`
-
-`source_page_count` keeps the original page count, `page_count` is the kept count.
-
-## JSON Schema (`books/<slug>/<slug>.json`)
+## `books/<slug>/<slug>.json`
 
 | Field | Meaning |
 | --- | --- |
 | `schema_version` | `2.0-text-only` |
-| `slug`, `vol_num`, `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu` | Identity |
-| `author_urdu`, `author_english` | Author (`رحمۃ اللہ علیہ` / `Rahmatullahi Alayh`) |
+| `slug`, `vol_num` | Identifiers |
+| `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu` | Titles |
+| `author_urdu`, `author_english` | Author |
 | `language`, `direction`, `category` | Reading metadata |
-| `page_count` | Pages kept |
-| `source_page_count` | Pages in the original volume |
-| `page_offset`, `text_source` | Original scan metadata |
-| `text_pages_count`, `text_char_count` | Text statistics of the kept pages |
-| `toc[]` | 4-language table of contents (ur / en / ar / roman) |
-| `headings_by_page` | Heading index (entries for removed pages are filtered out) |
-| `removed_pages` | Removed page numbers + reason |
-| `pages[]` | `{page_number, printed_page, text}` — text only, no WebP/image keys |
+| `page_count`, `source_page_count`, `page_offset` | Page counts |
+| `text_source`, `full_text_file` | Provenance |
+| `text_pages_count`, `text_char_count` | Text statistics |
+| `toc[]`, `toc_count` | Table of contents (ur / en / ar / roman Urdu) |
+| `headings_by_page` | Heading index |
+| `generated_at` | Build timestamp |
+| `pages[]` | `{page_number, printed_page, text}` |
 
-## Rebuild
+## `index.json`
 
-```bash
-python tools/build_clean_text.py            # write maktaba_clean/ (skips done + already built)
-python tools/build_clean_text.py --dry-run --verbose   # show what would be removed
-python tools/build_clean_text.py --include-done        # rebuild all 90 books
-python tools/build_clean_text.py --force               # overwrite existing output
-python tools/build_clean_text.py --only khutbaat-e-faqeer-vol-01
+```json
+{
+  "schema_version": "2.0-text-only",
+  "generated_at": "2027-01-02T10:30:00Z",
+  "book_count": 51,
+  "books": [
+    {
+      "slug": "khutbaat-e-faqeer-vol-01",
+      "title_urdu": "خطباتِ فقیر (جلد 1)",
+      "title_english": "Khutbaat-e-Faqeer (Volume 1)",
+      "language": "ur",
+      "page_count": 260,
+      "source_page_count": 265,
+      "text_char_count": 329831,
+      "json": "books/khutbaat-e-faqeer-vol-01/khutbaat-e-faqeer-vol-01.json",
+      "text": "books/khutbaat-e-faqeer-vol-01/full_text.txt"
+    }
+  ]
+}
 ```
-
-"Done" books are read from `results/pz_backup_latest.zip`
-(`books/<slug>/matan_4lang.json`). As the translation job finishes more volumes, drop a
-fresh backup in `results/` and re-run the script — already-built books are skipped.

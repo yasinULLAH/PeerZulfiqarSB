@@ -3,7 +3,6 @@ BOOK: خطباتِ فقیر (جلد 25) | Khutbaat-e-Faqeer (Volume 25)
 AUTHOR: حضرت مولانا پیر ذوالفقار احمد نقشبندی رحمۃ اللہ علیہ | Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi (Rahmatullahi Alayh)
 SLUG: khutbaat-e-faqeer-vol-25 | PAGES: 246
 TEXT SOURCE: vision_unicode
-REMOVED: front-matter pages carrying publisher / copyright / edition information (1-3)
 ================================================================================
 
 --- Page 4 ---

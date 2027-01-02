@@ -16,7 +16,7 @@
   "page_offset": 1,
   "text_source": "vision_unicode",
   "text_pages_count": 253,
-  "text_char_count": 327426,
+  "text_char_count": 327354,
   "full_text_file": "full_text.txt",
   "toc_count": 181,
   "toc": [
@@ -2375,16 +2375,7 @@
     }
   ],
   "headings_by_page": {},
-  "removed_pages": {
-    "page_numbers": [
-      1,
-      2,
-      3
-    ],
-    "reason": "front_matter_copyright_publisher"
-  },
-  "source_url": "https://archive.org/download/ShaykhZulfiqarAhmadNaqshbandiBooks/SooEHaramByMolanaZulfiqarAhmadNaqshbandi.pdf",
-  "generated_at": "2027-01-02T10:12:14Z",
+  "generated_at": "2027-01-02T10:33:55Z",
   "pages": [
     {
       "page_number": 4,
@@ -3649,7 +3640,7 @@
     {
       "page_number": 256,
       "printed_page": null,
-      "text": "حضرت اقدس رحمۃ اللہ علیہ\nکے ارضِ حرم میں ہونے والے خطبات کا مجموعہ\n\nسوئے حرم\n\n• عشق و مستی کا سفر\n• اے کاروانِ شوق یہاں سر کے بل چلو\n• عازمینِ حرمین شریفین کے لیے رہنما باتیں\n• مناسکِ حج و عمرہ کے معارف\n• دربارِ رسالت میں حاضری کیسے؟\n• کیسی مدینے کی راتیں؟ کیسی مدینے کی باتیں؟\n• عشاق کے احوال\n\nہر وہ زائر جو یہ سفرِ شوق کر چکا ہو، یا جو تمنا اور ارادہ رکھتا ہو،\nاسے یہ خطبات ضرور پڑھنے چاہئیں۔\n\nمکتبۃ الفقیر\n223 سنت پورہ، فیصل آباد\n+92-041-2618003\nMAKTABA-TUL-FAQEER\n223-SUNNT PURA FAISALABAD.\nPH: 0092-41-2618003"
+      "text": "حضرت اقدس رحمۃ اللہ علیہ\nکے ارضِ حرم میں ہونے والے خطبات کا مجموعہ\n\nسوئے حرم\n\n• عشق و مستی کا سفر\n• اے کاروانِ شوق یہاں سر کے بل چلو\n• عازمینِ حرمین شریفین کے لیے رہنما باتیں\n• مناسکِ حج و عمرہ کے معارف\n• دربارِ رسالت میں حاضری کیسے؟\n• کیسی مدینے کی راتیں؟ کیسی مدینے کی باتیں؟\n• عشاق کے احوال\n\nہر وہ زائر جو یہ سفرِ شوق کر چکا ہو، یا جو تمنا اور ارادہ رکھتا ہو،\nاسے یہ خطبات ضرور پڑھنے چاہئیں۔\n\n223-SUNNT PURA FAISALABAD.\nPH: 0092-41-2618003"
     }
   ]
 }
