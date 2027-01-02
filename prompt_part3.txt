@@ -1,0 +1,70 @@
+MAKTABA KHUTBAAT-E-FAQEER (PeerZulfiqarSB) — 4-LANGUAGE MATAN — PART 3 OF 5
+Assigned: 18 Books | 4,119 Pages (4,116 Text) | 5,206,092 Source Chars
+Target Languages (all 4 per book, 100% page-aligned): ur, en, ar, roman_ur
+Repo: https://github.com/yasinULLAH/PeerZulfiqarSB (public, branch: main)
+
+### MANDATORY NO-EXCUSES EXECUTION RULE (READ FIRST)
+1. **BEGIN IMMEDIATELY IN TURN 1. DO NOT STOP UNTIL 100% DONE.**
+   No clarifying questions, no excuses, no complaints about length/time/tokens, no stopping with partial summaries, no waiting for confirmation. Push autonomously until **ALL 18/18 books (4,119/4,119 pages)** in Part 3 are completely translated, audited, and verified on Google Drive.
+2. **UTMOST SPEED + UTMOST ACCURACY:**
+   - **10-thread session cap:** The platform caps total/concurrent worker threads at **10 per session** — spawn 10 workers once (`invoke_subagent`) and reuse those same 10 slots via `send_message` for the entire session (never attempt >10 total spawns), keeping every healthy slot busy.
+   - **Honest refusal / copyright-block handling (no bypassing, no aborting):** If any worker declines a book or page range due to copyright restrictions, do NOT try to bypass the restriction, do NOT fabricate or silently summarize text, and do NOT mark it `COMPLETE`. Log `{slug, pages, reason}` under `blocked_items` in `progress_part3.json`, preserve every valid checkpoint already written, and continue cleanly with the remaining items in the queue. If all 10 worker slots decline further verbatim translation, flush & verify all completed work, set `active_run: null`, and report `completed`, `in_progress`, and `blocked_items` clearly.
+   - **Auto-size the BIGGEST safe chunk per worker** (dynamically fit the max pages/chars that return clean untruncated JSON in one turn, e.g. ~20–45 pages or ~40k–80k source chars; split ONLY a chunk that truncates, then scale back up).
+   - **3-language-only worker output (~25–30% faster + lossless source):** Workers emit ONLY the 3 newly translated fields (`page_number`, `text_en`, `text_ar`, `text_roman_ur` for Urdu books; `page_number`, `text_ur`, `text_ar`, `text_roman_ur` for English books). Python injects the exact source text verbatim from `book.json`.
+   - Validate each chunk in Python immediately; retry ONLY flagged pages, never whole chunks.
+
+### GOOGLE DRIVE AUTO-SAVE, RESUME & OVERLAP LOCK
+- Persistent Drive folder: **`Maktaba PeerZulfiqarSB - 4-Language Matan Progress`**
+- State file for this part (safe to run alongside other parts on separate accounts): `progress_part3.json`
+- Output per book: `books/<slug>/matan_4lang.json` (shared across Parts 1–5)
+- Mid-book checkpoints: `checkpoints/<slug>/chunk_<start>_<end>.json`
+- **Already-done guard:** If `progress_part3.json` has `overall_status=="COMPLETE"` and all 18 assigned `books/<slug>/matan_4lang.json` files exist on Drive, reply `PART 3/5 ALREADY 100% COMPLETE ON GOOGLE DRIVE — you may pause/delete this schedule.` and exit.
+- **Overlap lock:** Create `run_id`. If `active_run.last_heartbeat` in `progress_part3.json` is `< 35 minutes` old, reply `SKIPPED: active run still working on Part 3.` and exit without touching Drive. If `>= 35 minutes` old, take over, re-scan actual Drive `books/` & `checkpoints/` to adopt everything already saved, refresh `last_heartbeat` on every upload (every ~10–15 min), and clear `active_run: null` when exiting.
+- Save EVERY finished chunk (for books >=150 pages) and EVERY completed book to Google Drive **immediately as it finishes**. If a platform runtime limit forces exit before 18/18, flush all finished chunks + update `progress_part3.json` (`active_run: null`, exact resume point) so the next scheduled run resumes with zero rework.
+
+### PUBLIC GITHUB DATA (NO UPLOAD NEEDED)
+Use `curl -fsSL --retry 5 --retry-delay 2` (never Python `urllib`):
+- Catalog: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/catalog.json`
+- Book JSON: `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/books/<slug>/book.json`
+- Mirror fallback: `https://yasinullah.github.io/PeerZulfiqarSB/maktaba/books/<slug>/book.json`
+- TOC reference (optional, 14.23 MB): `https://raw.githubusercontent.com/yasinULLAH/PeerZulfiqarSB/main/maktaba/toc_index.json`
+
+### QUALITY & HONORIFIC RULES (NON-NEGOTIABLE)
+- **Author (deceased 14 Dec 2025):** Hazrat Maulana Peer Zulfiqar Ahmad Naqshbandi — ALWAYS use **رحمۃ اللہ علیہ / Rahmatullahi Alayh / رحمه الله تعالى** in metadata & ALL newly generated translations (`en`, `ar`, `roman_ur`). NEVER use `دامت برکاتہم` / `مدظلہ` / `Damat Barakatuhum` / `(db)` for him. Other deceased scholars keep RA; living scholars keep their source honorific.
+- **No summaries, no skipping, no fabrication, no Google Translate scripts:** Translate 100% of every non-blank page faithfully paragraph-by-paragraph (headings, couplets/اشعار, anecdotes, footnotes, references).
+- **`text_ur`:** Verbatim from `book.json` for Urdu books.
+- **`text_en`:** Fluent scholarly Islamic English (standard terms: Tawheed, Taqwa, Sunnah, Tasawwuf, Zikr, Tauba, Haya, Nisbat; honorifics: `ﷺ`, `AS`, `RA`).
+- **`text_ar`:** Classical scholarly Arabic (فصحى رصينة). Keep Quranic ayahs, Hadiths & Arabic quotes **verbatim with full tashkeel** (never double-translate!).
+- **`text_roman_ur`:** Faithful **Roman Urdu transliteration** of the Urdu wording (NOT English!), keeping Quran/Hadith Arabic phrases intact in Arabic script.
+- **Blank pages:** `is_blank: true`, `""` for all 4 texts (exact page count match).
+
+### PART 3 OF 5 — ASSIGNED BOOKS (18 BOOKS, SMALLEST-FIRST)
+ 1. `bachon-ki-parwarish` | ur | 17p (17t) | 36,894c
+ 2. `iman-ki-ahmiyat` | ur | 91p (91t) | 106,004c
+ 3. `duaain-qubool-na-honay-ki-wujoohat` | ur | 89p (89t) | 106,893c
+ 4. `maut-ki-tayyari` | ur | 81p (81t) | 197,711c
+ 5. `quran-majeed-ke-adbi-asrar-o-ramooz` | ur | 212p (210t) | 229,810c
+ 6. `khutbaat-e-faqeer-vol-43` | ur | 258p (258t) | 291,395c
+ 7. `khutbaat-e-faqeer-vol-42` | ur | 269p (269t) | 293,184c
+ 8. `khutbaat-e-faqeer-vol-37` | ur | 256p (256t) | 308,303c
+ 9. `khutbaat-e-faqeer-vol-31` | ur | 248p (248t) | 312,159c
+10. `khutbaat-e-faqeer-vol-03` | ur | 241p (241t) | 315,033c
+11. `khutbaat-e-faqeer-vol-36` | ur | 280p (280t) | 330,737c
+12. `khutbaat-e-faqeer-vol-20` | ur | 273p (273t) | 332,806c
+13. `muhlik-rohani-amraz` | ur | 265p (265t) | 339,534c
+14. `namaz-ke-asraar-o-ramooz` | ur | 295p (295t) | 353,186c
+15. `khutbaat-e-faqeer-vol-15` | ur | 281p (280t) | 358,588c
+16. `khutbaat-e-faqeer-vol-19` | ur | 289p (289t) | 371,388c
+17. `khutbaat-e-faqeer-vol-05` | ur | 305p (305t) | 410,851c
+18. `khawateen-ke-liye-tarbiyati-bayanaat` | ur | 369p (369t) | 511,616c
+
+### OUTPUT SCHEMA (`books/<slug>/matan_4lang.json`, UTF-8 compact JSON)
+Top keys: `schema_version:"1.0"`, `slug`, `source_language`, `languages:["ur","en","ar","roman_ur"]`, `title_urdu`, `title_english`, `title_arabic`, `title_roman_urdu`, `author_urdu`, `author_english`, `author_arabic`, `author_roman_urdu`, `category`, `page_count`, `text_pages_count`, `generated_at`, `char_counts:{"ur":N,"en":N,"ar":N,"roman_ur":N}`, `pages:[...]`.
+Each page: `{"page_number":1,"printed_page":null,"is_blank":false,"source_lang":"ur","text_ur":"...","text_en":"...","text_ar":"...","text_roman_ur":"..."}`.
+
+### HARD AUDIT PER BOOK (ALL MUST PASS BEFORE UPLOADING AS COMPLETE)
+`missing_pages == 0`, `duplicate_pages == 0`, `empty_translation_on_non_blank == 0`, `invalid_json == 0`, `\ufffd == 0`, `devanagari (\u0900-\u097F) == 0`, `code_fences == 0`, exact `page_count` match, length-ratio check (re-translate any non-blank page `<35%` of source unless pure Arabic quotes), author honorific check. Never mark a book with declined/blocked pages as `COMPLETE` — mark it `BLOCKED_PARTIAL` and record exact missing page numbers in `blocked_items`.
+- **FINAL MERGE (when all 90/90 books exist in Drive `books/`):** Verify every book across Parts 1–5 is present, then build `bundles/matan_index_ur.json.gz`, `matan_index_en.json.gz`, `matan_index_ar.json.gz`, `matan_index_roman_ur.json.gz` (`{"v":1,"lang":"<x>","books":{"<slug>":[...]}}`), `bundles/matan_4lang_catalog.json`, <=250 MB split ZIPs (`bundles/peerzulfiqarsb_matan_4lang_partN.zip`), and `COMPLETION_REPORT.md`. Upload and verify all files in Google Drive.
+
+### PROGRESS & FINAL OUTPUT
+Post a short progress/ETA update every ~40 minutes (DO NOT stop working). When Part 3 reaches 18/18, verify all files in Drive, set `overall_status:"COMPLETE"` & `active_run:null` in `progress_part3.json`, output a concise verification table + Drive link, and state: `PART 3/5 100% COMPLETE — safe to pause/delete this schedule.`
